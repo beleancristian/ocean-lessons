@@ -26,12 +26,13 @@
       else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), atr[k]);
       else e.setAttribute(k, atr[k]);
     }
-    for (var i = 2; i < arguments.length; i++) {
-      var c = arguments[i];
-      if (c == null || c === false) continue;
-      if (Array.isArray(c)) c.forEach(function (x) { if (x) e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
-      else e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
-    }
+    (function pune(lista) {
+      lista.forEach(function (c) {
+        if (c == null || c === false) return;
+        if (Array.isArray(c)) pune(c);
+        else e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+      });
+    })([].slice.call(arguments, 2));
     return e;
   }
   function gol(e) { while (e.firstChild) e.removeChild(e.firstChild); }
