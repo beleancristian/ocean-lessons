@@ -320,6 +320,7 @@
       deRepetat(o.lec.id).forEach(function (x) { pasi.push({ tip: "recap", b: x.b, qid: x.id }); });
       if (o.lec.ceCrezi) pasi.push({ tip: "ceCrezi" });
       o.lec.bucati.forEach(function (b) { pasi.push({ tip: "bucata", b: b }); });
+      if (o.lec.joc) pasi.push({ tip: "joc" });
     }
     L = { o: o, pasi: pasi, i: 0, greseli: 0, inceput: Date.now(), fotoArata: false, recap: [] };
     lec.classList.add("deschis");
@@ -378,6 +379,7 @@
         }), zona]);
       return;
     }
+    if (p.tip === "joc") return joc(L.o.lec.joc);
     var b = p.b, cuText = p.tip === "bucata", mesaj = h("div", null);
     var titlu = p.tip === "recap" ? "Îți amintești?" : p.tip === "repeta" ? "Încă o dată" : p.proba ? "Proba · " + L.o.zona.nume : (L.o.lec.titlu);
     var pic2 = cadru([h("div", { class: "eticheta", text: titlu }),
@@ -405,6 +407,66 @@
           pic2.appendChild(h("button", { class: "mare", text: "Mai departe", onclick: function () { L.i++; pas(); } }));
         }
       }), mesaj]);
+  }
+
+  // ---------- jocurile ----------
+  // ordine / lant: atinge pe rând, în ordinea bună. sortare: fiecare lucru în cutia lui.
+  // O greșeală în joc contează o singură dată la stele, oricâte atingeri greșite ar fi.
+  function joc(j) {
+    var gresitAici = false, gata = function () {
+      if (gresitAici) L.greseli++;
+      setTimeout(function () { if (L) { L.i++; pas(); } }, 1400);
+    };
+    var cap = [h("div", { class: "eticheta", text: "Joc" }), h("h2", { text: j.cerinta })];
+    if (j.tip === "ordine" || j.tip === "lant") {
+      var bune = j.elemente, k = 0, rand = h("div", { class: "j-rand" + (j.tip === "lant" ? " lant" : "") }), mesaj = h("div", null);
+      var butoane = h("div", { class: "j-optiuni" });
+      amesteca(bune.map(function (_, i) { return i; })).forEach(function (i) {
+        var e = bune[i], b = h("button", { class: "j-el" }, h("b", { text: e.emoji || "" }), h("span", { text: e.nume }));
+        b.addEventListener("click", function () {
+          if (b.disabled) return;
+          if (i === k) {
+            b.disabled = true; b.classList.add("pus");
+            if (k && j.tip === "lant") rand.appendChild(h("div", { class: "d-sag", text: "➜" }));
+            rand.appendChild(h("div", { class: "j-pus" }, h("b", { text: e.emoji || "" }), h("span", { text: (j.tip === "ordine" ? (k + 1) + ". " : "") + e.nume })));
+            k++;
+            if (k === bune.length) { mesaj.appendChild(h("div", { class: "raspuns", text: j.bravo || "Gata, ai pus totul în ordine." })); gata(); }
+          } else {
+            gresitAici = true; b.classList.add("gresit");
+            setTimeout(function () { b.classList.remove("gresit"); }, 600);
+          }
+        });
+        butoane.appendChild(b);
+      });
+      cadru(cap.concat([rand, butoane, mesaj]));
+      return;
+    }
+    if (j.tip === "sortare") {
+      var lista = amesteca(j.elemente), n = 0, zona = h("div", { class: "j-sortare" }), stare_ = h("div", { class: "j-cate" });
+      function urmatorul() {
+        gol(zona);
+        if (n >= lista.length) { zona.appendChild(h("div", { class: "raspuns", text: j.bravo || "Gata, totul e la locul lui." })); gata(); return; }
+        var e = lista[n];
+        stare_.textContent = (n + 1) + " din " + lista.length;
+        zona.appendChild(h("div", { class: "j-carte" }, h("b", { text: e.emoji || "" }), h("span", { text: e.nume })));
+        var cutii = h("div", { class: "j-cutii" });
+        j.cutii.forEach(function (c, ci) {
+          var b = h("button", { class: "j-cutie", text: c });
+          b.addEventListener("click", function () {
+            [].forEach.call(cutii.children, function (x) { x.disabled = true; });
+            if (ci === e.cutie) { b.classList.add("bun"); n++; setTimeout(urmatorul, 700); }
+            else {
+              gresitAici = true; b.classList.add("gresit"); cutii.children[e.cutie].classList.add("bun");
+              zona.appendChild(h("button", { class: "mare", style: "margin-top:12px", text: "Mai departe", onclick: function () { n++; urmatorul(); } }));
+            }
+          });
+          cutii.appendChild(b);
+        });
+        zona.appendChild(cutii);
+      }
+      cadru(cap.concat([stare_, zona]));
+      urmatorul();
+    }
   }
 
   function foto() {

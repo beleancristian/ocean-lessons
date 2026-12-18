@@ -31,6 +31,23 @@ def vizual(loc, v):
     if t == "numar" and not (1 <= v.get("n", 0) <= 200): erori.append(f"{loc}: numărul trebuie între 1 și 200")
     if t == "lant" and not (2 <= len(v.get("pasi", [])) <= 5): erori.append(f"{loc}: lanțul are 2-5 pași")
 
+def joc(loc, j):
+    if j is None: return
+    t = j.get("tip")
+    if t not in ("ordine", "lant", "sortare"): erori.append(f"{loc}: joc cu tip necunoscut {t}"); return
+    text_curat(loc + " joc", j.get("cerinta", "") + " " + j.get("bravo", ""))
+    el = j.get("elemente", [])
+    if not 3 <= len(el) <= 6: erori.append(f"{loc}: jocul are {len(el)} elemente, trebuie 3-6")
+    nume = [e.get("nume", "") for e in el]
+    if len(set(nume)) != len(nume): erori.append(f"{loc}: jocul are nume repetate")
+    for e in el: text_curat(loc + " joc", e.get("nume", ""))
+    if t == "sortare":
+        c = j.get("cutii", [])
+        if len(c) != 2: erori.append(f"{loc}: sortarea are 2 cutii")
+        for x in c: text_curat(loc + " joc", x)
+        folosite = {e.get("cutie") for e in el}
+        if folosite != {0, 1}: erori.append(f"{loc}: fiecare cutie trebuie să primească ceva, și nimic în afara lor")
+
 def text_curat(loc, s):
     if re.search(r"[—–]", s): erori.append(f"{loc}: liniuță lungă")
     if re.search(r"[şţŞŢ]", s): erori.append(f"{loc}: ș/ț cu sedilă (folosește virgula de dedesubt)")
@@ -80,6 +97,7 @@ def main():
                 if not str(x.get("sursa", "")).startswith("https://"): erori.append(f"{loc}: lipsește sursa https")
                 variante(loc, x.get("opts", []), x.get("ans"), lung)
                 vizual(loc, x.get("vizual"))
+            joc(L, l.get("joc"))
             if sum(1 for x in b if x.get("vizual")) < 2: erori.append(f"{L}: cel puțin 2 bucăți cu desen (vizual)")
             f = l.get("foto", [])
             if len(f) > 3: erori.append(f"{L}: maximum 3 fotografii")

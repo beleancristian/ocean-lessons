@@ -11,6 +11,7 @@ window.CAIETE.push({
       titlu: "Oceanul are etaje",
       emoji: "🌊",
       adancime: 0,
+      joc: {"tip": "ordine", "cerinta": "Pune etajele oceanului în ordine, de sus în jos.", "elemente": [{"emoji": "☀️", "nume": "Zona luminată"}, {"emoji": "🌆", "nume": "Zona amurgului"}, {"emoji": "🌑", "nume": "Zona întunecată"}, {"emoji": "🏜️", "nume": "Câmpia adâncă"}, {"emoji": "🕳️", "nume": "Gropile oceanului"}], "bravo": "Gata. Ai coborât tot oceanul, etaj cu etaj."},
       ceCrezi: {
         q: "Până unde ajunge lumina soarelui în ocean?",
         opts: ["Doar câțiva metri", "Până la 1.000 de metri", "Până pe fundul oceanului"],
@@ -111,6 +112,7 @@ window.CAIETE.push({
       titlu: "Cum respiră peștii",
       emoji: "🐟",
       adancime: 20,
+      joc: {"tip": "sortare", "cerinta": "Cu ce respiră?", "cutii": ["Cu plămânii", "Cu branhiile"], "elemente": [{"emoji": "🧒", "nume": "Tu", "cutie": 0}, {"emoji": "🐟", "nume": "Peștele", "cutie": 1}, {"emoji": "🐱", "nume": "Pisica", "cutie": 0}, {"emoji": "🦈", "nume": "Rechinul", "cutie": 1}, {"emoji": "🐶", "nume": "Câinele", "cutie": 0}]},
       ceCrezi: {
         q: "Cât oxigen are apa față de aer?",
         opts: ["Mai mult decât aerul", "La fel de mult ca aerul", "Mult mai puțin"],
@@ -161,6 +163,7 @@ window.CAIETE.push({
       titlu: "Delfinul urcă să respire aer",
       emoji: "🐬",
       adancime: 10,
+      joc: {"tip": "sortare", "cerinta": "Pește sau ca noi?", "cutii": ["E pește", "Respiră aer, ca noi"], "elemente": [{"emoji": "🐬", "nume": "Delfinul", "cutie": 1}, {"emoji": "🐟", "nume": "Peștele", "cutie": 0}, {"emoji": "🐬", "nume": "Marsuinul", "cutie": 1}, {"emoji": "🦈", "nume": "Rechinul", "cutie": 0}, {"emoji": "🐱", "nume": "Pisica", "cutie": 1}]},
       ceCrezi: {
         q: "De ce urcă delfinul la suprafața apei?",
         opts: ["Ca să mănânce", "Ca să ia aer", "Ca să se încălzească la soare"],
@@ -227,6 +230,7 @@ window.CAIETE.push({
       titlu: "Căluțul de mare: tatăl poartă ouăle",
       emoji: "🐠",
       adancime: 10,
+      joc: {"tip": "ordine", "cerinta": "Cum se nasc puii de căluț de mare? Pune pașii în ordine.", "elemente": [{"emoji": "💃", "nume": "Mama și tatăl dansează"}, {"emoji": "🥚", "nume": "Mama pune ouăle în punga tatălui"}, {"emoji": "🐠", "nume": "Tatăl poartă ouăle în pungă"}, {"emoji": "🐣", "nume": "Din pungă ies puii"}]},
       ceCrezi: {
         q: "Cine poartă ouăle căluțului de mare?",
         opts: ["Mama", "Tatăl", "Nimeni, ouăle stau în nisip"],
@@ -276,6 +280,7 @@ window.CAIETE.push({
       titlu: "Caracatița: trei inimi și sânge albastru",
       emoji: "🐙",
       adancime: 50,
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre caracatiță?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "❤️", "nume": "Are trei inimi", "cutie": 0}, {"emoji": "🩸", "nume": "Are sângele roșu, ca noi", "cutie": 1}, {"emoji": "🎨", "nume": "Își poate schimba culoarea", "cutie": 0}, {"emoji": "💙", "nume": "Are sângele albastru", "cutie": 0}, {"emoji": "1️⃣", "nume": "Are o singură inimă", "cutie": 1}]},
       ceCrezi: {
         q: "Câte inimi are o caracatiță?",
         opts: ["Una singură", "Trei", "Opt, câte una pentru fiecare braț"],
@@ -326,6 +331,7 @@ window.CAIETE.push({
       titlu: "Coralii sunt animale",
       emoji: "🪸",
       adancime: 10,
+      joc: {"tip": "sortare", "cerinta": "Animal sau plantă?", "cutii": ["Animal", "Plantă"], "elemente": [{"emoji": "🪸", "nume": "Coralul", "cutie": 0}, {"emoji": "🪼", "nume": "Meduza", "cutie": 0}, {"emoji": "🌿", "nume": "Iarba de mare", "cutie": 1}, {"emoji": "🐠", "nume": "Căluțul de mare", "cutie": 0}, {"emoji": "🌱", "nume": "Plantele mici din plancton", "cutie": 1}]},
       ceCrezi: {
         q: "Coralii sunt plante sau animale?",
         opts: ["Plante", "Animale", "Pietre"],
@@ -383,6 +389,7 @@ window.CAIETE.push({
       titlu: "Broasca țestoasă de mare",
       emoji: "🐢",
       adancime: 10,
+      joc: {"tip": "ordine", "cerinta": "Ce se întâmplă cu ouăle broaștei țestoase? Pune pașii în ordine.", "elemente": [{"emoji": "🐢", "nume": "Mama iese din mare pe plajă"}, {"emoji": "🥚", "nume": "Pune ouăle în nisip"}, {"emoji": "🐣", "nume": "Puii ies din cuib"}, {"emoji": "🌊", "nume": "Puii înoată departe de țărm"}]},
       ceCrezi: {
         q: "Unde își pune broasca țestoasă de mare ouăle?",
         opts: ["În apă, pe fund", "Pe o plajă cu nisip", "Pe stânci, lângă mal"],
@@ -440,6 +447,7 @@ window.CAIETE.push({
       titlu: "Rechinii nu au oase",
       emoji: "🦈",
       adancime: 100,
+      joc: {"tip": "sortare", "cerinta": "Os sau cartilaj?", "cutii": ["Os", "Cartilaj"], "elemente": [{"emoji": "🦈", "nume": "Scheletul rechinului", "cutie": 1}, {"emoji": "👃", "nume": "Vârful nasului tău", "cutie": 1}, {"emoji": "👂", "nume": "Urechea ta", "cutie": 1}, {"emoji": "🦵", "nume": "Piciorul tău, pe dinăuntru", "cutie": 0}]},
       ceCrezi: {
         q: "Din ce e făcut scheletul unui rechin?",
         opts: ["Din os", "Din cartilaj", "Din solzi tari"],
@@ -499,6 +507,7 @@ window.CAIETE.push({
       titlu: "Cine pe cine mănâncă",
       emoji: "🔗",
       adancime: 0,
+      joc: {"tip": "lant", "cerinta": "Construiește șirul cine pe cine mănâncă. Începe cu cel care e mâncat primul.", "elemente": [{"emoji": "🌱", "nume": "plante mici"}, {"emoji": "🦐", "nume": "animale mici"}, {"emoji": "🐟", "nume": "pești mici"}, {"emoji": "🦈", "nume": "câinele de mare"}], "bravo": "Gata. Plantele mici sunt mâncate de animale mici, iar la capăt e câinele de mare."},
       ceCrezi: {
         q: "Cine e primul în șirul „cine pe cine mănâncă”?",
         opts: ["Rechinii mari", "Plantele mici", "Delfinii"],
