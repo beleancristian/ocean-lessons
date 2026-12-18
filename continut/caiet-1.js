@@ -10,6 +10,14 @@ window.CAIETE.push({
       id: "z1-01",
       titlu: "Oceanul are etaje",
       emoji: "🌊",
+      incearca: {
+        emoji: "🏢",
+        titlu: "Cât de adânc ajunge lumina",
+        aiNevoie: ["o fereastră", "hârtie și creion"],
+        pasi: ["Uită-te pe fereastră la cel mai înalt bloc pe care îl vezi.", "Numără-i etajele. Un bloc cu 10 etaje are cam 30 de metri.", "Ghicește: câte blocuri cu 10 etaje, puse unul peste altul, ajung la 200 de metri?"],
+        ceObservi: "Un bloc de 10 etaje încape cam de 7 ori în 200 de metri. Atât de adânc ajunge zona luminată, primul etaj al oceanului.",
+        cuAdult: false
+      },
       adancime: 0,
       joc: {"tip": "ordine", "cerinta": "Pune etajele oceanului în ordine, de sus în jos.", "elemente": [{"emoji": "☀️", "nume": "Zona luminată"}, {"emoji": "🌆", "nume": "Zona amurgului"}, {"emoji": "🌑", "nume": "Zona întunecată"}, {"emoji": "🏜️", "nume": "Câmpia adâncă"}, {"emoji": "🕳️", "nume": "Gropile oceanului"}], "bravo": "Gata. Ai coborât tot oceanul, etaj cu etaj."},
       ceCrezi: {
@@ -30,10 +38,10 @@ window.CAIETE.push({
         },
         {
           text: "Primul etaj ține de la suprafață până la 200 de metri. Asta e cât un bloc de 70 de etaje. E zona luminată. Aici cresc plante mici. Între 200 și 1.000 de metri e zona amurgului. Acolo lumina e foarte slabă.",
-          q: "Unde e lumina foarte slabă?",
-          opts: ["În zona luminată", "În zona amurgului", "La suprafața apei"],
+          q: "Cât de adânc ajunge primul etaj al oceanului, cel luminat?",
+          opts: ["Cam 20 de metri", "Cam 200 de metri", "Cam 2.000 de metri"],
           ans: 1,
-          dovada: "Între 200 și 1.000 de metri e zona amurgului. Acolo lumina e foarte slabă.",
+          dovada: "Primul etaj ține de la suprafață până la 200 de metri.",
           vizual: { tip: "adancime", metri: 200 },
           sursa: "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
         },
@@ -53,6 +61,14 @@ window.CAIETE.push({
       id: "z1-02",
       titlu: "Planctonul: animale și plante prea mici ca să le vezi",
       emoji: "🦠",
+      incearca: {
+        emoji: "🌬️",
+        titlu: "Câte respirații vin din ocean",
+        aiNevoie: ["10 bucăți de hârtie ruptă", "o foaie albastră"],
+        pasi: ["Respiră liniștit, ca de obicei, și numără 10 respirații.", "Pune pe masă câte o bucată de hârtie pentru fiecare respirație.", "Mută jumătate dintre bucăți pe o foaie albastră: asta e oceanul."],
+        ceObservi: "Pe foaia albastră sunt 5 bucăți. Cam jumătate din oxigenul Pământului vine din ocean și e făcut mai ales de plantele foarte mici care plutesc.",
+        cuAdult: false
+      },
       adancime: 0,
       ceCrezi: {
         q: "De unde vine cam jumătate din oxigenul de pe Pământ?",
@@ -71,9 +87,9 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Sunt două feluri de plancton: plante foarte mici care plutesc și animale foarte mici. Împreună stau în apă, la lumină.",
-          q: "Ce mai e în plancton, pe lângă plante mici?",
-          opts: ["Pietricele mici", "Animale foarte mici", "Nisip fin"],
+          text: "Sunt două feluri de plancton: plante foarte mici care plutesc și animale foarte mici. Stau împreună în apă, la lumină.",
+          q: "Ce fel de animale sunt în plancton?",
+          opts: ["Pești mari care înoată departe", "Animale foarte mici care plutesc", "Animale care stau lipite de fund"],
           ans: 1,
           dovada: "plante foarte mici care plutesc și animale foarte mici",
           vizual: { tip: "imagine", emoji: "🌱🦐", text: "plante mici și animale mici" },
@@ -88,12 +104,12 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e făcută de plancton. Oxigenul e partea din aer pe care o respiri. Animalele și plantele din mare folosesc aproape tot atât oxigen.",
+          text: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e făcută de plancton. Oxigenul e partea din aer pe care o respiri. Animalele și plantele din mare folosesc și ele aproape tot atât oxigen.",
           q: "Cât din oxigenul Pământului vine din ocean?",
           opts: ["Cam jumătate", "Aproape nimic", "Aproape tot"],
           ans: 0,
           dovada: "Cam jumătate din oxigenul Pământului vine din ocean.",
-          vizual: { tip: "imagine", emoji: "🌍🌊", text: "jumătate din oxigen vine din ocean" },
+          vizual: { tip: "cantar", stanga: { emoji: "🌊", nume: "oxigen din ocean", cat: 50 }, dreapta: { emoji: "🌍", nume: "tot restul oxigenului", cat: 50 }, text: "cam jumătate din oxigenul Pământului vine din ocean" },
           sursa: "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
         }
       ],
@@ -111,6 +127,14 @@ window.CAIETE.push({
       id: "z1-03",
       titlu: "Cum respiră peștii",
       emoji: "🐟",
+      incearca: {
+        emoji: "🫁",
+        titlu: "Tu ai nevoie de aer, peștele de apă",
+        aiNevoie: ["tu"],
+        pasi: ["Trage aer pe nas și ține-l cât numeri până la 5.", "Dă aerul afară și respiră liniștit.", "Gândește-te: peștele nu poate lua aer din jur, ca tine."],
+        ceObservi: "Tu iei aerul de care ai nevoie cu plămânii. Peștele ia oxigenul din apă, cu branhiile, și peste ele trebuie să treacă multă apă.",
+        cuAdult: false
+      },
       adancime: 20,
       joc: {"tip": "sortare", "cerinta": "Cu ce respiră?", "cutii": ["Cu plămânii", "Cu branhiile"], "elemente": [{"emoji": "🧒", "nume": "Tu", "cutie": 0}, {"emoji": "🐟", "nume": "Peștele", "cutie": 1}, {"emoji": "🐱", "nume": "Pisica", "cutie": 0}, {"emoji": "🦈", "nume": "Rechinul", "cutie": 1}, {"emoji": "🐶", "nume": "Câinele", "cutie": 0}]},
       ceCrezi: {
@@ -148,12 +172,12 @@ window.CAIETE.push({
         },
         {
           text: "Apa are mult mai puțin oxigen decât aerul. De aceea peste branhii trebuie să treacă multă apă. Peștii cu oase au și o placă tare care le apără branhiile.",
-          q: "La ce folosește placa tare de lângă branhii?",
-          opts: ["Apără branhiile", "Ajută peștele să înoate", "Ține peștele la fund"],
+          q: "De ce trebuie să treacă multă apă prin branhiile peștelui?",
+          opts: ["Apa are foarte puțin oxigen", "Apa e prea rece", "Apa are prea multă sare"],
           ans: 0,
-          dovada: "o placă tare care le apără branhiile",
-          vizual: { tip: "imagine", emoji: "💨💧", text: "în apă e mult mai puțin oxigen decât în aer" },
-          sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
+          dovada: "Apa are mult mai puțin oxigen decât aerul.",
+          vizual: { tip: "cantar", stanga: { emoji: "💨", nume: "oxigen într-un litru de aer", cat: 210 }, dreapta: { emoji: "💧", nume: "oxigen într-un litru de apă de la suprafață", cat: 8 }, text: "în aer e de peste douăzeci de ori mai mult oxigen decât în apă" },
+          sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/ https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/05%3A_Chemical_Oceanography/5.04%3A_Oxygen"
         }
       ],
       foto: []
@@ -162,6 +186,14 @@ window.CAIETE.push({
       id: "z1-04",
       titlu: "Delfinul urcă să respire aer",
       emoji: "🐬",
+      incearca: {
+        emoji: "🐬",
+        titlu: "Nasul pe creștetul capului",
+        aiNevoie: ["mâinile tale"],
+        pasi: ["Pune mâna pe piept și respiră adânc de 3 ori.", "Acum pune degetul pe creștetul capului, ca și cum acolo ți-ar fi nasul.", "Așa respiră delfinul: scoate capul din apă și ia aer."],
+        ceObservi: "Tu respiri pe nas, delfinul respiră prin gaura de pe cap. El nu are branhii: respiră aer cu plămânii, ca tine.",
+        cuAdult: false
+      },
       adancime: 10,
       joc: {"tip": "sortare", "cerinta": "Pește sau ca noi?", "cutii": ["E pește", "Respiră aer, ca noi"], "elemente": [{"emoji": "🐬", "nume": "Delfinul", "cutie": 1}, {"emoji": "🐟", "nume": "Peștele", "cutie": 0}, {"emoji": "🐬", "nume": "Marsuinul", "cutie": 1}, {"emoji": "🦈", "nume": "Rechinul", "cutie": 0}, {"emoji": "🐱", "nume": "Pisica", "cutie": 1}]},
       ceCrezi: {
@@ -181,8 +213,8 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/dolphin.html"
         },
         {
-          text: "Pe capul delfinului e o gaură mică. Gaura asta e ca un nas. Tu respiri pe nas, el respiră pe cap. Delfinul urcă des la suprafață ca să respire.",
-          q: "La ce folosește delfinului gaura de pe cap?",
+          text: "Pe capul delfinului e o gaură mică. Gaura asta e ca un nas. Tu respiri pe nas, el respiră prin gaura de pe cap. Delfinul urcă des la suprafață ca să respire.",
+          q: "La ce îi folosește delfinului gaura de pe cap?",
           opts: ["Ca să vadă", "Ca să respire", "Ca să mănânce"],
           ans: 1,
           dovada: "Gaura asta e ca un nas.",
@@ -229,6 +261,14 @@ window.CAIETE.push({
       id: "z1-05",
       titlu: "Căluțul de mare: tatăl poartă ouăle",
       emoji: "🐠",
+      incearca: {
+        emoji: "📅",
+        titlu: "Cât poartă tatăl ouăle",
+        aiNevoie: ["un calendar"],
+        pasi: ["Ia un calendar și pune degetul pe ziua de azi.", "Numără două săptămâni înainte și pune un semn.", "Numără patru săptămâni înainte și pune alt semn."],
+        ceObservi: "Între cele două semne e cam cât poartă de obicei tatăl căluț de mare ouăle în pungă, până se nasc puii. E cam o lună.",
+        cuAdult: false
+      },
       adancime: 10,
       joc: {"tip": "ordine", "cerinta": "Cum se nasc puii de căluț de mare? Pune pașii în ordine.", "elemente": [{"emoji": "💃", "nume": "Mama și tatăl dansează"}, {"emoji": "🥚", "nume": "Mama pune ouăle în punga tatălui"}, {"emoji": "🐠", "nume": "Tatăl poartă ouăle în pungă"}, {"emoji": "🐣", "nume": "Din pungă ies puii"}]},
       ceCrezi: {
@@ -256,12 +296,12 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         },
         {
-          text: "La sfârșit, burta tatălui se strânge și împinge puii afară. Din pungă ies în apă de la câteva zeci până la 1.000 de pui. Sunt cam câți copii învață într-o școală mare. Puii arată deja ca niște căluți mici.",
-          q: "Câți pui poate naște un tată?",
-          opts: ["Doar unul sau doi", "Câteva zeci sau chiar mai mulți", "Exact zece"],
-          ans: 1,
+          text: "La sfârșit, burta tatălui se strânge și împinge puii afară. Din pungă ies de la câteva zeci până la 1.000 de pui. Sunt cam câți copii învață într-o școală mare. Din 1.000 de pui, doar cam 5 ajung mari.",
+          q: "Câți pui poate naște cel mult un căluț de mare tată?",
+          opts: ["Până la 10", "Până la 100", "Până la 1.000"],
+          ans: 2,
           dovada: "de la câteva zeci până la 1.000 de pui",
-          vizual: { tip: "imagine", emoji: "🐠🐠🐠", text: "până la 1.000 de pui de la un singur tată" },
+          vizual: { tip: "cantar", stanga: { emoji: "🐠", nume: "pui născuți de un tată, cel mult", cat: 1000 }, dreapta: { emoji: "🐠", nume: "dintre ei ajung mari, cam", cat: 5 }, text: "doar cam 5 din 1.000 de pui ajung mari" },
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         }
       ],
@@ -279,6 +319,14 @@ window.CAIETE.push({
       id: "z1-06",
       titlu: "Caracatița: trei inimi și sânge albastru",
       emoji: "🐙",
+      incearca: {
+        emoji: "❤️",
+        titlu: "Una, două, trei inimi",
+        aiNevoie: ["mâinile tale"],
+        pasi: ["Pune mâna pe piept, în partea stângă, și simte cum bate inima ta.", "Ridică un deget: tu ai o inimă.", "Ridică acum trei degete: atâtea inimi are caracatița."],
+        ceObservi: "Caracatița are trei inimi. Două trimit sângele la branhii, a treia în tot corpul. Sângele ei e albastru, pentru că are cupru.",
+        cuAdult: false
+      },
       adancime: 50,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre caracatiță?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "❤️", "nume": "Are trei inimi", "cutie": 0}, {"emoji": "🩸", "nume": "Are sângele roșu, ca noi", "cutie": 1}, {"emoji": "🎨", "nume": "Își poate schimba culoarea", "cutie": 0}, {"emoji": "💙", "nume": "Are sângele albastru", "cutie": 0}, {"emoji": "1️⃣", "nume": "Are o singură inimă", "cutie": 1}]},
       ceCrezi: {
@@ -298,7 +346,7 @@ window.CAIETE.push({
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         },
         {
-          text: "Sângele nostru e roșu. Sângele caracatiței e albastru. Sângele ei are cupru, metalul din firele electrice, și de aceea e albastru. El duce oxigenul prin corp.",
+          text: "Sângele nostru e roșu. Sângele caracatiței e albastru. Sângele ei are cupru, metalul din firele electrice, și de aceea e albastru. Sângele duce oxigenul prin corp.",
           q: "De ce e albastru sângele caracatiței?",
           opts: ["Are cupru în el", "Mănâncă alge albastre", "Apa îl face albastru"],
           ans: 0,
@@ -330,6 +378,14 @@ window.CAIETE.push({
       id: "z1-07",
       titlu: "Coralii sunt animale",
       emoji: "🪸",
+      incearca: {
+        emoji: "🪸",
+        titlu: "Desenează un coral",
+        aiNevoie: ["hârtie", "creioane colorate"],
+        pasi: ["Desenează pe hârtie o cană mică. Așa e scheletul unui polip.", "Adaugă opt brațe subțiri care ies din cană.", "Desenează lângă ea încă 10 căni la fel, ca să ai un coral."],
+        ceObservi: "Un coral adevărat e făcut din sute sau mii de polipi mici, ca cei desenați de tine. Cu brațele subțiri își prind hrana.",
+        cuAdult: false
+      },
       adancime: 10,
       joc: {"tip": "sortare", "cerinta": "Animal sau plantă?", "cutii": ["Animal", "Plantă"], "elemente": [{"emoji": "🪸", "nume": "Coralul", "cutie": 0}, {"emoji": "🪼", "nume": "Meduza", "cutie": 0}, {"emoji": "🌿", "nume": "Iarba de mare", "cutie": 1}, {"emoji": "🐠", "nume": "Căluțul de mare", "cutie": 0}, {"emoji": "🌱", "nume": "Plantele mici din plancton", "cutie": 1}]},
       ceCrezi: {
@@ -349,12 +405,12 @@ window.CAIETE.push({
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         },
         {
-          text: "Polipii își prind hrana cu niște brațe subțiri. Brațele o înțeapă, la fel ca la o meduză.",
+          text: "Polipii își prind hrana cu niște brațe subțiri. Brațele o înțeapă, la fel ca o meduză. Polipii de la coralul de bambus au câte opt brațe.",
           q: "Cu ce își prinde polipul hrana?",
           opts: ["Cu dinții", "Cu brațele lui subțiri", "Cu rădăcinile"],
           ans: 1,
           dovada: "Polipii își prind hrana cu niște brațe subțiri.",
-          vizual: { tip: "imagine", emoji: "🪸🪼", text: "brațe subțiri care înțeapă, ca la meduză" },
+          vizual: { tip: "numar", n: 8, emoji: "〰️" },
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         },
         {
@@ -366,7 +422,7 @@ window.CAIETE.push({
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         },
         {
-          text: "Unii corali trăiesc împreună cu niște alge mici. Coralul primește hrană de la alge, iar el le ajută la rândul lui.",
+          text: "Unii corali trăiesc împreună cu niște alge mici. Coralul primește hrană de la alge și le ajută și el la rândul lui.",
           q: "Ce primește coralul de la alge?",
           opts: ["Hrană", "Scheletul", "Brațele"],
           ans: 0,
@@ -388,6 +444,14 @@ window.CAIETE.push({
       id: "z1-08",
       titlu: "Broasca țestoasă de mare",
       emoji: "🐢",
+      incearca: {
+        emoji: "🥚",
+        titlu: "Cât de multe sunt 110 ouă",
+        aiNevoie: ["orez sau fasole", "un castron"],
+        pasi: ["Pune boabe de orez sau de fasole într-un castron. Nu le băga în gură.", "Numără 110 boabe, în grămezi de câte 10.", "Pune toate grămezile într-un castron și uită-te în el."],
+        ceObservi: "Atâtea ouă pune o broască țestoasă verde într-un cuib. Ea face un cuib nou la fiecare două săptămâni, timp de câteva luni.",
+        cuAdult: false
+      },
       adancime: 10,
       joc: {"tip": "ordine", "cerinta": "Ce se întâmplă cu ouăle broaștei țestoase? Pune pașii în ordine.", "elemente": [{"emoji": "🐢", "nume": "Mama iese din mare pe plajă"}, {"emoji": "🥚", "nume": "Pune ouăle în nisip"}, {"emoji": "🐣", "nume": "Puii ies din cuib"}, {"emoji": "🌊", "nume": "Puii înoată departe de țărm"}]},
       ceCrezi: {
@@ -425,8 +489,8 @@ window.CAIETE.push({
         },
         {
           text: "După ce ies din cuib, puii înoată departe de țărm.",
-          q: "Unde înoată puii după ce ies din cuib?",
-          opts: ["Departe de țărm", "Înapoi spre plajă", "Spre locul unde au fost ouăle"],
+          q: "Ce fac puii după ce ies din cuib?",
+          opts: ["Înoată departe de țărm", "Rămân pe plajă", "Se ascund în nisip"],
           ans: 0,
           dovada: "puii înoată departe de țărm",
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
@@ -446,6 +510,14 @@ window.CAIETE.push({
       id: "z1-09",
       titlu: "Rechinii nu au oase",
       emoji: "🦈",
+      incearca: {
+        emoji: "👃",
+        titlu: "Cartilajul din nasul tău",
+        aiNevoie: ["mâinile tale"],
+        pasi: ["Apasă ușor pe vârful nasului, apoi pe ureche.", "Apoi apasă pe osul de la încheietura mâinii.", "Care se îndoaie și care nu?"],
+        ceObservi: "Vârful nasului și urechea se îndoaie, pentru că sunt din cartilaj. Osul de la încheietură nu se îndoaie. Rechinul are tot scheletul ca vârful nasului tău.",
+        cuAdult: false
+      },
       adancime: 100,
       joc: {"tip": "sortare", "cerinta": "Os sau cartilaj?", "cutii": ["Os", "Cartilaj"], "elemente": [{"emoji": "🦈", "nume": "Scheletul rechinului", "cutie": 1}, {"emoji": "👃", "nume": "Vârful nasului tău", "cutie": 1}, {"emoji": "👂", "nume": "Urechea ta", "cutie": 1}, {"emoji": "🦵", "nume": "Piciorul tău, pe dinăuntru", "cutie": 0}]},
       ceCrezi: {
@@ -483,12 +555,12 @@ window.CAIETE.push({
           sursa: "https://avesis.cu.edu.tr/yayin/a69136c8-1c5c-4647-b814-f0887226f9bd/age-growth-reproduction-and-feeding-of-the-spurdog-squalus-acanthias-linnaeus-1758-in-the-south-eastern-black-sea"
         },
         {
-          text: "Câinele de mare are spini mari la cele două înotătoare de pe spate. Femelele nu pun ouă. Ele nasc pui vii.",
+          text: "Câinele de mare are spini mari la cele două înotătoare de pe spate. Femelele nu pun ouă. Ele nasc pui vii. Femela crește până la 1,2 metri, ceva mai puțin decât tine.",
           q: "Cum vin pe lume puii de câine de mare?",
           opts: ["Se nasc vii", "Ies din ouă", "Cresc într-o pungă"],
           ans: 0,
           dovada: "Ele nasc pui vii.",
-          vizual: { tip: "imagine", emoji: "🦈🐟", text: "nasc pui vii, nu pun ouă" },
+          vizual: { tip: "marime", emoji: "🦈", metri: 1.2, nume: "femela câinelui de mare", sub: true },
           sursa: "https://www.fisheries.noaa.gov/species/atlantic-spiny-dogfish"
         }
       ],
@@ -506,6 +578,14 @@ window.CAIETE.push({
       id: "z1-10",
       titlu: "Cine pe cine mănâncă",
       emoji: "🔗",
+      incearca: {
+        emoji: "🔗",
+        titlu: "Șirul tău de jucării",
+        aiNevoie: ["4 jucării sau 4 desene mici"],
+        pasi: ["Alege 4 jucării sau desenează 4 cercuri pe hârtie.", "Pune-le în rând: plante mici, animale mici, pești mici, câinele de mare.", "Treci cu degetul de la fiecare la cel care îl mănâncă."],
+        ceObservi: "Totul pornește de la plantele mici, din stânga. Fiecare e mâncat de cel de după el, iar la capăt e câinele de mare.",
+        cuAdult: false
+      },
       adancime: 0,
       joc: {"tip": "lant", "cerinta": "Construiește șirul cine pe cine mănâncă. Începe cu cel care e mâncat primul.", "elemente": [{"emoji": "🌱", "nume": "plante mici"}, {"emoji": "🦐", "nume": "animale mici"}, {"emoji": "🐟", "nume": "pești mici"}, {"emoji": "🦈", "nume": "câinele de mare"}], "bravo": "Gata. Plantele mici sunt mâncate de animale mici, iar la capăt e câinele de mare."},
       ceCrezi: {

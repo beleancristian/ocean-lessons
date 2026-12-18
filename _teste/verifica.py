@@ -9,7 +9,7 @@ erori, avert = [], []
 GRELE = ["fecund", "hemocianin", "cromatofor", "dioxid", "fotosintez", "dizolvat", "ramificat", "opercul", "organ",
          "microscopic", "trofic", "prădător", "viețuitoare", "specie", "specii", "se hrănește", "reptil", "fitoplancton",
          "zooplancton", "proteină", "pigment", "colonie", "calcar", "orificiu", "respirator", "matur", "mamifer"]
-VIZUALE = {"marime": ("emoji", "metri", "nume"), "adancime": ("metri",), "numar": ("n", "emoji"), "lant": ("pasi",), "imagine": ("emoji", "text")}
+VIZUALE = {"cantar": ("stanga", "dreapta"), "marime": ("emoji", "metri", "nume"), "adancime": ("metri",), "numar": ("n", "emoji"), "lant": ("pasi",), "imagine": ("emoji", "text")}
 
 def incarca():
     fisiere = sorted(glob.glob(os.path.join(RAD, "continut", "caiet-*.js")))
@@ -28,6 +28,9 @@ def vizual(loc, v):
     if t not in VIZUALE: erori.append(f"{loc}: vizual cu tip necunoscut {t}"); return
     for k in VIZUALE[t]:
         if k not in v: erori.append(f"{loc}: vizualul {t} nu are {k}")
+    if t == "cantar":
+        for k in ("stanga", "dreapta"):
+            if not all(c in v.get(k, {}) for c in ("emoji", "nume", "cat")): erori.append(f"{loc}: cântarul are nevoie de emoji, nume, cat pe {k}")
     if t == "numar" and not (1 <= v.get("n", 0) <= 200): erori.append(f"{loc}: numărul trebuie între 1 și 200")
     if t == "lant" and not (2 <= len(v.get("pasi", [])) <= 5): erori.append(f"{loc}: lanțul are 2-5 pași")
 
@@ -47,6 +50,24 @@ def joc(loc, j):
         for x in c: text_curat(loc + " joc", x)
         folosite = {e.get("cutie") for e in el}
         if folosite != {0, 1}: erori.append(f"{loc}: fiecare cutie trebuie să primească ceva, și nimic în afara lor")
+
+# Lucruri care nu au ce căuta într-o încercare făcută de un copil singur acasă
+PERICOL = ["foc", "chibrit", "brichet", "lumânare", "cuțit", "foarfec", "aragaz", "cuptor", "priză", "fierbe", "fierbinte",
+           "baie singur", "cadă", "piscin", "medicament", "detergent", "înghite", "gust", "mănânci", "mănânce"]
+
+def incearca(loc, x):
+    if x is None: erori.append(f"{loc}: lipsește „Încearcă și tu” (incearca)"); return
+    for k in ("titlu", "pasi", "ceObservi"):
+        if k not in x: erori.append(f"{loc} incearca: lipsește {k}")
+    pasi = x.get("pasi", [])
+    if not 2 <= len(pasi) <= 4: erori.append(f"{loc} incearca: 2-4 pași")
+    tot = " ".join([x.get("titlu", ""), x.get("ceObservi", "")] + pasi + x.get("aiNevoie", []))
+    text_curat(loc + " incearca", tot)
+    for t in pasi:
+        if cuvinte(t) > 18: erori.append(f"{loc} incearca: pas de {cuvinte(t)} cuvinte, maximum 18")
+    if cuvinte(x.get("ceObservi", "")) > 40: erori.append(f"{loc} incearca: ceObservi peste 40 de cuvinte")
+    for g in PERICOL:
+        if re.search(r"(?<!\w)" + g, tot, re.I) and not x.get("cuAdult"): erori.append(f"{loc} incearca: „{g}” cere cuAdult: true sau altă încercare")
 
 def text_curat(loc, s):
     if re.search(r"[—–]", s): erori.append(f"{loc}: liniuță lungă")
@@ -98,6 +119,10 @@ def main():
                 variante(loc, x.get("opts", []), x.get("ans"), lung)
                 vizual(loc, x.get("vizual"))
             joc(L, l.get("joc"))
+            incearca(L, l.get("incearca"))
+            imagini = sum(1 for x in b if (x.get("vizual") or {}).get("tip") == "imagine")
+            altele = sum(1 for x in b if x.get("vizual") and x["vizual"].get("tip") != "imagine")
+            if altele < 1 or imagini > 2: erori.append(f"{L}: cel puțin un desen care compară (mărime, adâncime, număr, lanț, cântar) și cel mult 2 de tip imagine")
             if sum(1 for x in b if x.get("vizual")) < 2: erori.append(f"{L}: cel puțin 2 bucăți cu desen (vizual)")
             f = l.get("foto", [])
             if len(f) > 3: erori.append(f"{L}: maximum 3 fotografii")
