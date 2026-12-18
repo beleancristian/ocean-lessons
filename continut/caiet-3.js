@@ -14,7 +14,7 @@ window.CAIETE.push({
         emoji: "🙈",
         titlu: "Întunericul din palme",
         aiNevoie: ["mâinile tale"],
-        pasi: ["Stai pe un scaun, într-o cameră luminată.", "Acoperă-ți ochii ușor cu palmele, fără să apeși pe ochi, și numără până la 5.", "Ia mâinile de la ochi și uită-te în jur."],
+        pasi: ["Stai pe un scaun, într-o cameră luminată.", "Acoperă-ți ochii ușor cu palmele, fără să apeși pe ei, și numără până la 5.", "Ia mâinile de la ochi și uită-te în jur."],
         ceObservi: "Cu palmele pe ochi nu vezi nimic. Așa e jos, sub 1.000 de metri: lumina soarelui nu mai ajunge deloc. Singura lumină o fac animalele.",
         cuAdult: false
       },
@@ -22,7 +22,7 @@ window.CAIETE.push({
       joc: {"tip": "ordine", "cerinta": "Pune etajele oceanului în ordine, de sus în jos.", "elemente": [{"emoji": "☀️", "nume": "Zona luminată"}, {"emoji": "🌆", "nume": "Zona amurgului"}, {"emoji": "🌑", "nume": "Zona întunecată"}], "bravo": "Gata. Zona întunecată e al treilea etaj al oceanului."},
       ceCrezi: {
         q: "Submarinul tău mic a trecut de 1.000 de metri. Stingi farul. Ce crezi că se vede pe geam?",
-        opts: ["Întuneric, cu mici luminițe făcute de animale", "Albastru închis, cu puțin soare care mai ajunge", "Albastru deschis, ca într-o piscină"],
+        opts: ["Întuneric, cu mici luminițe făcute de animale", "Albastru închis, cu puțină lumină de la soare", "Albastru deschis, ca într-o piscină"],
         ans: 0,
         explic: "Întuneric, cu mici luminițe. Soarele nu mai ajunge aici, iar luminile le fac animalele."
       },
@@ -65,14 +65,14 @@ window.CAIETE.push({
         emoji: "🖍️",
         titlu: "Lumini în întuneric",
         aiNevoie: ["hârtie neagră sau albastru închis", "un creion galben sau alb"],
-        pasi: ["Desenează pe hârtia închisă un pește cu creionul galben sau alb, doar cu linii subțiri.", "Adaugă câteva puncte mari pe burta lui, tot cu creionul galben sau alb.", "Uită-te la desen de la depărtare."],
+        pasi: ["Desenează pe hârtia închisă la culoare un pește cu creionul galben sau alb, doar cu linii subțiri.", "Adaugă câteva puncte mari pe burta lui, tot cu creionul galben sau alb.", "Uită-te la desen de la depărtare."],
         ceObservi: "Pe hârtia închisă la culoare se văd mai ales punctele de lumină. În zona întunecată, multe animale își fac singure lumina și se văd așa.",
         cuAdult: false
       },
       adancime: 1000,
       joc: {"tip": "sortare", "cerinta": "De unde vine lumina?", "cutii": ["De la soare", "O fac animalele"], "elemente": [{"emoji": "🏖️", "nume": "Lumina de pe plajă", "cutie": 0}, {"emoji": "🌑", "nume": "Lumina de la 2.000 de metri adâncime", "cutie": 1}, {"emoji": "🐟", "nume": "Lumina unui animal din adânc, cu care atrage hrană", "cutie": 1}, {"emoji": "🦠", "nume": "Lumina unor bacterii din adânc", "cutie": 1}, {"emoji": "🌤️", "nume": "Lumina de la suprafața mării", "cutie": 0}]},
       ceCrezi: {
-        q: "Cu farul stins, apar luminițe pe geamul submarinului. Ce crezi că sunt?",
+        q: "Cu farul stins, apar luminițe dincolo de geamul submarinului. Ce crezi că sunt?",
         opts: ["Animale care își fac singure lumina", "Pietre care strălucesc pe fundul mării", "Lumină de la soare, care ajunge pe ici pe colo"],
         ans: 0,
         explic: "Sunt animale care își fac singure lumina, în corpul lor."
@@ -88,7 +88,7 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/biolum.html"
         },
         {
-          text: "Într-un loc din ocean, lângă coasta Californiei, cercetătorii au numărat animalele. Au privit de la suprafață până la 3.900 de metri. Din 100 de animale văzute, cam 76 își puteau face singure lumina. Asta înseamnă cam 3 din 4.",
+          text: "Într-un loc din ocean, lângă coasta Californiei, cercetătorii au numărat animalele. S-au uitat de la suprafață până la 3.900 de metri. Din 100 de animale văzute, cam 76 își puteau face singure lumina. Asta înseamnă cam 3 din 4.",
           q: "Ce au arătat numărătoarea și desenul cercetătorilor?",
           opts: ["Cele mai multe animale își pot face lumină", "Doar câteva animale își pot face lumină", "Jumătate din animale își pot face lumină"],
           ans: 0,
@@ -98,7 +98,7 @@ window.CAIETE.push({
         },
         {
           text: "Animalele folosesc lumina în mai multe feluri. Unele o folosesc ca să se ferească de cei care le vânează. Altele atrag hrana cu ea.",
-          q: "La ce le ajută lumina animalelor din adânc?",
+          q: "La ce le folosește lumina animalelor din adânc?",
           opts: ["Să se apere sau să atragă hrană", "Să găsească drumul spre suprafață", "Să se încălzească în apa rece"],
           ans: 0,
           dovada: "Altele atrag hrana cu ea.",
@@ -116,15 +116,15 @@ window.CAIETE.push({
         emoji: "🧵",
         titlu: "Fă-ți un pește-pescar",
         aiNevoie: ["un pai sau o lingură de lemn", "un fir de ață", "hârtie galbenă", "bandă adezivă"],
-        pasi: ["Rupe un cerc mic din hârtia galbenă și leagă-l de capătul unui fir de ață.", "Lipește celălalt capăt al ațului cu bandă adezivă de un pai sau de o lingură de lemn.", "Ține capătul paiului pe frunte, ca să atârne cercul în fața ta."],
+        pasi: ["Rupe un cerc mic din hârtia galbenă și leagă-l de capătul unui fir de ață.", "Lipește celălalt capăt al aței cu bandă adezivă de un pai sau de o lingură de lemn.", "Ține capătul paiului pe frunte, ca să atârne cercul în fața ta."],
         ceObservi: "Așa arată peștele-pescar: un fir lung pe frunte și o lumină care atârnă în fața gurii. Peștii mici vin spre lumină, iar el așteaptă.",
         cuAdult: false
       },
       adancime: 1000,
       joc: {"tip": "ordine", "cerinta": "Cum prinde peștele-pescar hrana? Pune pașii în ordine.", "elemente": [{"emoji": "🦠", "nume": "Bacteriile din undiță fac lumină"}, {"emoji": "🎣", "nume": "Peștele-pescar stă nemișcat"}, {"emoji": "🐟", "nume": "Un pește mic vine spre lumină"}, {"emoji": "🦷", "nume": "Peștele-pescar îl prinde cu gura mare"}], "bravo": "Gata. Peștele-pescar nu aleargă după hrană, o așteaptă."},
       ceCrezi: {
-        q: "Submarinul tău mic coboară mai departe. Pe geam atârnă în întuneric o lumină mică. Cine crezi că o ține?",
-        opts: ["Un pește cu gura mare, care așteaptă", "O meduză, care plutește pe acolo", "Un crab, care umblă pe fund"],
+        q: "Submarinul tău mic coboară mai departe. Dincolo de geam atârnă în întuneric o lumină mică. Cine crezi că o ține?",
+        opts: ["Un pește cu gura mare, care așteaptă", "O meduză, care plutește pe acolo", "Un crab, care umblă pe fundul mării"],
         ans: 0,
         explic: "Un pește-pescar. Lumina lui cheamă pești mici aproape de gura lui."
       },
@@ -141,7 +141,7 @@ window.CAIETE.push({
         {
           text: "Lumina din undiță vine de la bacterii. Bacteriile sunt ființe vii atât de mici că nu le vezi cu ochiul liber. Ele trăiesc în capătul undiței și strălucesc acolo.",
           q: "De unde vine lumina din undița peștelui-pescar?",
-          opts: ["De la bacterii care trăiesc în ea", "De la ochii peștelui, care strălucesc", "De la un animal mic, ținut prins în undiță"],
+          opts: ["De la bacterii care trăiesc în ea", "De la ochii peștelui, care strălucesc", "De la un animal mic, prins în undiță"],
           ans: 0,
           dovada: "Lumina din undiță vine de la bacterii.",
           vizual: { tip: "imagine", emoji: "🦠💡", text: "bacterii mici fac lumina" },
@@ -157,7 +157,7 @@ window.CAIETE.push({
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/anglerfish"
         },
         {
-          text: "La unele feluri de pește-pescar, femela ajunge la 29 de centimetri. Masculul are doar 2,8 centimetri, cam de zece ori mai mic. Masculul se prinde de femelă și rămâne lipit de ea.",
+          text: "La unele feluri de pește-pescar, femela ajunge la 29 de centimetri. Masculul are doar 2,8 centimetri, e cam de zece ori mai mic. Masculul se prinde de femelă și rămâne lipit de ea.",
           q: "Ce face masculul peștelui-pescar când găsește o femelă?",
           opts: ["Se prinde de ea și rămâne lipit", "O ajută să prindă hrană, cu lumina lui", "Se întoarce singur, în adâncul oceanului"],
           ans: 0,
@@ -184,7 +184,7 @@ window.CAIETE.push({
         emoji: "📏",
         titlu: "Cât de mare e un ochi de calmar",
         aiNevoie: ["o riglă de 30 de centimetri", "o minge de fotbal, dacă ai"],
-        pasi: ["Pune degetul mare la 0 pe riglă și arătătorul la 27 de centimetri.", "Ia rigla jos și ține degetele depărtate la fel.", "Ține degetele în fața ta, cu brațul întins, ca să vezi cât de mare e ochiul."],
+        pasi: ["Pune degetul mare la 0 pe riglă și arătătorul la 27 de centimetri.", "Lasă rigla jos și ține degetele depărtate la fel.", "Ține degetele în fața ta, cu brațul întins, ca să vezi cât de mare e ochiul."],
         ceObservi: "Între degete vezi cât de mare e ochiul unui calmar colosal viu, cam cât o minge de fotbal. Dacă ai o minge, ține-o lângă degete și compară.",
         cuAdult: false
       },
@@ -216,11 +216,11 @@ window.CAIETE.push({
           sursa: "https://www.tepapa.govt.nz/discover-collections/read-watch-play/science/anatomy-colossal-squid/eyes-colossal-squid"
         },
         {
-          text: "Ochiul are un punct negru mare în mijloc. El lasă să intre multă lumină în ochi. Jos, în întuneric, orice fărâmă de lumină ajută.",
+          text: "Ochiul are un punct negru mare în mijloc. Prin el intră multă lumină în ochi. Jos, în întuneric, orice fărâmă de lumină ajută.",
           q: "La ce îi folosește calmarului punctul negru mare din ochi?",
           opts: ["Lasă să intre multă lumină", "Îl apără de lumina soarelui", "Sperie dușmanii din jur"],
           ans: 0,
-          dovada: "El lasă să intre multă lumină în ochi.",
+          dovada: "Prin el intră multă lumină în ochi.",
           vizual: { tip: "imagine", emoji: "👁️🌑", text: "ochi mare, care strânge puțina lumină" },
           sursa: "https://www.tepapa.govt.nz/discover-collections/read-watch-play/science/anatomy-colossal-squid/eyes-colossal-squid"
         },
@@ -259,8 +259,8 @@ window.CAIETE.push({
       adancime: 2000,
       joc: {"tip": "sortare", "cerinta": "Cam 4 grade sau mult mai caldă?", "cutii": ["Cam 4 grade", "Mult mai caldă"], "elemente": [{"emoji": "🌑", "nume": "Apa din zona întunecată, vara", "cutie": 0}, {"emoji": "🌑", "nume": "Apa din zona întunecată, iarna", "cutie": 0}, {"emoji": "🧊", "nume": "Aerul din frigider", "cutie": 0}, {"emoji": "🔥", "nume": "Apa de la suprafață, într-o mare foarte caldă din Asia", "cutie": 1}]},
       ceCrezi: {
-        q: "Pe peretele submarinului e un termometru. Dacă ai sta jos un an întreg, cum s-ar schimba temperatura de pe geam?",
-        opts: ["Aproape deloc, tot anul la fel", "Mai caldă vara, mai rece iarna", "Mai caldă ziua, mai rece noaptea"],
+        q: "Pe peretele submarinului e un termometru. Dacă ai sta jos un an întreg, cum s-ar schimba temperatura de pe termometru?",
+        opts: ["Aproape deloc, tot anul la fel", "Ar fi mai mare vara, mai mică iarna", "Ar fi mai mare ziua, mai mică noaptea"],
         ans: 0,
         explic: "Aproape deloc. Apa de aici rămâne cam la 4 grade, tot anul."
       },
@@ -310,10 +310,10 @@ window.CAIETE.push({
       adancime: 1000,
       joc: {"tip": "ordine", "cerinta": "Drumul zăpezii marine. Pune pașii în ordine.", "elemente": [{"emoji": "🐟", "nume": "Plante și animale mor în apa de sus"}, {"emoji": "❄️", "nume": "Resturile devin fulgi de zăpadă marină"}, {"emoji": "⏳", "nume": "Fulgii cad săptămâni întregi"}, {"emoji": "🦐", "nume": "Animalele din adânc îi prind sau îi adună"}], "bravo": "Gata. Zăpada marină aduce hrană în întunericul de jos."},
       ceCrezi: {
-        q: "Pe geamul submarinului trec fulgi albi, care coboară încet. Cât crezi că sunt de mari?",
-        opts: ["Unii ajung de câțiva centimetri", "Toți sunt mici, cât un fir de nisip", "Toți sunt mari, cât o minge"],
+        q: "Dincolo de geamul submarinului trec fulgi albi, care coboară încet. Cât crezi că sunt de mari?",
+        opts: ["Unii ajung la câțiva centimetri", "Toți sunt mici, cât un fir de nisip", "Toți sunt mari, cât o minge"],
         ans: 0,
-        explic: "Unii ajung de câțiva centimetri. Fulgii cresc pe drum."
+        explic: "Unii ajung la câțiva centimetri. Fulgii cresc pe drum."
       },
       bucati: [
         {
@@ -328,7 +328,7 @@ window.CAIETE.push({
         {
           text: "Fulgii cad încet. Unii cad săptămâni întregi până ajung pe fund. Pe drum, fulgii cresc. Unii ajung să aibă câțiva centimetri.",
           q: "Cât de repede cad fulgii de zăpadă marină?",
-          opts: ["Încet, uneori săptămâni întregi", "Repede, într-o singură zi", "Într-un ceas sau două"],
+          opts: ["Încet, uneori săptămâni întregi", "Repede, într-o singură zi", "Într-o oră sau două"],
           ans: 0,
           dovada: "Unii cad săptămâni întregi până ajung pe fund.",
           vizual: { tip: "imagine", emoji: "⏳❄️", text: "unii fulgi cad săptămâni întregi" },
@@ -368,7 +368,7 @@ window.CAIETE.push({
         cuAdult: false
       },
       adancime: 1000,
-      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals despre anghila-pelican?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🥅", "nume": "Își umflă gura ca pe o plasă", "cutie": 0}, {"emoji": "👀", "nume": "Are ochi foarte mari", "cutie": 1}, {"emoji": "💡", "nume": "Are o lumină la vârful cozii", "cutie": 0}, {"emoji": "🎈", "nume": "Stomacul i se poate lărgi", "cutie": 0}, {"emoji": "☀️", "nume": "Trăiește lângă suprafață, în soare", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals despre anghila-pelican?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🥅", "nume": "Își umflă gura ca o plasă", "cutie": 0}, {"emoji": "👀", "nume": "Are ochi foarte mari", "cutie": 1}, {"emoji": "💡", "nume": "Are o lumină la vârful cozii", "cutie": 0}, {"emoji": "🎈", "nume": "Stomacul i se poate lărgi", "cutie": 0}, {"emoji": "☀️", "nume": "Trăiește lângă suprafață, în soare", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău mic zărește un pește lung cam cât tine, cu o lumină la coadă. Ce culoare crezi că are lumina?",
         opts: ["Roz, uneori roșie", "Albastră, ca a altor animale", "Verde, ca iarba"],
@@ -377,11 +377,11 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Anghila-pelican are cam un metru lungime, ceva mai puțin decât tine. Când simte hrană aproape, își umflă gura ca pe o plasă mare.",
+          text: "Anghila-pelican are cam un metru lungime, ceva mai puțin decât tine. Când simte hrană aproape, își umflă gura ca o plasă mare.",
           q: "Cum își folosește anghila-pelican gura?",
-          opts: ["Și-o umflă ca pe o plasă", "Mușcă hrana cu dinți mari, ca un rechin", "O folosește ca să înoate mai repede"],
+          opts: ["Și-o umflă ca o plasă", "Mușcă hrana cu dinți mari, ca un rechin", "O folosește ca să înoate mai repede"],
           ans: 0,
-          dovada: "Când simte hrană aproape, își umflă gura ca pe o plasă mare.",
+          dovada: "Când simte hrană aproape, își umflă gura ca o plasă mare.",
           vizual: { tip: "marime", emoji: "🐟", metri: 1, nume: "anghila-pelican", sub: true },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/pelican-eel/"
         },
@@ -405,7 +405,7 @@ window.CAIETE.push({
         },
         {
           text: "Gâtul și stomacul ei se pot lărgi. Așa încape multă hrană în ea. Trăiește între 500 și 3.000 de metri adâncime.",
-          q: "Cum încape în ea o hrană multă sau mare?",
+          q: "Cum încape în ea multă hrană sau un animal mare?",
           opts: ["Gâtul și stomacul i se lărgesc", "Rupe hrana în bucăți mici, cu dinții", "Mănâncă puțin, dar de multe ori"],
           ans: 0,
           dovada: "Gâtul și stomacul ei se pot lărgi.",
@@ -418,7 +418,7 @@ window.CAIETE.push({
           emoji: "🐟",
           nume: "Anghila-pelican",
           adancime: 1000,
-          fapt: "Anghila-pelican își umflă gura ca pe o plasă mare și poate prinde un calmar sau o grămadă de creveți.",
+          fapt: "Anghila-pelican își umflă gura ca o plasă mare și poate prinde un calmar sau o grămadă de creveți.",
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/pelican-eel/"
         }
       ]
@@ -438,7 +438,7 @@ window.CAIETE.push({
       adancime: 2891,
       joc: {"tip": "ordine", "cerinta": "Ce se întâmplă cu o balenă moartă? Pune pașii în ordine.", "elemente": [{"emoji": "🐋", "nume": "Balena moare și coboară spre fund"}, {"emoji": "🦀", "nume": "Animalele mănâncă carnea în câteva luni"}, {"emoji": "🦴", "nume": "Rămân doar oasele"}, {"emoji": "🪱", "nume": "Oasele hrănesc animale ani de zile"}], "bravo": "Gata. O balenă hrănește animale din adânc ani întregi."},
       ceCrezi: {
-        q: "Farul submarinului găsește pe fund un schelet uriaș de balenă. Cum crezi că a ajuns acolo?",
+        q: "Farul submarinului luminează pe fund un schelet uriaș de balenă. Cum crezi că a ajuns acolo?",
         opts: ["A murit sus și a coborât încet", "A înotat până jos și a rămas acolo", "Curenții au adus-o de la mal"],
         ans: 0,
         explic: "A murit sus și corpul ei a coborât încet spre fund."
@@ -486,7 +486,7 @@ window.CAIETE.push({
           emoji: "🪱",
           nume: "Viermele Osedax",
           adancime: 2891,
-          fapt: "Viermele Osedax nu are gură, nici stomac. Își face rădăcini în oasele balenei, iar bacteriile din ele sparg grăsimea din os.",
+          fapt: "Viermele Osedax nu are nici gură, nici stomac. Își face rădăcini în oasele balenei, iar bacteriile din ele sparg grăsimea din os.",
           sursa: "https://www.mbari.org/whale-carcass-yields-bone-devouring-worms/"
         }
       ]
@@ -523,8 +523,8 @@ window.CAIETE.push({
         },
         {
           text: "Doi colți lungi ies din falca de jos și trec de ochi. Dinții lui sunt subțiri, ca niște ace.",
-          q: "Cum sunt colții lungi ai peștelui-viperă?",
-          opts: ["Lungi, încât trec de ochi", "Mici, ascunși în gură", "Scurți, dar foarte groși"],
+          q: "Cum sunt colții peștelui-viperă?",
+          opts: ["Atât de lungi, că trec de ochi", "Mici, ascunși în gură", "Scurți, dar foarte groși"],
           ans: 0,
           dovada: "Doi colți lungi ies din falca de jos și trec de ochi.",
           vizual: { tip: "imagine", emoji: "🐟🦷", text: "colți lungi, mai sus de ochi" },
@@ -590,7 +590,7 @@ window.CAIETE.push({
         },
         {
           text: "O soluție e lumina. Peștele-pescar, pe care l-ai întâlnit mai devreme, își cheamă hrana cu o lumină. El nu o mai caută. Așteaptă și o lasă să vină la el.",
-          q: "Cum nu obosește peștele-pescar când își caută hrana?",
+          q: "Cum face peștele-pescar să nu obosească când își caută hrana?",
           opts: ["Așteaptă ca hrana să vină la el", "Înoată încet, dar toată ziua", "Se odihnește des, pe fund"],
           ans: 0,
           dovada: "Așteaptă și o lasă să vină la el.",
@@ -598,7 +598,7 @@ window.CAIETE.push({
           sursa: "https://oceanexplorer.noaa.gov/?p=5414"
         },
         {
-          text: "O altă soluție e să simtă mișcările apei. Peștele-balenă are pe cap și pe corp găurele mari. Ele simt mișcările apei. Ochii lui nu pot forma imagini, deci nu vede forme.",
+          text: "O altă soluție e să simtă mișcările apei. Peștele-balenă are pe cap și pe corp găurele mari. Ele simt mișcările apei. Ochii lui nu pot forma imagini, așa că nu vede cum arată lucrurile din jur.",
           q: "Ce simt găurelele peștelui-balenă?",
           opts: ["Mișcările apei din jur", "Mirosul hranei din apă", "Căldura corpului altor pești"],
           ans: 0,
@@ -607,11 +607,11 @@ window.CAIETE.push({
           sursa: "https://www.mbari.org/animal/whalefish/"
         },
         {
-          text: "Peștele-colț stă nemișcat și așteaptă. Linia întunecată de pe părțile corpului lui simte chiar și mișcări foarte mici. El crește până la 18 centimetri, cam cât un creion.",
+          text: "Peștele-colț stă nemișcat și așteaptă. Linia întunecată de pe laturile corpului lui simte chiar și mișcări foarte mici. El crește până la 18 centimetri, cam cât un creion.",
           q: "Cu ce simte peștele-colț mișcările din jur?",
           opts: ["Cu linia de pe laturile corpului", "Cu o lumină lungă, de pe frunte", "Cu doi colți lungi, din fața gurii"],
           ans: 0,
-          dovada: "Linia întunecată de pe părțile corpului lui simte chiar și mișcări foarte mici.",
+          dovada: "Linia întunecată de pe laturile corpului lui simte chiar și mișcări foarte mici.",
           vizual: { tip: "marime", emoji: "🐟", metri: 0.18, nume: "peștele-colț", sub: true },
           sursa: "https://www.mbari.org/animal/fangtooth/"
         }
