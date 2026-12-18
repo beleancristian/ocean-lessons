@@ -1,5 +1,6 @@
 // Caietul 2. Zona amurgului (200 - 1.000 m)
 // Format: vezi _teste/verifica.py și BRIEF-AJUTOR.md. Fiecare bucată are `sursa` și `dovada` copiată exact din `text`.
+// Firul poveștii: ea coboară cu un submarin mic, cu far. Fiecare lecție începe cu un rând de scufundare, în ceCrezi.q.
 window.CAIETE = window.CAIETE || [];
 window.CAIETE.push({
   id: "z2",
@@ -8,59 +9,59 @@ window.CAIETE.push({
   lectii: [
     {
       id: "z2-01",
-      titlu: "Lumina se stinge: roșul dispare primul",
+      titlu: "Cum se stinge lumina pe drumul în jos",
       emoji: "🌆",
       incearca: {
-        emoji: "🔴",
-        titlu: "Roșul care pare negru",
-        aiNevoie: ["un obiect roșu", "o cameră cu perdele"],
-        pasi: ["Pune un obiect roșu pe masă, într-o cameră cu lumină.", "Trage perdelele și stinge lumina, ca să rămână foarte puțină.", "Uită-te la obiect după un minut."],
-        ceObservi: "Când e puțină lumină, roșul arată tot mai închis, aproape negru. La fel arată animalele roșii din zona amurgului, unde nu mai ajunge lumină roșie.",
+        emoji: "🏢",
+        titlu: "Cât de adânc e 200 de metri",
+        aiNevoie: ["o fereastră sau o terasă cu vedere afară"],
+        pasi: ["Uită-te afară la cel mai înalt bloc pe care îl vezi.", "Numără etajele lui. Fiecare etaj are cam 3 metri.", "Socotește de câte ori ar încăpea blocul în 70 de etaje."],
+        ceObservi: "Zona amurgului începe la 200 de metri, cam cât un bloc de 70 de etaje. De acolo în jos ajunge foarte puțină lumină.",
         cuAdult: false
       },
       adancime: 200,
-      joc: {"tip": "ordine", "cerinta": "Pune în ordine, de sus în jos, ce se întâmplă cu lumina.", "elemente": [{"emoji": "☀️", "nume": "La suprafață: multă lumină"}, {"emoji": "🔴", "nume": "La 100 m: dispare lumina roșie"}, {"emoji": "🌆", "nume": "La 200 m: începe zona amurgului"}, {"emoji": "🌑", "nume": "La 1.000 m: întuneric tot timpul"}], "bravo": "Gata. Ai coborât prin lumină, până unde nu mai ajunge deloc."},
+      joc: {"tip": "sortare", "cerinta": "Lumina mai ajunge sau nu mai ajunge jos?", "cutii": ["Ajunge", "Nu mai ajunge"], "elemente": [{"emoji": "🔵", "nume": "Lumina albastră, în zona amurgului", "cutie": 0}, {"emoji": "🔴", "nume": "Lumina roșie, la 100 de metri", "cutie": 1}, {"emoji": "🌑", "nume": "Lumina soarelui, sub 1.000 de metri", "cutie": 1}, {"emoji": "🌆", "nume": "Puțină lumină, în zona amurgului", "cutie": 0}], "bravo": "Gata. Roșul se stinge primul, iar albastrul coboară cel mai departe."},
       ceCrezi: {
-        q: "Ce culoare de lumină dispare prima în apa adâncă?",
-        opts: ["Cea albastră", "Cea roșie", "Cea galbenă"],
-        ans: 1,
-        explic: "Cea roșie. Apa oprește întâi lumina roșie, încă de la 100 de metri."
+        q: "Am pornit submarinul și coborâm. La 40 de metri stingem farul. Ce culori ai vedea pe geam?",
+        opts: ["Doar nuanțe de albastru", "Toate culorile, dar mai întunecate", "Doar roșu și portocaliu"],
+        ans: 0,
+        explic: "Doar nuanțe de albastru. Apa a oprit deja aproape toată lumina roșie."
       },
       bucati: [
         {
-          text: "Între 200 și 1.000 de metri e zona amurgului. Acolo ajunge foarte puțină lumină. Mai jos, sub 1.000 de metri, e întuneric tot timpul.",
-          q: "Cât de multă lumină ajunge în zona amurgului?",
-          opts: ["Cât la suprafață", "Foarte puțină", "Nu ajunge deloc"],
-          ans: 1,
-          dovada: "Acolo ajunge foarte puțină lumină.",
+          text: "Am trecut de 200 de metri, cam cât un bloc de 70 de etaje. De aici până la 1.000 de metri e zona amurgului. Ajunge foarte puțină lumină. Mai jos e întuneric tot timpul.",
+          q: "Ce se întâmplă cu lumina în zona amurgului?",
+          opts: ["Ajunge foarte puțină", "Ajunge cât la suprafață", "Nu ajunge deloc"],
+          ans: 0,
+          dovada: "Ajunge foarte puțină lumină.",
           vizual: { tip: "adancime", metri: 200 },
           sursa: "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
         },
         {
-          text: "Lumina soarelui are mai multe culori. Apa oprește întâi lumina roșie. La 100 de metri, lumina roșie nu mai ajunge deloc.",
-          q: "La ce adâncime nu mai ajunge lumina roșie?",
-          opts: ["La 10 metri", "La 100 de metri", "La 1.000 de metri"],
-          ans: 1,
-          dovada: "La 100 de metri, lumina roșie nu mai ajunge deloc.",
+          text: "Lumina soarelui are mai multe culori. Apa le oprește una câte una, iar roșul dispare primul. La 20 de metri, un pește roșu arată aproape negru. La 100 de metri, lumina roșie nu mai ajunge deloc. Albastrul coboară cel mai adânc.",
+          q: "Ce se întâmplă cu lumina roșie pe drumul în jos?",
+          opts: ["Dispare prima dintre culori", "Dispare ultima dintre culori", "Rămâne la fel pe tot drumul"],
+          ans: 0,
+          dovada: "iar roșul dispare primul.",
           vizual: { tip: "adancime", metri: 100 },
-          sursa: "https://oceanexplorer.noaa.gov/?p=1945 https://oceanexplorer.noaa.gov/facts/red-color.html"
+          sursa: "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/light-ocean https://oceanexplorer.noaa.gov/facts/red-color.html"
         },
         {
-          text: "Un animal roșu arată roșu pentru că reflectă lumina roșie. Jos nu mai e lumină roșie. Animalul roșu nu are ce să reflecte și arată negru.",
+          text: "Un animal roșu trimite înapoi spre ochii tăi lumina roșie, ca o oglindă. De aceea îl vezi roșu. Jos nu mai e lumină roșie. Animalul nu are ce să trimită înapoi și arată negru.",
           q: "De ce arată negru un animal roșu din zona amurgului?",
-          opts: ["Nu are lumină roșie de reflectat", "Apa îi schimbă culoarea în negru", "Se murdărește cu nisip de pe fund"],
+          opts: ["Nu are lumină roșie de trimis înapoi", "Apa îi schimbă pielea în negru", "Își schimbă singur culoarea, să se ascundă"],
           ans: 0,
-          dovada: "Animalul roșu nu are ce să reflecte și arată negru.",
+          dovada: "Animalul nu are ce să trimită înapoi și arată negru.",
           vizual: { tip: "imagine", emoji: "🦀⬛", text: "roșu fără lumină roșie arată negru" },
           sursa: "https://oceanexplorer.noaa.gov/facts/red-color.html"
         },
         {
-          text: "Multe animale din zona amurgului sunt roșii. Un crab roșu arată negru și se pierde în întuneric. Așa e mai greu de văzut, și pentru vânători, și pentru hrana lui.",
-          q: "Ce le dă roșul animalelor din zona amurgului?",
-          opts: ["Se pierd în întuneric", "Strălucesc în întuneric", "Le ține mai cald"],
+          text: "Multe animale din zona amurgului sunt roșii. Un crab roșu arată negru și se pierde în întuneric. Așa e greu de văzut, și pentru vânători, și pentru hrana lui.",
+          q: "De ce le ajută roșul pe animalele din zona amurgului?",
+          opts: ["Se ascund bine în întuneric", "Strălucesc roșu și atrag hrana", "Se văd mai bine între ele"],
           ans: 0,
           dovada: "se pierde în întuneric",
-          sursa: "https://www.fisheries.noaa.gov/science-blog/critters-twilight-zone https://oceanexplorer.noaa.gov/?p=1945"
+          sursa: "https://www.fisheries.noaa.gov/science-blog/critters-twilight-zone https://oceanexplorer.noaa.gov/facts/red-color.html"
         }
       ],
       foto: [
@@ -75,29 +76,29 @@ window.CAIETE.push({
     },
     {
       id: "z2-02",
-      titlu: "Ochi mari pentru puțină lumină",
+      titlu: "Cum vezi când aproape nu e lumină",
       emoji: "👁️",
       incearca: {
-        emoji: "📖",
-        titlu: "Citește în lumină slabă",
-        aiNevoie: ["o carte cu litere mari", "o cameră cu perdele"],
-        pasi: ["Mergi într-o cameră și trage perdelele, ca să rămână puțină lumină.", "Ia o carte cu litere mari și uită-te la pagină.", "Deschide perdelele și uită-te iar la pagină."],
-        ceObservi: "În lumină slabă vezi mai greu. Ochii mari ai peștilor din zona amurgului prind puținul de lumină care ajunge acolo.",
+        emoji: "🍽️",
+        titlu: "Ochiul cât o farfurie",
+        aiNevoie: ["o farfurie", "o riglă", "o oglindă"],
+        pasi: ["Pune o farfurie pe masă și măsoară-i lățimea cu rigla.", "Farfuria are cam 25 de centimetri, cât ochiul unui calmar uriaș.", "Uită-te în oglindă la ochiul tău: e cam cât o cireașă."],
+        ceObservi: "Ochiul tău are cam 2 centimetri. Ochiul calmarului uriaș e cât o farfurie. Ochii mari se pricep bine la lumina slabă din zona amurgului.",
         cuAdult: false
       },
       adancime: 400,
-      joc: {"tip": "sortare", "cerinta": "Lumină multă sau lumină puțină?", "cutii": ["Lumină multă", "Lumină puțină"], "elemente": [{"emoji": "☀️", "nume": "Zona luminată", "cutie": 0}, {"emoji": "🌆", "nume": "Zona amurgului", "cutie": 1}, {"emoji": "🏖️", "nume": "Plaja la prânz", "cutie": 0}, {"emoji": "🪟", "nume": "O cameră cu perdelele trase", "cutie": 1}, {"emoji": "🌞", "nume": "O zi de vară pe câmp", "cutie": 0}]},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre ochii din zona amurgului?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "👁️", "nume": "Ochii mari se pricep la lumina slabă", "cutie": 0}, {"emoji": "🔍", "nume": "Lentila ochiului-verde adună lumina", "cutie": 0}, {"emoji": "🐟", "nume": "Peștele cu cap transparent își rotește ochii", "cutie": 0}, {"emoji": "🍒", "nume": "Ochiul calmarului uriaș e cât o cireașă", "cutie": 1}, {"emoji": "🧱", "nume": "Peștele cu cap transparent are capul din piele groasă", "cutie": 1}]},
       ceCrezi: {
-        q: "De ce au atâția pești din zona amurgului ochi mari?",
-        opts: ["Ca să prindă puțina lumină", "Ca să sperie peștii mai mari", "Ca să înoate mult mai repede"],
+        q: "Am coborât la 300 de metri. Din lumina de sus a rămas foarte puțin. Ce altă lumină ar putea vedea un pește de aici?",
+        opts: ["Lumina făcută de alte animale", "Lumina lunii, prin apă", "Lumina de la fundul oceanului"],
         ans: 0,
-        explic: "Ochii mari ajută când lumina e slabă. În zona amurgului ajunge foarte puțină."
+        explic: "Lumina făcută de alte animale. Unele animale din adânc își fac singure lumină."
       },
       bucati: [
         {
-          text: "În zona amurgului ajunge puțină lumină. Mulți pești de acolo au ochii mari pentru corpul lor. Ochii mari se pricep bine la lumina slabă.",
-          q: "De ce ajută ochii mari în zona amurgului?",
-          opts: ["Se pricep la lumina slabă", "Te fac să înoți mai repede", "Țin mai bine hrana în gură"],
+          text: "Aici ajunge puțină lumină. Mulți pești de aici au ochii mari pentru corpul lor. Ochii mari se pricep bine la lumina slabă.",
+          q: "Ce avantaj au ochii mari în zona amurgului?",
+          opts: ["Se pricep bine la lumina slabă", "Se pricep bine la lumina tare", "Fac peștele mai ușor de văzut"],
           ans: 0,
           dovada: "Ochii mari se pricep bine la lumina slabă.",
           vizual: { tip: "imagine", emoji: "🐟👀", text: "ochi mari, pentru puțină lumină" },
@@ -106,28 +107,28 @@ window.CAIETE.push({
         {
           text: "Ochii peștelui ochi-verde au o lentilă mare, ca sticla unei lupe. Ea adună puțina lumină care ajunge jos. Sub lumină albastră, ochii lui chiar strălucesc.",
           q: "Ce face lentila mare din ochiul peștelui ochi-verde?",
-          opts: ["Adună puțina lumină", "Îl ferește de curenți", "Îl ajută să înoate"],
+          opts: ["Adună puțina lumină", "Îl ferește de lumina prea tare", "Îl ajută să vadă foarte departe"],
           ans: 0,
           dovada: "Ea adună puțina lumină care ajunge jos.",
           vizual: { tip: "imagine", emoji: "🔍👁️", text: "lentila adună lumina, ca o lupă" },
           sursa: "https://www.fisheries.noaa.gov/science-blog/critters-twilight-zone"
         },
         {
-          text: "Un pește numit cusk are ochi mari. Ochiul lui poate vedea lumina slabă făcută de alte animale. Unele animale din adânc își fac singure lumină.",
-          q: "Ce poate vedea ochiul mare al peștelui cusk?",
-          opts: ["Lumina făcută de alte animale", "Lumina soarelui de la suprafață", "Fundul oceanului de sub el"],
+          text: "Peștele cu cap transparent are ochii ca două tuburi, în capul lui ca de sticlă. Ei se rotesc: întâi privesc în sus, apoi înainte. Unele animale din adânc își fac singure lumină. Oamenii de știință cred că lentilele lui verzi o deosebesc de lumina soarelui.",
+          q: "Ce poate face peștele cu cap transparent cu ochii?",
+          opts: ["Îi rotește, ca să urmărească hrana", "Îi ține mereu privind în sus", "Îi ascunde în piele când se sperie"],
           ans: 0,
-          dovada: "Ochiul lui poate vedea lumina slabă făcută de alte animale.",
-          sursa: "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
+          dovada: "Ei se rotesc: întâi privesc în sus, apoi înainte.",
+          sursa: "https://www.mbari.org/animal/barreleye-fish"
         },
         {
-          text: "Calmarul uriaș are cei mai mari ochi dintre toate animalele. Un ochi are cam 25 de centimetri, cât o farfurie. Tu ai ochii de câțiva centimetri.",
+          text: "Un ochi de calmar uriaș are cam 25 de centimetri, cât o farfurie. Ochiul tău are cam 2 centimetri, cât o cireașă. Calmarul uriaș vede bine în lumina slabă din adânc.",
           q: "Cam cât de mare e ochiul unui calmar uriaș?",
-          opts: ["Cam 25 de centimetri", "Cam 2 centimetri, cât o unghie", "Cam 2 metri, cât o ușă"],
-          ans: 0,
-          dovada: "Un ochi are cam 25 de centimetri",
+          opts: ["Cam 7 centimetri, cât o minge de tenis", "Cam 25 de centimetri, cât o farfurie", "Cam 60 de centimetri, cât o roată de bicicletă"],
+          ans: 1,
+          dovada: "Un ochi de calmar uriaș are cam 25 de centimetri, cât o farfurie.",
           vizual: { tip: "marime", emoji: "👁️", metri: 0.25, nume: "ochiul calmarului uriaș" },
-          sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid"
+          sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid https://pmc.ncbi.nlm.nih.gov/articles/PMC4238270/"
         }
       ],
       foto: [
@@ -139,129 +140,136 @@ window.CAIETE.push({
           sursa: "https://www.fisheries.noaa.gov/science-blog/critters-twilight-zone"
         },
         {
+          emoji: "🪟",
+          nume: "Peștele cu cap transparent",
+          adancime: 600,
+          fapt: "Peștele cu cap transparent are ochii ca două tuburi, în capul lui ca de sticlă. Ochii se rotesc, întâi în sus, apoi înainte.",
+          sursa: "https://www.mbari.org/animal/barreleye-fish"
+        },
+        {
           emoji: "🦑",
           nume: "Calmar uriaș",
           adancime: 700,
-          fapt: "Calmarul uriaș are cei mai mari ochi din lumea animalelor, de cam 25 de centimetri. Unul a fost filmat viu în adânc, cam la 700 de metri.",
+          fapt: "Calmarul uriaș are ochi de cam 25 de centimetri, cât o farfurie. Unul a fost filmat viu în adânc, cam la 700 de metri.",
           sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid https://www.scientificamerican.com/article/live-giant-squid-filmed-in-deep-ocean/"
         }
       ]
     },
     {
       id: "z2-03",
-      titlu: "Apa apasă: o atmosferă la fiecare 10 metri",
+      titlu: "Cât de tare apasă oceanul pe tine",
       emoji: "🧱",
       incearca: {
         emoji: "📚",
         titlu: "Cărți pe palmă",
         aiNevoie: ["3 cărți subțiri"],
         pasi: ["Stai jos la masă și întinde o palmă.", "Pune pe palmă o carte, apoi încă una, apoi încă una.", "Simte cum apasă tot mai mult pe mână."],
-        ceObservi: "Cu fiecare carte apasă mai mult. Sub apă e la fel: la fiecare 10 metri apasă încă o atmosferă, încă un strat de aer.",
+        ceObservi: "Cu fiecare carte apasă mai mult. Sub apă e la fel: la fiecare 10 metri apasă încă o atmosferă.",
         cuAdult: false
       },
       adancime: 500,
-      joc: {"tip": "ordine", "cerinta": "Pune în ordine, de la apăsarea cea mai mică la cea mai mare.", "elemente": [{"emoji": "🏖️", "nume": "La suprafață"}, {"emoji": "🏊", "nume": "La 10 metri"}, {"emoji": "🐟", "nume": "La 100 de metri"}, {"emoji": "🦑", "nume": "La 1.000 de metri"}, {"emoji": "🐋", "nume": "La 2.000 de metri"}], "bravo": "Gata. Cu cât cobori mai jos, cu atât apasă mai mult apa."},
+      joc: {"tip": "sortare", "cerinta": "Se strânge sau nu se strânge sub apăsarea apei?", "cutii": ["Se strânge", "Nu se strânge"], "elemente": [{"emoji": "🥤", "nume": "Un pahar de polistiren, plin de aer", "cutie": 0}, {"emoji": "🫁", "nume": "Plămânii noștri, plini de aer", "cutie": 0}, {"emoji": "🐟", "nume": "Un pește din adânc, mai ales apă", "cutie": 1}, {"emoji": "💧", "nume": "Apa", "cutie": 1}], "bravo": "Gata. Lucrurile cu goluri de aer se strâng, iar apa nu se lasă strivită."},
       ceCrezi: {
-        q: "Ce se întâmplă cu apăsarea apei când cobori mai adânc?",
-        opts: ["Crește tot mai mult", "Rămâne la fel peste tot", "Scade tot mai mult"],
+        q: "Am trecut de 500 de metri. Coborâm afară un pahar de polistiren, plin cu aer. Ce crezi că se întâmplă cu el?",
+        opts: ["Se strânge și se face mic", "Plutește la fel ca sus", "Crapă în bucăți mici"],
         ans: 0,
-        explic: "Crește. La fiecare 10 metri în jos apasă încă o atmosferă."
+        explic: "Se strânge și se face mic. Apa scoate aerul din el și îl strânge."
       },
       bucati: [
         {
-          text: "Aerul de deasupra ta apasă pe tine tot timpul. Pe uscat, apăsarea asta se numește o atmosferă. Nu o simți, pentru că ești obișnuită cu ea.",
+          text: "Aerul de deasupra ta apasă pe tine tot timpul. E toată coloana de aer de deasupra ta, până sus la cer. Apăsarea asta se numește o atmosferă. Nu o simți, pentru că ești obișnuită cu ea.",
           q: "Ce se numește o atmosferă?",
-          opts: ["Cât apasă aerul de deasupra ta", "Cât de adâncă e o groapă din ocean", "Cât de repede curge apa într-un râu"],
+          opts: ["Cât apasă tot aerul de deasupra ta", "Cât de cald e aerul de afară", "Cât de adâncă e apa într-un loc"],
           ans: 0,
-          dovada: "Pe uscat, apăsarea asta se numește o atmosferă.",
+          dovada: "Apăsarea asta se numește o atmosferă.",
           vizual: { tip: "imagine", emoji: "🌬️🧒", text: "aerul de deasupra ta apasă pe tine" },
-          sursa: "https://oceanexplorer.noaa.gov/facts/animal-pressure.html https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/"
+          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/"
         },
         {
-          text: "Și apa apasă, pentru că e grea. La fiecare 10 metri în jos apasă încă o atmosferă. La 10 metri apasă de două ori mai mult decât la suprafață.",
-          q: "Cât se adaugă la apăsare la fiecare 10 metri în jos?",
-          opts: ["Încă o atmosferă", "O jumătate de atmosferă", "Zece atmosfere"],
+          text: "Și apa apasă, pentru că e grea. La fiecare 10 metri în jos apasă încă o atmosferă. La 10 metri sunt 2 atmosfere: una de la aer și una de la apă.",
+          q: "Câte atmosfere apasă pe tine la 10 metri sub apă?",
+          opts: ["Două, aerul plus apa", "Una, ca la suprafață", "Zece, câte una pe metru"],
           ans: 0,
           dovada: "La fiecare 10 metri în jos apasă încă o atmosferă.",
           vizual: { tip: "adancime", metri: 10 },
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/ https://oceanservice.noaa.gov/facts/pressure.html"
+          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/ https://oceanexplorer.noaa.gov/facts/animal-pressure.html"
         },
         {
-          text: "La 100 de metri apasă cam 10 atmosfere. La 2.000 de metri apasă cam 200 de atmosfere. Fiecare atmosferă e încă un strat de aer pe tine.",
-          q: "Cam câte atmosfere apasă la 100 de metri?",
-          opts: ["Cam 10", "Cam 2", "Cam 100"],
+          text: "La 100 de metri sunt 11 atmosfere: una de la aer, zece de la apă. La 1.000 de metri sunt 101. Apasă de aproape 10 ori mai mult.",
+          q: "Cum e apăsarea la 1.000 de metri față de cea de la 100 de metri?",
+          opts: ["De aproape 10 ori mai mare", "De 2 ori mai mare", "Cam la fel"],
           ans: 0,
-          dovada: "La 100 de metri apasă cam 10 atmosfere.",
-          vizual: { tip: "cantar", stanga: { emoji: "🐟", nume: "atmosfere la 100 de metri", cat: 10 }, dreapta: { emoji: "🐋", nume: "atmosfere la 2.000 de metri", cat: 200 }, text: "la 2.000 de metri apasă de 20 de ori mai mult decât la 100" },
-          sursa: "https://oceanexplorer.noaa.gov/facts/animal-pressure.html"
+          dovada: "La 1.000 de metri sunt 101.",
+          vizual: { tip: "cantar", stanga: { emoji: "🐟", nume: "atmosfere la 100 de metri", cat: 11 }, dreapta: { emoji: "🦑", nume: "atmosfere la 1.000 de metri", cat: 101 }, text: "la 1.000 de metri apasă de aproape 10 ori mai mult decât la 100" },
+          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/why-is-pressure-different-in-the-ocean/"
         },
         {
-          text: "Animalele din adânc sunt făcute mai ales din apă, iar apa nu se lasă strivită. Unele urcă și coboară 1.000 de metri pe zi, fără să pățească nimic.",
+          text: "Animalele din adânc sunt făcute mai ales din apă, iar apa nu se lasă strivită. Ele nu au goluri cu aer, ca plămânii noștri. Un pahar de polistiren, plin de aer, se strânge și se face mic.",
           q: "De ce nu le strivește apăsarea pe animalele din adânc?",
-          opts: ["Sunt făcute mai ales din apă", "Au o carapace foarte groasă pe corp", "Stau mereu lipite de fundul mării"],
+          opts: ["Sunt mai ales apă și fără goluri cu aer", "Au o carapace foarte groasă", "Stau mereu lipite de fundul mării"],
           ans: 0,
           dovada: "Animalele din adânc sunt făcute mai ales din apă",
           vizual: { tip: "imagine", emoji: "🐟💧", text: "un corp făcut mai ales din apă nu se strivește" },
-          sursa: "https://oceanexplorer.noaa.gov/facts/animal-pressure.html"
+          sursa: "https://oceanexplorer.noaa.gov/facts/animal-pressure.html https://sites.rutgers.edu/pufins-at-sea/styrofoam-and-pressure-shrunkencupoff/"
         }
       ],
       foto: []
     },
     {
       id: "z2-04",
-      titlu: "Cea mai mare călătorie: sus noaptea, jos ziua",
+      titlu: "Cea mai mare călătorie din lume",
       emoji: "🌙",
       incearca: {
-        emoji: "🧸",
-        titlu: "Drumul de o zi",
-        aiNevoie: ["o jucărie mică", "un raft"],
-        pasi: ["Pune jucăria pe covor: e ziua, animalul stă jos.", "Seara, mut-o pe un raft jos: animalul a urcat la suprafață.", "Dimineața, pune-o înapoi pe covor."],
-        ceObservi: "Așa fac în fiecare zi multe animale din zona amurgului: seara urcă spre suprafață după hrană, dimineața coboară înapoi.",
+        emoji: "📖",
+        titlu: "Cartea care devine umbră",
+        aiNevoie: ["o carte", "o fereastră luminoasă"],
+        pasi: ["Ține o carte în fața unei ferestre luminoase. Nu te uita la soare.", "Stai în cameră și uită-te la ea, cu lumina în spatele cărții.", "Mută cartea lângă un perete luminat și compar-o."],
+        ceObservi: "În fața luminii, cartea arată doar ca o umbră întunecată. Așa văd vânătorii din adânc animalele, de jos, pe lumina slabă de sus.",
         cuAdult: false
       },
       adancime: 450,
-      joc: {"tip": "ordine", "cerinta": "O zi din viața unui animal din zona amurgului. Pune pașii în ordine.", "elemente": [{"emoji": "🌆", "nume": "Ziua stă jos, în zona amurgului"}, {"emoji": "🌇", "nume": "Seara urcă spre suprafață"}, {"emoji": "🌙", "nume": "Noaptea mănâncă aproape de suprafață"}, {"emoji": "🌅", "nume": "Dimineața coboară înapoi"}], "bravo": "Gata. Ai făcut drumul pe care îl fac animalele în fiecare zi."},
+      joc: {"tip": "ordine", "cerinta": "O zi din viața unui animal din zona amurgului. Începe de dimineață, când răsare soarele.", "elemente": [{"emoji": "🌅", "nume": "Dimineața coboară în zona amurgului"}, {"emoji": "🌆", "nume": "Ziua stă jos, în zona amurgului"}, {"emoji": "🌇", "nume": "Seara urcă spre suprafață"}, {"emoji": "🌙", "nume": "Noaptea mănâncă aproape de suprafață"}], "bravo": "Gata. Ai făcut drumul pe care îl fac animalele în fiecare zi."},
       ceCrezi: {
-        q: "Când urcă animalele din zona amurgului spre suprafață?",
-        opts: ["Seara și noaptea", "La prânz, când e cald", "Doar iarna"],
+        q: "Am trecut de 600 de metri. Când se face seară, animalele mici urcă spre suprafață. Ce crezi că fac peștii vânători, ca peștele-sabie?",
+        opts: ["Urcă după ele", "Rămân jos și dorm", "Se ascund pe fundul mării"],
         ans: 0,
-        explic: "Seara și noaptea. Urcă să mănânce, iar dimineața coboară înapoi."
+        explic: "Urcă după ele. Peștele-sabie face drumul ăsta în fiecare zi, ca un ceas."
       },
       bucati: [
         {
           text: "Ziua, multe animale stau jos, în zona amurgului. Când apune soarele, ele urcă spre suprafață să mănânce. Când răsare soarele, coboară din nou.",
           q: "Când coboară animalele înapoi în zona amurgului?",
-          opts: ["Când răsare soarele", "Când apune soarele", "La miezul nopții, la ora 12"],
+          opts: ["Când răsare soarele", "Când apune soarele", "La prânz, când soarele e sus"],
           ans: 0,
           dovada: "Când răsare soarele, coboară din nou.",
           vizual: { tip: "imagine", emoji: "🌅⬇️🐟", text: "dimineața coboară înapoi" },
-          sursa: "https://twilightzone.whoi.edu/explore-the-otz/migration https://www.whoi.edu/press-room/news-release/new-study-sheds-light-on-why-some-animals-dive-to-the-dark-deep-sea"
-        },
-        {
-          text: "Unele animale urcă și coboară cam 1.000 de metri pe zi. Asta e cam cât trei Turnuri Eiffel puse unul peste altul.",
-          q: "Cam cât urcă și coboară unele animale într-o zi?",
-          opts: ["Cam 1.000 de metri", "Cam 10 metri în sus și în jos", "Cam 100 de metri"],
-          ans: 0,
-          dovada: "Unele animale urcă și coboară cam 1.000 de metri pe zi.",
-          vizual: { tip: "adancime", metri: 1000 },
-          sursa: "https://oceanexplorer.noaa.gov/facts/animal-pressure.html"
-        },
-        {
-          text: "Oamenii de știință nu știu sigur de ce fac asta. O idee: așa scapă de vânători. Altă idee: noaptea mănâncă în apă mai caldă, iar ziua se odihnesc în apă mai rece.",
-          q: "Ce cred oamenii de știință că le ajută la drumul zilnic?",
-          opts: ["Scapă de vânători", "Fug de ploaie și de vânt", "Caută sare în apa de sus"],
-          ans: 0,
-          dovada: "O idee: așa scapă de vânători.",
           sursa: "https://twilightzone.whoi.edu/explore-the-otz/migration"
         },
         {
-          text: "Drumul ăsta e cea mai mare migrație de animale de pe Pământ. Se face în fiecare zi, în tot oceanul. Vânători mari, ca tonul și peștele-sabie, urcă după ei.",
-          q: "Cine urcă după animalele care fac drumul zilnic?",
-          opts: ["Vânători mari, ca tonul", "Doar plantele mici", "Nimeni, ei sunt singuri"],
+          text: "Unele animale urcă și coboară cam 1.000 de metri pe zi. Asta e cam cât trei Turnuri Eiffel puse unul peste altul. E cea mai mare călătorie de animale din lume. Peștele-sabie urcă și el, după hrană.",
+          q: "Cam cât urcă și coboară unele animale într-o zi?",
+          opts: ["Cam 1.000 de metri", "Cam 100 de metri", "Cam 300 de metri"],
           ans: 0,
-          dovada: "Vânători mari, ca tonul și peștele-sabie, urcă după ei.",
-          vizual: { tip: "lant", pasi: [{ emoji: "🦐", nume: "animale care urcă noaptea" }, { emoji: "🐟", nume: "peștele-sabie" }] },
-          sursa: "https://twilightzone.whoi.edu/explore-the-otz/migration https://www.nationalgeographic.com/animals/article/deep-sea-creatures-twilight-zone https://www.whoi.edu/press-room/news-release/new-study-sheds-light-on-why-some-animals-dive-to-the-dark-deep-sea"
+          dovada: "Unele animale urcă și coboară cam 1.000 de metri pe zi.",
+          vizual: { tip: "adancime", metri: 1000 },
+          sursa: "https://oceanexplorer.noaa.gov/facts/animal-pressure.html https://twilightzone.whoi.edu/explore-the-otz/migration https://www.whoi.edu/press-room/news-release/new-study-sheds-light-on-why-some-animals-dive-to-the-dark-deep-sea"
+        },
+        {
+          text: "Oamenii de știință nu știu sigur de ce fac asta. Cred că așa scapă de vânători, care caută prada după umbra ei. Poate și că noaptea mănâncă în apă mai caldă. Ziua se odihnesc în apă mai rece.",
+          q: "Ce cred oamenii de știință că ar putea fi motivul drumului?",
+          opts: ["Să scape de vânători", "Să fugă de valurile de sus", "Să caute apă mai puțin sărată"],
+          ans: 0,
+          dovada: "Cred că așa scapă de vânători",
+          sursa: "https://twilightzone.whoi.edu/explore-the-otz/migration"
+        },
+        {
+          text: "Sonarul unei nave măsoară adâncimea cu sunete. În 1942, el a arătat un fund fals, la sute de metri. Era un strat gros de animale, care urca și cobora zilnic.",
+          q: "Ce se afla în locul „fundului” arătat de sonar?",
+          opts: ["Un strat gros de animale", "Un munte ascuns sub apă", "Un nor de nisip ridicat de curenți"],
+          ans: 0,
+          dovada: "Era un strat gros de animale, care urca și cobora zilnic.",
+          vizual: { tip: "imagine", emoji: "📡🐟", text: "sonarul a „văzut” un fund fals: erau animale" },
+          sursa: "https://twilightzone.whoi.edu/the-mysterious-false-bottom-of-the-twilight-zone/ https://oceanexplorer.noaa.gov/facts/dsl.html"
         }
       ],
       foto: [
@@ -269,7 +277,7 @@ window.CAIETE.push({
           emoji: "🐟",
           nume: "Pește-sabie",
           adancime: 450,
-          fapt: "Peștele-sabie urmează drumul zilnic al hranei lui: urcă noaptea și coboară ziua, de obicei până la cam 450 de metri.",
+          fapt: "Peștele-sabie urmează drumul zilnic al hranei lui, ca un ceas: urcă noaptea și coboară ziua, de obicei până la cam 450 de metri.",
           sursa: "https://www.whoi.edu/press-room/news-release/new-study-sheds-light-on-why-some-animals-dive-to-the-dark-deep-sea"
         }
       ]
@@ -289,45 +297,45 @@ window.CAIETE.push({
       adancime: 500,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre peștele-lanternă?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "✨", "nume": "Are luminițe pe burtă", "cutie": 0}, {"emoji": "🌙", "nume": "Cei mai mulți urcă noaptea spre suprafață", "cutie": 0}, {"emoji": "🔝", "nume": "Are luminițele doar pe spate", "cutie": 1}, {"emoji": "🦐", "nume": "Mănâncă animale foarte mici", "cutie": 0}, {"emoji": "🐳", "nume": "Nu e mâncat de nimeni", "cutie": 1}]},
       ceCrezi: {
-        q: "Unde are peștele-lanternă luminițele?",
-        opts: ["Pe burtă", "Pe spate", "Pe coadă"],
+        q: "Am trecut de 700 de metri. Pe geam trec sute de pești mici. Din 10 pești din adâncul oceanului, câți crezi că sunt pești-lanternă?",
+        opts: ["Cam 6", "Cam 2", "Cam 9"],
         ans: 0,
-        explic: "Pe burtă, și încă un rând pe lateral. Luminițele îl ascund de cei care vânează de jos."
+        explic: "Cam 6 din 10. Peștii-lanternă sunt printre cei mai mulți pești din adânc."
       },
       bucati: [
         {
-          text: "Peștele-lanternă e un pește mic din zona amurgului. Cei mai mulți au sub 15 centimetri. Există peste 245 de feluri de pești-lanternă.",
+          text: "Peștele-lanternă e un pește mic din zona amurgului. Cei mai mulți au sub 15 centimetri. Din 10 pești de adânc, cam 6 sunt pești-lanternă.",
           q: "Cât de mari sunt cei mai mulți pești-lanternă?",
-          opts: ["Sub 15 centimetri", "Peste un metru lungime", "Cât un delfin mare"],
+          opts: ["Sub 15 centimetri", "Între 40 și 50 de centimetri", "Cam un metru lungime"],
           ans: 0,
           dovada: "Cei mai mulți au sub 15 centimetri.",
           vizual: { tip: "marime", emoji: "🐟", metri: 0.15, nume: "peștele-lanternă", sub: true },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
         },
         {
-          text: "Pe burta peștelui-lanternă sunt rânduri de luminițe. Fiecare fel are alt desen de luminițe, poate ca să se recunoască între ei.",
+          text: "Pe burta peștelui-lanternă sunt rânduri de luminițe. Fiecare fel are alt desen de luminițe. Oamenii de știință cred că așa se recunosc între ei.",
           q: "De ce poate fi diferit desenul de luminițe la fiecare fel?",
-          opts: ["Ca să se recunoască între ei", "Ca să sperie plantele din jur", "Ca să se încălzească în apă"],
+          opts: ["Ca să se recunoască între ei", "Ca să sperie vânătorii", "Ca să vadă mai bine în jur"],
           ans: 0,
-          dovada: "poate ca să se recunoască între ei",
+          dovada: "Oamenii de știință cred că așa se recunosc între ei.",
           vizual: { tip: "imagine", emoji: "🐟✨", text: "luminițe pe burtă, un desen pentru fiecare fel" },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
         },
         {
-          text: "Luminițele de pe burtă seamănă cu lumina slabă care vine de sus. Un vânător care stă dedesubt nu mai vede conturul peștelui. Așa se ascunde peștele-lanternă.",
+          text: "Luminițele de pe burtă seamănă cu lumina slabă care vine de sus. Un vânător care stă dedesubt nu mai vede umbra peștelui. Așa se ascunde peștele-lanternă.",
           q: "De ce nu-l vede vânătorul de jos pe peștele-lanternă?",
           opts: ["Luminițele seamănă cu lumina de sus", "Peștele e transparent ca un geam curat", "Peștele stă ascuns lipit de fundul mării"],
           ans: 0,
           dovada: "seamănă cu lumina slabă care vine de sus.",
           vizual: { tip: "imagine", emoji: "🔦⬆️", text: "lumina de pe burtă se potrivește cu lumina de sus" },
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/ https://www.nationalgeographic.com/science/article/this-squid-has-glowing-eyeshadow-that-acts-like-an-invisibility-cloak"
+          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
         },
         {
-          text: "Noaptea, cei mai mulți pești-lanternă urcă spre suprafață. Îi mănâncă tonii, rechinii, delfinii și pinguinii. Ei mănâncă animale foarte mici care plutesc, ca cele din plancton.",
+          text: "Noaptea, cei mai mulți pești-lanternă urcă spre suprafață. Ei mănâncă animale foarte mici, ca cele din planctonul din caietul 1. Pe ei îi mănâncă tonii, rechinii, delfinii și pinguinii.",
           q: "Cine mănâncă pești-lanternă?",
-          opts: ["Tonii și rechinii", "Plantele mici", "Coralii de pe fundul mării"],
+          opts: ["Tonii, rechinii și delfinii", "Doar peștii mai mici decât ei", "Doar animalele de pe fundul mării"],
           ans: 0,
-          dovada: "Îi mănâncă tonii, rechinii, delfinii și pinguinii.",
+          dovada: "Pe ei îi mănâncă tonii, rechinii, delfinii și pinguinii.",
           vizual: { tip: "lant", pasi: [{ emoji: "🦐", nume: "animale mici" }, { emoji: "🐟", nume: "pește-lanternă" }, { emoji: "🦈", nume: "rechini și toni" }] },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
         }
@@ -344,58 +352,58 @@ window.CAIETE.push({
     },
     {
       id: "z2-06",
-      titlu: "Calmarul și norul de cerneală",
+      titlu: "Calmarul și trucurile lui de fugă",
       emoji: "🦑",
       incearca: {
         emoji: "🖍️",
-        titlu: "Calmarul care fuge",
+        titlu: "Calmarul și pata de cerneală",
         aiNevoie: ["hârtie", "creioane"],
-        pasi: ["Desenează un calmar mic în mijlocul foii.", "Desenează în spatele lui un nor mare, cu creionul negru.", "Desenează săgeți care arată încotro fuge calmarul."],
-        ceObservi: "Vânătorul se uită la nor, iar calmarul fuge. Așa îl încurcă cerneala pe cel care îl urmărește.",
+        pasi: ["Desenează un calmar mic în mijlocul foii.", "Desenează în spatele lui o pată neagră, cu forma lui.", "Desenează săgeți care arată încotro fuge calmarul."],
+        ceObservi: "Vânătorul se uită la pată, iar calmarul fuge. Unii calmari lasă o pată de cerneală cu chiar forma lor.",
         cuAdult: false
       },
       adancime: 600,
-      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre calmar?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "☁️", "nume": "Lasă un nor de cerneală", "cutie": 0}, {"emoji": "❤️", "nume": "Are trei inimi", "cutie": 0}, {"emoji": "💨", "nume": "Înoată împingând apa afară", "cutie": 0}, {"emoji": "1️⃣", "nume": "Are o singură inimă", "cutie": 1}, {"emoji": "🧊", "nume": "Stă mereu pe loc, nu înoată", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre calmar?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "☁️", "nume": "Lasă cerneală când se sperie", "cutie": 0}, {"emoji": "❤️", "nume": "Are trei inimi", "cutie": 0}, {"emoji": "💨", "nume": "Înoată împingând apa afară", "cutie": 0}, {"emoji": "🌑", "nume": "Dă cerneală doar la lumină, nu și în întuneric", "cutie": 1}, {"emoji": "🧊", "nume": "Stă mereu pe loc, nu înoată", "cutie": 1}]},
       ceCrezi: {
-        q: "Ce face calmarul când se sperie?",
-        opts: ["Lasă un nor de cerneală", "Se îngroapă în nisip", "Se face mic ca o piatră"],
+        q: "Am trecut de 800 de metri. Un calmar înoată pe lângă geam. Câte inimi crezi că are?",
+        opts: ["Trei", "Una", "Două"],
         ans: 0,
-        explic: "Lasă un nor de cerneală și fuge. Vânătorul rămâne încurcat."
+        explic: "Trei, ca la caracatiță. Două trimit sângele la branhii, a treia în tot corpul."
       },
       bucati: [
         {
           text: "Ca și caracatița, calmarul are trei inimi. Două trimit sângele la branhii. A treia îl trimite în tot corpul.",
-          q: "Câte inimi are un calmar?",
-          opts: ["Două", "Trei", "Patru"],
-          ans: 1,
-          dovada: "calmarul are trei inimi",
+          q: "Ce face a treia inimă a calmarului?",
+          opts: ["Trimite sângele în tot corpul", "Trimite sângele la branhii", "Pompează apa prin pâlnie"],
+          ans: 0,
+          dovada: "A treia îl trimite în tot corpul.",
           vizual: { tip: "numar", n: 3, emoji: "❤️" },
           sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/squid"
         },
         {
-          text: "Când calmarul se sperie, lasă în apă un nor de cerneală. Norul îl încurcă pe vânător. Calmarul fuge în timp ce vânătorul se uită la nor.",
-          q: "La ce folosește norul de cerneală?",
-          opts: ["Îl încurcă pe vânător", "Îl hrănește pe calmar", "Îl ține cald"],
-          ans: 0,
-          dovada: "Norul îl încurcă pe vânător.",
-          vizual: { tip: "imagine", emoji: "🦑☁️", text: "norul de cerneală îl încurcă pe vânător" },
-          sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/squid"
-        },
-        {
           text: "Calmarul înoată ca o rachetă mică. Trage apă înăuntru și o împinge afară, cu putere, printr-o pâlnie. Așa poate fugi repede.",
-          q: "Cum înoată calmarul repede?",
-          opts: ["Împinge apa afară, cu putere", "Bate din coadă mare, ca peștii", "Se rostogolește cu valurile"],
+          q: "Cum înoată repede calmarul?",
+          opts: ["Împinge apa afară, cu putere", "Bate din coadă, ca peștii", "Își mișcă brațele ca niște vâsle"],
           ans: 0,
           dovada: "Trage apă înăuntru și o împinge afară, cu putere, printr-o pâlnie.",
           vizual: { tip: "imagine", emoji: "🦑💨", text: "apa împinsă afară îl aruncă înainte" },
           sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/squid"
         },
         {
-          text: "Și în adânc, în întuneric, calmarii dau cerneală. Oamenii de știință au coborât cu un robot. Au văzut asta la fiecare fel de calmar întâlnit. Nu știu încă de ce, când e deja întuneric.",
-          q: "Ce nu știu încă oamenii de știință despre calmarii de adânc?",
-          opts: ["De ce dau cerneală în întuneric", "Cum se numesc calmarii ăștia", "Câți metri coboară robotul"],
+          text: "Când calmarul se sperie, lasă în apă cerneală. Unele pete de cerneală au chiar forma și mărimea calmarului. Vânătorul se uită la pată, iar calmarul fuge.",
+          q: "La ce folosește pata de cerneală?",
+          opts: ["Vânătorul se uită la ea, nu la calmar", "O folosește ca să prindă hrana", "O folosește ca să înoate mai repede"],
           ans: 0,
-          dovada: "Nu știu încă de ce, când e deja întuneric.",
+          dovada: "Vânătorul se uită la pată, iar calmarul fuge.",
+          vizual: { tip: "imagine", emoji: "🦑☁️", text: "pata de cerneală îl încurcă pe vânător" },
+          sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/squid https://ucmp.berkeley.edu/science/profiles/bush_0704.php"
+        },
+        {
+          text: "Și în adânc, în întuneric, calmarii dau cerneală. O cercetătoare a coborât cu un robot. A văzut asta la multe feluri de calmari. Încă nu știe sigur de ce.",
+          q: "Ce nu știu încă oamenii de știință despre calmarii de adânc?",
+          opts: ["De ce dau cerneală în întuneric", "Cum se numesc calmarii ăștia", "Cum înoată prin apă"],
+          ans: 0,
+          dovada: "Încă nu știe sigur de ce.",
           sursa: "https://ucmp.berkeley.edu/science/profiles/bush_0704.php"
         }
       ],
@@ -403,56 +411,56 @@ window.CAIETE.push({
     },
     {
       id: "z2-07",
-      titlu: "Meduzele: fără creier, fără inimă",
+      titlu: "Meduza-cască, roșie și luminoasă",
       emoji: "🪼",
       incearca: {
-        emoji: "🫀",
-        titlu: "Inimă și creier",
-        aiNevoie: ["mâinile tale"],
-        pasi: ["Pune mâna pe piept și simte cum îți bate inima.", "Pune apoi mâna pe cap: sub ea e creierul tău.", "Gândește-te: meduza nu are nici inimă, nici creier."],
-        ceObservi: "Tu ai inimă și creier. Meduza nu are niciuna, dar are o rețea de nervi cu care simte lumina și își dă seama ce se întâmplă în jur.",
+        emoji: "📏",
+        titlu: "Cât de lată e meduza-cască",
+        aiNevoie: ["două foi de hârtie", "o riglă", "un creion"],
+        pasi: ["Pune două foi una lângă alta, pe lung, pe masă.", "Cu rigla, desenează o linie de 35 de centimetri.", "Pune palma ta lângă linie și compară."],
+        ceObservi: "Linia ta e cât lățimea celei mai mari meduze-cască. Corpul ei e aproape numai apă, iar luminițele de pe clopot îi avertizează pe pești.",
         cuAdult: false
       },
       adancime: 500,
-      joc: {"tip": "sortare", "cerinta": "Meduza are sau nu are?", "cutii": ["Are", "Nu are"], "elemente": [{"emoji": "🧠", "nume": "Creier", "cutie": 1}, {"emoji": "❤️", "nume": "Inimă", "cutie": 1}, {"emoji": "🪼", "nume": "Tentacule care înțeapă", "cutie": 0}, {"emoji": "💧", "nume": "Aproape numai apă în corp", "cutie": 0}]},
+      joc: {"tip": "sortare", "cerinta": "Meduza-cască are sau nu are?", "cutii": ["Are", "Nu are"], "elemente": [{"emoji": "🧠", "nume": "Creier", "cutie": 1}, {"emoji": "👁️", "nume": "Ochi", "cutie": 1}, {"emoji": "❤️", "nume": "Inimă", "cutie": 1}, {"emoji": "✨", "nume": "Luminițe verzi-albăstrui pe clopot", "cutie": 0}, {"emoji": "🕸️", "nume": "O rețea fină de nervi", "cutie": 0}]},
       ceCrezi: {
-        q: "Câte inimi are o meduză?",
-        opts: ["Niciuna", "Una singură", "Trei, ca la calmar"],
+        q: "Am trecut de 850 de metri. O meduză roșie a mâncat un animal care lucește. Ce crezi că se vede din afară?",
+        opts: ["Nimic, roșul ascunde luminița", "Lumina lui, prin corpul meduzei", "Meduza lucește și mai tare"],
         ans: 0,
-        explic: "Niciuna. Nu are nici creier, nici inimă, și e făcută mai ales din apă."
+        explic: "Nimic. Roșul meduzei ascunde luminița hranei din stomacul ei."
       },
       bucati: [
         {
-          text: "Meduza nu are creier, nici inimă, nici sânge. Are doar o rețea fină de nervi. Cu ea simte lumina și mirosurile.",
-          q: "Cu ce simte meduza lumina?",
-          opts: ["Cu o rețea de nervi", "Cu un creier mic și rotund", "Cu două inimi"],
+          text: "Meduza-cască nu are creier, nici ochi, nici inimă. Are doar o rețea fină de nervi. Ea simte cu ajutorul ei lumina.",
+          q: "Cu ce simte meduza-cască lumina?",
+          opts: ["Cu o rețea fină de nervi", "Cu un creier foarte mic", "Cu doi ochi mici, pe margine"],
           ans: 0,
           dovada: "Are doar o rețea fină de nervi.",
-          vizual: { tip: "imagine", emoji: "🪼", text: "fără creier, fără inimă, fără sânge" },
-          sursa: "https://oceanservice.noaa.gov/facts/jellyfish.html"
+          vizual: { tip: "imagine", emoji: "🪼", text: "fără creier, fără ochi, fără inimă" },
+          sursa: "https://oceanservice.noaa.gov/facts/jellyfish.html https://www.whoi.edu/ocean-learning-hub/ocean-facts/helmet-jellyfish"
         },
         {
           text: "O meduză e făcută din apă aproape toată. Din 100 de părți, 95 sunt apă. Doar 5 sunt restul corpului.",
           q: "Cât din corpul meduzei e apă?",
-          opts: ["Aproape tot", "Jumătate", "Foarte puțin"],
+          opts: ["Aproape tot corpul", "Cam 3 din 4 părți", "Cam jumătate"],
           ans: 0,
           dovada: "Din 100 de părți, 95 sunt apă.",
           vizual: { tip: "cantar", stanga: { emoji: "💧", nume: "apă, din 100 de părți", cat: 95 }, dreapta: { emoji: "🪼", nume: "restul corpului", cat: 5 }, text: "o meduză e 95 din 100 apă" },
           sursa: "https://oceanservice.noaa.gov/facts/jellyfish.html"
         },
         {
-          text: "Meduza-cască trăiește mai ales în zona amurgului și e roșie. Are între 18 și 35 de centimetri lățime. Cea mai mare e mai lată decât o riglă de 30 de centimetri.",
-          q: "Unde trăiește mai ales meduza-cască?",
-          opts: ["În zona amurgului", "Pe plajă, în nisip", "În râuri"],
-          ans: 0,
-          dovada: "Meduza-cască trăiește mai ales în zona amurgului",
+          text: "Meduza-cască trăiește mai ales în zona amurgului și e roșie. Cea mai mare are 35 de centimetri lățime, mai mult decât o riglă de 30. Roșul ascunde luminița hranei mâncate.",
+          q: "Cât de lată e cea mai mare meduză-cască?",
+          opts: ["Cam 12 centimetri", "Cam 35 de centimetri", "Cam 80 de centimetri"],
+          ans: 1,
+          dovada: "Cea mai mare are 35 de centimetri lățime",
           vizual: { tip: "marime", emoji: "🪼", metri: 0.35, nume: "meduza-cască, cea mai mare" },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/helmet-jellyfish"
         },
         {
-          text: "Pe coroana meduzei-cască lucesc luminițe verzi-albăstrui. Ele îi avertizează pe pești și pe broaștele țestoase să stea departe. Meduza mănâncă creveți și pești mici.",
-          q: "La ce folosesc luminițele de pe coroana meduzei-cască?",
-          opts: ["Avertizează să stea departe", "Cheamă alte meduze să vină la ea", "Prind hrana și o duc la gură"],
+          text: "Pe clopotul meduzei-cască lucesc luminițe verzi-albăstrui. Ele îi avertizează pe pești și pe broaștele țestoase să stea departe. Meduza mănâncă creveți și pești mici.",
+          q: "La ce folosesc luminițele de pe clopotul meduzei-cască?",
+          opts: ["Avertizează să stea departe", "Atrag peștii mici, ca hrană", "Cheamă alte meduze"],
           ans: 0,
           dovada: "Ele îi avertizează pe pești și pe broaștele țestoase să stea departe.",
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/helmet-jellyfish"
@@ -463,7 +471,7 @@ window.CAIETE.push({
           emoji: "🪼",
           nume: "Meduza-cască",
           adancime: 500,
-          fapt: "Meduza-cască e roșie și trăiește mai ales în zona amurgului. Nu are creier, iar luminițele de pe coroana ei avertizează peștii.",
+          fapt: "Meduza-cască e roșie și trăiește mai ales în zona amurgului. Nu are creier, iar luminițele de pe clopotul ei avertizează peștii.",
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/helmet-jellyfish"
         }
       ]
@@ -474,54 +482,54 @@ window.CAIETE.push({
       emoji: "🫧",
       incearca: {
         emoji: "🪟",
-        titlu: "Foaia care aproape dispare",
-        aiNevoie: ["o foaie de plastic transparent", "o carte"],
-        pasi: ["Pune foaia de plastic peste o carte. Se vede cartea prin ea?", "Ține foaia în fața ferestrei și uită-te prin ea.", "Înclină foaia, ca lumina să vină spre ea din lateral."],
-        ceObservi: "Foaia lasă lumina să treacă, așa că abia se vede. Dar când lumina vine spre ea din lateral, lucește puțin. Așa pot fi văzute și animalele transparente.",
+        titlu: "Folia care aproape dispare",
+        aiNevoie: ["o folie transparentă de dosar sau o pungă curată", "o carte"],
+        pasi: ["Pune folia peste o carte. Se vede cartea prin ea?", "Ține folia în fața ferestrei și uită-te prin ea. Nu o pune pe față.", "Înclin-o încet: se schimbă ceva când lumina vine din lateral?"],
+        ceObservi: "Folia lasă lumina să treacă, dar nu cu totul: lucește puțin când o înclini. Și animalele transparente lucesc puțin în lumina vânătorilor.",
         cuAdult: false
       },
       adancime: 600,
-      joc: {"tip": "sortare", "cerinta": "Transparent sau roșu?", "cutii": ["Transparent", "Roșu"], "elemente": [{"emoji": "🦑", "nume": "Calmarul-sticlă", "cutie": 0}, {"emoji": "🪼", "nume": "Meduza-cască", "cutie": 1}, {"emoji": "🦀", "nume": "Crabul roșu", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre animalele transparente?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🪟", "nume": "Un animal transparent face foarte puțină umbră", "cutie": 0}, {"emoji": "👀", "nume": "Ochii calmarului-sticlă se văd", "cutie": 0}, {"emoji": "💡", "nume": "Luminițele de sub ochi ascund umbra ochilor", "cutie": 0}, {"emoji": "🔴", "nume": "Roșul lucește de două ori mai mult decât corpul transparent", "cutie": 1}, {"emoji": "🌑", "nume": "Calmarul-sticlă trăiește sub 1.000 de metri", "cutie": 1}]},
       ceCrezi: {
-        q: "Ce înseamnă să fii transparent?",
-        opts: ["Lumina trece prin tine", "Strălucești în întuneric", "Ești făcut din nisip"],
+        q: "Am trecut de 900 de metri. Un vânător luminează cu lumină albastră un calmar transparent. Ce crezi că face calmarul?",
+        opts: ["Devine roșu", "Se face și mai transparent", "Pornește o lumină roșie"],
         ans: 0,
-        explic: "Lumina trece prin corpul tău, ca printr-un geam, și abia se vede că ești acolo."
+        explic: "Unii calmari devin roșii. Roșul lucește mai puțin în lumina vânătorului."
       },
       bucati: [
         {
-          text: "Un vânător care stă dedesubt vede animalele ca umbre pe lumina slabă de sus. Un animal transparent nu face umbră. Lumina trece prin el.",
+          text: "Un vânător care stă dedesubt vede animalele ca umbre pe lumina slabă de sus. Un animal transparent face foarte puțină umbră, pentru că lumina trece aproape toată prin el.",
           q: "De ce nu e văzut de jos un animal transparent?",
-          opts: ["Lumina trece prin el", "E prea mic ca să fie văzut", "E prea roșu"],
+          opts: ["Lumina trece aproape toată prin el", "E prea mic ca să fie văzut", "Are culoarea apei din jur"],
           ans: 0,
-          dovada: "Lumina trece prin el.",
-          vizual: { tip: "imagine", emoji: "🪟🦑", text: "lumina trece prin corp, deci nu face umbră" },
+          dovada: "lumina trece aproape toată prin el.",
+          vizual: { tip: "imagine", emoji: "🪟🦑", text: "lumina trece prin corp, deci face puțină umbră" },
           sursa: "https://www.nationalgeographic.com/science/article/octopuses-and-squids-can-switch-camouflage-mode-to-stay-invisible-in-the-twilight-zone"
         },
         {
-          text: "Calmarul-sticlă trăiește între 200 și 1.000 de metri. Corpul lui e aproape tot transparent. Doar ochii lui se văd.",
-          q: "Ce se vede din calmarul-sticlă?",
-          opts: ["Mai ales ochii", "Doar burta lui", "Doar coada lui"],
+          text: "Calmarul-sticlă trăiește între 200 și 1.000 de metri. Corpul lui e aproape tot transparent. Ochii lui se văd cel mai bine.",
+          q: "Ce se vede cel mai bine din calmarul-sticlă?",
+          opts: ["Ochii lui", "Brațele lui", "Burta lui"],
           ans: 0,
-          dovada: "Doar ochii lui se văd.",
-          vizual: { tip: "imagine", emoji: "🦑👀", text: "corp transparent, doar ochii se văd" },
+          dovada: "Ochii lui se văd cel mai bine.",
+          vizual: { tip: "imagine", emoji: "🦑👀", text: "corp transparent, ochii se văd" },
           sursa: "https://www.nationalgeographic.com/science/article/this-squid-has-glowing-eyeshadow-that-acts-like-an-invisibility-cloak"
         },
         {
           text: "Ochii se văd, așa că sub ochi calmarul-sticlă are luminițe. Ele lucesc slab, ca lumina de sus. Umbra ochilor dispare, ca la peștele-lanternă.",
           q: "Ce fac luminițele de sub ochii calmarului-sticlă?",
-          opts: ["Ascund umbra ochilor", "Prind hrana din jurul lui", "Sperie toți vânătorii"],
+          opts: ["Ascund umbra ochilor", "Atrag hrana din jurul lui", "Sperie toți vânătorii"],
           ans: 0,
           dovada: "Umbra ochilor dispare",
           sursa: "https://www.nationalgeographic.com/science/article/this-squid-has-glowing-eyeshadow-that-acts-like-an-invisibility-cloak"
         },
         {
-          text: "Un animal transparent tot reflectă puțină lumină. Unii calmari devin roșii când îi atinge lumina albastră a unui vânător. Roșul reflectă cam jumătate din cât reflectă corpul transparent.",
-          q: "Ce fac unii calmari când îi atinge lumina albastră a unui vânător?",
-          opts: ["Devin roșii", "Dispar în nisip", "Se fac mai mari"],
+          text: "Un animal transparent tot lucește puțin în lumina albastră a unui vânător. Unii calmari devin roșii atunci. Roșul lucește de două ori mai puțin decât corpul transparent.",
+          q: "De ce ajută roșul un calmar luminat de un vânător?",
+          opts: ["Lucește de două ori mai puțin", "Îl face să arate mai mare", "Îl face să se vadă de departe"],
           ans: 0,
-          dovada: "Unii calmari devin roșii când îi atinge lumina albastră a unui vânător.",
-          vizual: { tip: "cantar", stanga: { emoji: "🪟", nume: "lumina reflectată de corpul transparent", cat: 2 }, dreapta: { emoji: "🔴", nume: "lumina reflectată de corpul roșu", cat: 1 }, text: "roșul reflectă cam jumătate din lumină" },
+          dovada: "Roșul lucește de două ori mai puțin decât corpul transparent.",
+          vizual: { tip: "cantar", stanga: { emoji: "🪟", nume: "lumina trimisă înapoi de corpul transparent", cat: 2 }, dreapta: { emoji: "🔴", nume: "lumina trimisă înapoi de corpul roșu", cat: 1 }, text: "roșul lucește de două ori mai puțin" },
           sursa: "https://www.nationalgeographic.com/science/article/octopuses-and-squids-can-switch-camouflage-mode-to-stay-invisible-in-the-twilight-zone"
         }
       ],
@@ -530,66 +538,66 @@ window.CAIETE.push({
           emoji: "🫧",
           nume: "Calmar-sticlă",
           adancime: 600,
-          fapt: "Calmarul-sticlă e aproape tot transparent. Doar ochii lui se văd, dar luminițele de sub ei îi ascund umbra.",
+          fapt: "Calmarul-sticlă e aproape tot transparent. Ochii lui se văd, dar luminițele de sub ei îi ascund umbra.",
           sursa: "https://www.nationalgeographic.com/science/article/this-squid-has-glowing-eyeshadow-that-acts-like-an-invisibility-cloak"
         }
       ]
     },
     {
       id: "z2-09",
-      titlu: "Cașalotul coboară după calmari",
+      titlu: "Vânătorul care coboară după calmari",
       emoji: "🐋",
       incearca: {
         emoji: "⏱️",
         titlu: "Cât ții aerul tu",
         aiNevoie: ["tu"],
-        pasi: ["Stai jos, liniștit. Ia aer și ține-l cât numeri până la 5.", "Dă aerul afară și respiră normal.", "Gândește-te: cașalotul stă sub apă până la 45 de minute."],
-        ceObservi: "Tu ai ținut aerul doar câteva secunde. Cașalotul rămâne sub apă până la 45 de minute, cam cât o oră de școală.",
+        pasi: ["Stai jos, liniștită. Ia aer și ține-l cât numeri încet până la 5.", "Nu ții aerul mai mult de 5 secunde. Dă-l afară și respiră normal.", "Gândește-te: cașalotul stă sub apă cam 45 de minute."],
+        ceObservi: "Tu ai ținut aerul doar câteva secunde. Cașalotul rămâne sub apă cam 45 de minute, cam cât o oră de școală.",
         cuAdult: false
       },
       adancime: 600,
-      joc: {"tip": "ordine", "cerinta": "O scufundare de cașalot. Pune pașii în ordine.", "elemente": [{"emoji": "💨", "nume": "Respiră la suprafață"}, {"emoji": "⬇️", "nume": "Coboară în zona amurgului"}, {"emoji": "🔊", "nume": "Își caută prada cu clicuri"}, {"emoji": "⬆️", "nume": "Urcă după până la 45 de minute"}, {"emoji": "😮‍💨", "nume": "Se odihnește câteva minute la suprafață"}], "bravo": "Gata. Cașalotul a făcut o scufundare întreagă pe o singură respirație."},
+      joc: {"tip": "ordine", "cerinta": "O scufundare de cașalot. Începe cu prima respirație, dinainte de scufundare.", "elemente": [{"emoji": "💨", "nume": "Ia aer la suprafață"}, {"emoji": "⬇️", "nume": "Coboară în zona amurgului"}, {"emoji": "🔊", "nume": "Își caută prada cu pocnete"}, {"emoji": "⬆️", "nume": "Urcă după cam 45 de minute"}, {"emoji": "😮‍💨", "nume": "Respiră din nou la suprafață"}], "bravo": "Gata. Cașalotul a făcut o scufundare întreagă pe o singură respirație."},
       ceCrezi: {
-        q: "Cât timp poate sta un cașalot sub apă la o scufundare?",
-        opts: ["Până la 45 de minute", "Cam 5 minute, nu mai mult", "Cam 3 ore, fără oprire"],
+        q: "Am trecut de 950 de metri. Din întuneric se aude un sunet. Care animal face cel mai puternic sunet dintre toate?",
+        opts: ["Cașalotul", "Balena albastră", "Elefantul"],
         ans: 0,
-        explic: "Până la 45 de minute, pe o singură respirație. Apoi urcă să respire din nou."
+        explic: "Cașalotul. Pocnetele lui sunt cele mai puternice sunete făcute de un animal."
       },
       bucati: [
         {
-          text: "Cașalotul coboară de obicei cam 600 de metri adâncime. Acolo e zona amurgului. O scufundare ține până la 45 de minute, cam cât o oră de școală.",
+          text: "Cașalotul coboară de obicei cam 600 de metri, după calmari, rechini și pești. Acolo e zona amurgului. O scufundare ține de obicei cam 45 de minute. Uneori ține mai mult de o oră.",
           q: "Cât de adânc coboară de obicei cașalotul?",
-          opts: ["Cam 600 de metri", "Cam 6 metri", "Cam 6.000 de metri"],
+          opts: ["Cam 600 de metri", "Cam 60 de metri", "Cam 6.000 de metri"],
           ans: 0,
-          dovada: "coboară de obicei cam 600 de metri adâncime",
+          dovada: "Cașalotul coboară de obicei cam 600 de metri",
           vizual: { tip: "adancime", metri: 600 },
           sursa: "https://www.fisheries.noaa.gov/species/sperm-whale https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep"
         },
         {
-          text: "Cașalotul nu are branhii. Respiră aer, ca delfinul. După o scufundare lungă, urcă și se odihnește câteva minute la suprafață.",
-          q: "Ce face cașalotul după o scufundare lungă?",
-          opts: ["Respiră și se odihnește", "Mănâncă alge de pe stânci", "Doarme pe fundul mării"],
+          text: "Cașalotul nu are branhii. Respiră aer, ca delfinul. După o scufundare lungă, urcă la suprafață și respiră din nou.",
+          q: "De ce urcă cașalotul la suprafață după o scufundare?",
+          opts: ["Ca să respire aer", "Ca să bea apă dulce", "Ca să se încălzească la soare"],
           ans: 0,
-          dovada: "După o scufundare lungă, urcă și se odihnește câteva minute la suprafață.",
+          dovada: "După o scufundare lungă, urcă la suprafață și respiră din nou.",
           vizual: { tip: "imagine", emoji: "🐋💨", text: "respiră aer la suprafață, ca delfinul" },
           sursa: "https://www.fisheries.noaa.gov/species/sperm-whale"
         },
         {
-          text: "Cașalotul scoate clicuri și scârțâituri ca să-și găsească prada în întuneric. Mănâncă calmari, caracatițe, pești și rechini.",
-          q: "Cum își găsește cașalotul prada în întuneric?",
-          opts: ["Cu clicuri și scârțâituri", "Cu luminițe mari pe burtă", "Cu ochi mari, ca un calmar"],
+          text: "Cașalotul face pocnete, cele mai puternice sunete făcute de un animal. Ele lovesc prada și se întorc, ca un ecou. Cu cât ecoul vine mai târziu, cu atât prada e mai departe.",
+          q: "Cum află cașalotul cât de departe e prada?",
+          opts: ["După cât de târziu se întoarce ecoul", "După mirosul apei din jur", "După lumina pe care o face prada"],
           ans: 0,
-          dovada: "clicuri și scârțâituri",
-          vizual: { tip: "lant", pasi: [{ emoji: "🦑", nume: "calmar" }, { emoji: "🐋", nume: "cașalot" }] },
-          sursa: "https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep https://www.fisheries.noaa.gov/species/sperm-whale"
+          dovada: "Cu cât ecoul vine mai târziu, cu atât prada e mai departe.",
+          vizual: { tip: "imagine", emoji: "🐋🔊🦑", text: "pocnetele lovesc prada și se întorc ca un ecou" },
+          sursa: "https://www.fisheries.noaa.gov/science-blog/diving-deep-sperm-whale-clicks"
         },
         {
-          text: "O femelă de cașalot are cam 12 metri. Asta e cât 9 copii cât tine, culcați unul după altul. Masculul e și mai lung, cam 16 metri.",
-          q: "Cât de lungă e o femelă de cașalot?",
-          opts: ["Cam 12 metri", "Cam 2 metri", "Cam 40 de metri"],
+          text: "Un mascul de cașalot are cam 16 metri. Asta e cât 12 copii cât tine, culcați unul după altul.",
+          q: "Cu ce poți compara lungimea unui mascul de cașalot?",
+          opts: ["Cu 12 copii culcați în șir", "Cu un singur autobuz", "Cu o mașină mică"],
           ans: 0,
-          dovada: "O femelă de cașalot are cam 12 metri.",
-          vizual: { tip: "marime", emoji: "🐋", metri: 12, nume: "femela de cașalot" },
+          dovada: "Un mascul de cașalot are cam 16 metri.",
+          vizual: { tip: "marime", emoji: "🐋", metri: 16, nume: "masculul de cașalot" },
           sursa: "https://www.fisheries.noaa.gov/species/sperm-whale"
         }
       ],
@@ -598,65 +606,64 @@ window.CAIETE.push({
           emoji: "🐋",
           nume: "Cașalot",
           adancime: 600,
-          fapt: "Cașalotul se scufundă de obicei cam 600 de metri și poate sta sub apă până la 45 de minute, pe o singură respirație.",
-          sursa: "https://www.fisheries.noaa.gov/species/sperm-whale"
+          fapt: "Cașalotul coboară de obicei cam 600 de metri și face pocnete, cele mai puternice sunete făcute de un animal.",
+          sursa: "https://www.fisheries.noaa.gov/species/sperm-whale https://www.fisheries.noaa.gov/science-blog/diving-deep-sperm-whale-clicks"
         }
       ]
     },
     {
       id: "z2-10",
-      titlu: "Cine pe cine mănâncă în zona amurgului",
+      titlu: "Cine pe cine mănâncă, când jos nu cresc plante",
       emoji: "🔗",
       incearca: {
-        emoji: "🧸",
-        titlu: "Șirul tău de jucării",
-        aiNevoie: ["4 jucării sau 4 desene mici"],
-        pasi: ["Alege 4 jucării sau desenează 4 cercuri pe hârtie.", "Pune-le în rând: animale mici, peștele-lanternă, calmarul, cașalotul.", "Treci cu degetul de la fiecare la cel care îl mănâncă."],
-        ceObservi: "Șirul începe cu animalele mici din stânga. Fiecare e mâncat de cel de după el, iar la capăt e cașalotul.",
+        emoji: "🥛",
+        titlu: "Ninsoarea din pahar",
+        aiNevoie: ["un pahar transparent de plastic", "apă de la robinet", "o foaie de hârtie"],
+        pasi: ["Umple paharul cu apă de la robinet, la chiuvetă.", "Rupe hârtia în bucăți mici, cam cât unghia.", "Pune bucățile în apă și privește-le cum coboară încet."],
+        ceObservi: "Bucățile coboară încet, ca zăpada marină. Sunt ca resturile de plante și animale moarte care coboară de sus, spre zona amurgului.",
         cuAdult: false
       },
       adancime: 500,
-      joc: {"tip": "lant", "cerinta": "Construiește șirul cine pe cine mănâncă. Începe cu cel care e mâncat primul.", "elemente": [{"emoji": "🦐", "nume": "animale mici"}, {"emoji": "🔦", "nume": "peștele-lanternă"}, {"emoji": "🦑", "nume": "calmarul"}, {"emoji": "🐋", "nume": "cașalotul"}], "bravo": "Gata. Animalele mici sunt mâncate de peștele-lanternă, el de calmar, iar la capăt e cașalotul."},
+      joc: {"tip": "lant", "cerinta": "Construiește șirul cine pe cine mănâncă. Începe cu cel care e mâncat primul.", "elemente": [{"emoji": "🌱", "nume": "plante mici"}, {"emoji": "🦐", "nume": "animale mici"}, {"emoji": "🔦", "nume": "peștele-lanternă"}, {"emoji": "🦑", "nume": "calmarul"}, {"emoji": "🐋", "nume": "cașalotul"}], "bravo": "Gata. De la plantele mici de sus până la cașalot, hrana trece din unul în altul."},
       ceCrezi: {
-        q: "Ce mănâncă un cașalot în zona amurgului?",
-        opts: ["Plante mici", "Calmari", "Alge"],
-        ans: 1,
-        explic: "Calmari. Cașalotul coboară după ei, și mai mănâncă pești, rechini și alte animale."
+        q: "Ne apropiem de 1.000 de metri. Pe geam ninge, dar nu cu gheață. Ce crezi că sunt fulgii?",
+        opts: ["Bucăți de plante și animale moarte", "Gheață din apa de la suprafață", "Nisip ridicat de curenți"],
+        ans: 0,
+        explic: "Bucăți de plante și animale moarte, care coboară de sus. Se numesc zăpada marină."
       },
       bucati: [
         {
-          text: "Peștele-lanternă mănâncă animale foarte mici care plutesc, ca cele din plancton. Ele sunt primele din șir. Peștele-lanternă e al doilea.",
-          q: "Cine mănâncă animalele mici care plutesc?",
-          opts: ["Peștele-lanternă", "Cașalotul care coboară", "Calmarul uriaș"],
+          text: "Plantele mici care plutesc au nevoie de lumina soarelui, așa că trăiesc doar sus. Când mor, bucăți din ele coboară încet, ca o ninsoare. Se numește zăpada marină. E hrană pentru cei de jos.",
+          q: "De ce trăiesc plantele mici doar sus?",
+          opts: ["Au nevoie de lumina soarelui", "Au nevoie de apă mai caldă", "Nu pot trăi sub valuri"],
           ans: 0,
-          dovada: "Peștele-lanternă mănâncă animale foarte mici care plutesc",
-          vizual: { tip: "lant", pasi: [{ emoji: "🦐", nume: "animale mici" }, { emoji: "🔦", nume: "peștele-lanternă" }] },
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
+          dovada: "Plantele mici care plutesc au nevoie de lumina soarelui",
+          vizual: { tip: "lant", pasi: [{ emoji: "🌱", nume: "plante mici, sus" }, { emoji: "❄️", nume: "zăpada marină, care coboară" }, { emoji: "🦐", nume: "animale din zona amurgului" }] },
+          sursa: "https://whoi.edu/know-your-ocean/ocean-topics/how-the-ocean-works/ocean-zones/twilight-zone https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-life/ocean-twilight-zone/"
         },
         {
-          text: "Peștele-lanternă e mâncat de mulți. Îl mănâncă tonii, rechinii, delfinii și calmarii mari. Al treilea din șir poate fi un calmar.",
-          q: "Cine mănâncă peștele-lanternă?",
-          opts: ["Tonii și calmarii mari", "Doar plantele mici și algele", "Nimeni, e prea mic"],
+          text: "Mulți pești mici urcă noaptea și mănâncă sus. Dimineața coboară cu burta plină. Așa duc hrana din apa de sus în zona amurgului.",
+          q: "Cum duc hrană animalele care urcă noaptea?",
+          opts: ["Coboară dimineața cu burta plină", "Își lasă ouăle în zona amurgului", "Se hrănesc doar cu zăpada marină"],
           ans: 0,
-          dovada: "Îl mănâncă tonii, rechinii, delfinii și calmarii mari.",
-          vizual: { tip: "lant", pasi: [{ emoji: "🦐", nume: "animale mici" }, { emoji: "🔦", nume: "peștele-lanternă" }, { emoji: "🦑", nume: "calmar" }] },
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/"
+          dovada: "Dimineața coboară cu burta plină.",
+          vizual: { tip: "imagine", emoji: "🌙⬆️🐟⬇️", text: "urcă să mănânce, coboară cu hrană" },
+          sursa: "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-life/ocean-twilight-zone/ https://www.nationalgeographic.com/animals/article/deep-sea-creatures-twilight-zone"
         },
         {
-          text: "Cașalotul mănâncă calmari. El coboară după ei în zona amurgului. În șir, cașalotul vine după calmar.",
-          q: "Pe cine mănâncă cașalotul în zona amurgului?",
-          opts: ["Calmari", "Plancton", "Alge"],
+          text: "Oamenii de știință cred că aici sunt mai mulți pești decât în tot restul oceanului. Mulți dintre ei sunt pești mici, ca peștele-lanternă.",
+          q: "Ce cred oamenii de știință despre peștii din zona amurgului?",
+          opts: ["Sunt mai mulți decât în tot restul oceanului", "Sunt mai puțini decât în zona luminată", "Se văd doar noaptea, când urcă"],
+          ans: 0,
+          dovada: "Oamenii de știință cred că aici sunt mai mulți pești decât în tot restul oceanului.",
+          sursa: "https://www.whoi.edu/know-your-ocean/ocean-topics/ocean-life/ocean-twilight-zone/"
+        },
+        {
+          text: "Animalele mici mănâncă hrana de sus. Peștele-lanternă mănâncă animale mici. Un calmar mare mănâncă peștele-lanternă. Cașalotul mănâncă calmari. Așa trece hrana din unul în altul.",
+          q: "Cine mănâncă calmarul, în șirul acesta?",
+          opts: ["Cașalotul", "Peștele-lanternă", "Animalele mici"],
           ans: 0,
           dovada: "Cașalotul mănâncă calmari.",
-          vizual: { tip: "imagine", emoji: "🦑🐋", text: "cașalotul coboară după calmari" },
-          sursa: "https://www.fisheries.noaa.gov/feature-story/sperm-whales-revealing-mysteries-deep https://www.fisheries.noaa.gov/species/sperm-whale"
-        },
-        {
-          text: "Șirul are patru trepte: animale mici, peștele-lanternă, calmarul și cașalotul. Fiecare e mâncat de cel de după el.",
-          q: "Care e ultima treaptă a șirului?",
-          opts: ["Cașalotul", "Calmarul", "Peștele-lanternă"],
-          ans: 0,
-          dovada: "Șirul are patru trepte: animale mici, peștele-lanternă, calmarul și cașalotul.",
           vizual: { tip: "lant", pasi: [{ emoji: "🦐", nume: "animale mici" }, { emoji: "🔦", nume: "peștele-lanternă" }, { emoji: "🦑", nume: "calmarul" }, { emoji: "🐋", nume: "cașalotul" }] },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/lanternfishes/ https://www.fisheries.noaa.gov/species/sperm-whale"
         }
