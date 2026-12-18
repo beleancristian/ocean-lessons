@@ -5,6 +5,11 @@ import json, re, subprocess, sys, glob, os
 RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZONE = {"z1": (0, 200), "z2": (200, 1000), "z3": (1000, 4000), "z4": (4000, 6000), "z5": (6000, 11000), "z6": (0, 11000)}
 erori, avert = [], []
+# Cuvinte de carte pe care o fetiță de 8 ani nu le folosește. Se spune lucrul pe înțelesul ei (BRIEF-AJUTOR.md, „Limba”).
+GRELE = ["fecund", "hemocianin", "cromatofor", "dioxid", "fotosintez", "dizolvat", "ramificat", "opercul", "organ",
+         "microscopic", "trofic", "prădător", "viețuitoare", "specie", "specii", "se hrănește", "reptil", "fitoplancton",
+         "zooplancton", "proteină", "pigment", "colonie", "calcar", "orificiu", "respirator", "matur", "mamifer"]
+VIZUALE = {"marime": ("emoji", "metri", "nume"), "adancime": ("metri",), "numar": ("n", "emoji"), "lant": ("pasi",), "imagine": ("emoji", "text")}
 
 def incarca():
     fisiere = sorted(glob.glob(os.path.join(RAD, "continut", "caiet-*.js")))
@@ -17,11 +22,22 @@ def incarca():
 def cuvinte(s): return len(re.findall(r"\w+", s))
 def propozitii(s): return [p for p in re.split(r"(?<=[.?:])\s+", s.strip()) if p]
 
+def vizual(loc, v):
+    if v is None: return
+    t = v.get("tip")
+    if t not in VIZUALE: erori.append(f"{loc}: vizual cu tip necunoscut {t}"); return
+    for k in VIZUALE[t]:
+        if k not in v: erori.append(f"{loc}: vizualul {t} nu are {k}")
+    if t == "numar" and not (1 <= v.get("n", 0) <= 200): erori.append(f"{loc}: numărul trebuie între 1 și 200")
+    if t == "lant" and not (2 <= len(v.get("pasi", [])) <= 5): erori.append(f"{loc}: lanțul are 2-5 pași")
+
 def text_curat(loc, s):
     if re.search(r"[—–]", s): erori.append(f"{loc}: liniuță lungă")
     if re.search(r"[şţŞŢ]", s): erori.append(f"{loc}: ș/ț cu sedilă (folosește virgula de dedesubt)")
     if "!" in s: erori.append(f"{loc}: semnul exclamării")
     if re.search(r"\b(super|uimitor|incredibil|fascinant)\w*", s, re.I): avert.append(f"{loc}: cuvânt de umplutură")
+    for g in GRELE:
+        if re.search(r"(?<!\w)" + g, s, re.I): erori.append(f"{loc}: cuvânt greu pentru un copil: „{g}”")
 
 def variante(loc, opts, ans, lung):
     if len(opts) != 3: erori.append(f"{loc}: trebuie 3 variante, are {len(opts)}")
@@ -57,12 +73,14 @@ def main():
                 loc = f"{L} bucata {i}"
                 t = x.get("text", "")
                 text_curat(loc, t + " " + x.get("q", ""))
-                if cuvinte(t) > 60: erori.append(f"{loc}: {cuvinte(t)} cuvinte, maximum 60")
+                if cuvinte(t) > 45: erori.append(f"{loc}: {cuvinte(t)} cuvinte, maximum 45")
                 for p in propozitii(t):
-                    if cuvinte(p) > 20: erori.append(f"{loc}: propoziție de {cuvinte(p)} cuvinte, maximum 20: «{p[:50]}...»")
+                    if cuvinte(p) > 15: erori.append(f"{loc}: propoziție de {cuvinte(p)} cuvinte, maximum 15: «{p[:50]}...»")
                 if not x.get("dovada") or x["dovada"] not in t: erori.append(f"{loc}: dovada nu e copiată exact din text")
                 if not str(x.get("sursa", "")).startswith("https://"): erori.append(f"{loc}: lipsește sursa https")
                 variante(loc, x.get("opts", []), x.get("ans"), lung)
+                vizual(loc, x.get("vizual"))
+            if sum(1 for x in b if x.get("vizual")) < 2: erori.append(f"{L}: cel puțin 2 bucăți cu desen (vizual)")
             f = l.get("foto", [])
             if len(f) > 3: erori.append(f"{L}: maximum 3 fotografii")
             for p in f:

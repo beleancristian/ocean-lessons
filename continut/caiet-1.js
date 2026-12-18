@@ -13,33 +13,36 @@ window.CAIETE.push({
       adancime: 0,
       ceCrezi: {
         q: "Până unde ajunge lumina soarelui în ocean?",
-        opts: ["Câțiva metri", "Până la 1.000 de metri", "Până pe fund"],
+        opts: ["Doar câțiva metri", "Până la 1.000 de metri", "Până pe fundul oceanului"],
         ans: 1,
         explic: "Lumina ajunge până pe la 1.000 de metri, dar e tot mai slabă. Mai jos e întuneric tot timpul."
       },
       bucati: [
         {
-          text: "Oceanul are cinci etaje, ca un bloc foarte înalt. Oamenii de știință le numesc zone. Le deosebești după cât de multă lumină ajunge acolo.",
-          q: "Câte zone are oceanul?",
-          opts: ["Trei", "Cinci", "Șapte"],
+          text: "Oceanul are cinci etaje, ca un bloc foarte înalt. La fiecare etaj ajunge mai multă sau mai puțină lumină. Oamenii de știință le numesc zone.",
+          q: "Câte etaje are oceanul?",
+          opts: ["Trei etaje", "Cinci etaje", "Șapte etaje"],
           ans: 1,
           dovada: "Oceanul are cinci etaje",
+          vizual: { tip: "imagine", emoji: "🌊🏢", text: "oceanul are cinci etaje, ca un bloc" },
           sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean"
         },
         {
-          text: "Primul etaj ține de la suprafață până la 200 de metri. E zona luminată. Aici ajunge destulă lumină cât să crească plantele mici din apă. Între 200 și 1.000 de metri e zona amurgului. Acolo lumina e foarte slabă.",
+          text: "Primul etaj ține de la suprafață până la 200 de metri. Asta e cât un bloc de 70 de etaje. E zona luminată. Aici cresc plante mici. Între 200 și 1.000 de metri e zona amurgului. Acolo lumina e foarte slabă.",
           q: "Unde e lumina foarte slabă?",
           opts: ["În zona luminată", "În zona amurgului", "La suprafața apei"],
           ans: 1,
           dovada: "Între 200 și 1.000 de metri e zona amurgului. Acolo lumina e foarte slabă.",
+          vizual: { tip: "adancime", metri: 200 },
           sursa: "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
         },
         {
-          text: "Sub 1.000 de metri e întuneric tot timpul. Acolo e zona întunecată. De la 4.000 de metri începe câmpia adâncă, iar de la 6.000 de metri, gropile oceanului. Cea mai adâncă groapă coboară până la aproape 11.000 de metri.",
+          text: "Sub 1.000 de metri e întuneric tot timpul. De la 4.000 de metri începe câmpia adâncă. De la 6.000 de metri încep gropile oceanului. Cea mai adâncă groapă ajunge la aproape 11.000 de metri.",
           q: "De la ce adâncime e întuneric tot timpul?",
           opts: ["De la 10 metri în jos", "De la 1.000 de metri în jos", "De la 11.000 de metri în jos"],
           ans: 1,
           dovada: "Sub 1.000 de metri e întuneric tot timpul.",
+          vizual: { tip: "adancime", metri: 1000 },
           sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean"
         }
       ],
@@ -47,46 +50,49 @@ window.CAIETE.push({
     },
     {
       id: "z1-02",
-      titlu: "Planctonul: viețuitoare prea mici ca să le vezi",
+      titlu: "Planctonul: animale și plante prea mici ca să le vezi",
       emoji: "🦠",
       adancime: 0,
       ceCrezi: {
         q: "De unde vine cam jumătate din oxigenul de pe Pământ?",
-        opts: ["Din păduri", "Din ocean", "Din munți"],
+        opts: ["Din păduri", "Din ocean", "Din munții înalți"],
         ans: 1,
-        explic: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e făcută de plancton."
+        explic: "Cam jumătate din oxigenul Pământului vine din ocean. Oxigenul e partea din aer pe care o respiri. Cea mai mare parte e făcută de plancton."
       },
       bucati: [
         {
-          text: "Planctonul e format din viețuitoare care plutesc în apă. Curenții și mareele le duc dintr-un loc în altul. De obicei sunt microscopice, adică prea mici ca să le vezi cu ochiul liber.",
-          q: "Cum sunt de obicei viețuitoarele din plancton?",
-          opts: ["Uriașe, cât balenele", "Microscopice, foarte mici", "Mari, cât niște pești"],
+          text: "Planctonul e format din animale și plante care plutesc în apă. Curenții le duc dintr-un loc în altul. De obicei sunt atât de mici, încât nu le poți vedea cu ochiul liber.",
+          q: "Cum sunt de obicei plantele și animalele din plancton?",
+          opts: ["Uriașe, cât balenele", "Atât de mici că nu le vezi", "Mari, cât niște pești"],
           ans: 1,
-          dovada: "De obicei sunt microscopice",
+          dovada: "De obicei sunt atât de mici, încât nu le poți vedea cu ochiul liber.",
+          vizual: { tip: "imagine", emoji: "🦠💧", text: "prea mici ca să le vezi cu ochiul liber" },
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Oamenii de știință împart planctonul în două grupe: fitoplancton și zooplancton. Fitoplanctonul e format din plante microscopice. Zooplanctonul e format din animale.",
-          q: "Din ce e format zooplanctonul?",
-          opts: ["Din plante mici", "Din animale", "Din nisip fin"],
+          text: "Sunt două feluri de plancton: plante foarte mici care plutesc și animale foarte mici. Împreună stau în apă, la lumină.",
+          q: "Ce mai e în plancton, pe lângă plante mici?",
+          opts: ["Pietricele mici", "Animale foarte mici", "Nisip fin"],
           ans: 1,
-          dovada: "Zooplanctonul e format din animale.",
+          dovada: "plante foarte mici care plutesc și animale foarte mici",
+          vizual: { tip: "imagine", emoji: "🌱🦐", text: "plante mici și animale mici" },
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Fitoplanctonul are nevoie de lumina soarelui. De aceea stă aproape de suprafața apei. Cu ajutorul luminii, el produce oxigen.",
-          q: "De ce stă fitoplanctonul aproape de suprafață?",
-          opts: ["Are nevoie de lumină", "Îi place apa caldă", "Fuge de peștii mari"],
+          text: "Plantele mici au nevoie de lumina soarelui, ca plantele din grădină. De aceea stau aproape de suprafața apei. Cu ajutorul luminii, ele fac oxigen.",
+          q: "De ce stau plantele mici aproape de suprafață?",
+          opts: ["Au nevoie de lumină", "Le place apa caldă", "Fug de peștii mari"],
           ans: 0,
-          dovada: "Fitoplanctonul are nevoie de lumina soarelui.",
+          dovada: "Plantele mici au nevoie de lumina soarelui",
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e produsă de plancton. Viețuitoarele din mare consumă aproape tot atât oxigen.",
+          text: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e făcută de plancton. Oxigenul e partea din aer pe care o respiri. Animalele și plantele din mare folosesc aproape tot atât oxigen.",
           q: "Cât din oxigenul Pământului vine din ocean?",
           opts: ["Cam jumătate", "Aproape nimic", "Aproape tot"],
           ans: 0,
           dovada: "Cam jumătate din oxigenul Pământului vine din ocean.",
+          vizual: { tip: "imagine", emoji: "🌍🌊", text: "jumătate din oxigen vine din ocean" },
           sursa: "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
         }
       ],
@@ -95,7 +101,7 @@ window.CAIETE.push({
           emoji: "🦠",
           nume: "Prochlorococcus",
           adancime: 0,
-          fapt: "Prochlorococcus e cea mai mică viețuitoare de pe Pământ care face fotosinteză. Produce până la 20% din oxigenul planetei.",
+          fapt: "Prochlorococcus e cea mai mică ființă vie care face oxigen din lumina soarelui. Face până la o cincime din oxigenul planetei.",
           sursa: "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
         }
       ]
@@ -107,41 +113,44 @@ window.CAIETE.push({
       adancime: 20,
       ceCrezi: {
         q: "Cât oxigen are apa față de aer?",
-        opts: ["Mai mult", "La fel de mult", "Mult mai puțin"],
+        opts: ["Mai mult decât aerul", "La fel de mult ca aerul", "Mult mai puțin"],
         ans: 2,
         explic: "Apa are mult mai puțin oxigen decât aerul. De aceea prin branhiile peștilor trebuie să treacă multă apă."
       },
       bucati: [
         {
-          text: "La fel ca noi, și peștii au nevoie de oxigen. Ei scot din corp și dioxidul de carbon. Dar în loc de plămâni, peștii folosesc branhii.",
+          text: "La fel ca tine, și peștii au nevoie de oxigen. Tu îl iei din aer, cu plămânii. Peștii îl iau din apă, cu branhiile. Branhiile sunt de o parte și de alta a capului.",
           q: "Ce folosesc peștii în loc de plămâni?",
           opts: ["Branhii", "Aripioare", "Solzi"],
           ans: 0,
-          dovada: "în loc de plămâni, peștii folosesc branhii",
+          dovada: "Peștii îl iau din apă, cu branhiile.",
+          vizual: { tip: "imagine", emoji: "🐟💧", text: "peștele respiră cu branhii" },
           sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
         },
         {
-          text: "Branhiile sunt organe ramificate, aflate de o parte și de alta a capului. Sunt pline de vase de sânge foarte mici. Când peștele deschide gura, apa trece peste branhii.",
+          text: "Fiecare branhie are multe fire mici, ca o perie. Firele sunt pline de vase de sânge foarte subțiri. Când peștele deschide gura, apa trece peste branhii.",
           q: "Când trece apa peste branhii?",
-          opts: ["Când peștele doarme", "Când peștele deschide gura", "Când peștele înghite alge"],
+          opts: ["Când peștele doarme", "Când peștele deschide gura", "Când peștele mănâncă alge"],
           ans: 1,
           dovada: "Când peștele deschide gura, apa trece peste branhii.",
+          vizual: { tip: "imagine", emoji: "🐟💦", text: "apa intră pe gură și trece peste branhii" },
           sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
         },
         {
-          text: "Vasele mici de sânge din branhii iau oxigenul dizolvat în apă. Apoi sângele duce oxigenul prin tot corpul peștelui.",
+          text: "Vasele mici de sânge din branhii iau oxigenul din apă. Apoi sângele duce oxigenul în tot corpul peștelui.",
           q: "Ce iau vasele de sânge din branhii?",
           opts: ["Oxigenul din apă", "Sarea din apă", "Hrana din apă"],
           ans: 0,
-          dovada: "iau oxigenul dizolvat în apă",
+          dovada: "iau oxigenul din apă",
           sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
         },
         {
-          text: "Apa are mult mai puțin oxigen decât aerul. De aceea peste branhiile peștelui trebuie să treacă multă apă. Peștii cu schelet de os au și o placă osoasă, numită opercul, care le apără branhiile.",
-          q: "La ce folosește placa osoasă numită opercul?",
+          text: "Apa are mult mai puțin oxigen decât aerul. De aceea peste branhii trebuie să treacă multă apă. Peștii cu oase au și o placă tare care le apără branhiile.",
+          q: "La ce folosește placa tare de lângă branhii?",
           opts: ["Apără branhiile", "Ajută peștele să înoate", "Ține peștele la fund"],
           ans: 0,
-          dovada: "numită opercul, care le apără branhiile",
+          dovada: "o placă tare care le apără branhiile",
+          vizual: { tip: "imagine", emoji: "💨💧", text: "în apă e mult mai puțin oxigen decât în aer" },
           sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
         }
       ],
@@ -154,25 +163,27 @@ window.CAIETE.push({
       adancime: 10,
       ceCrezi: {
         q: "De ce urcă delfinul la suprafața apei?",
-        opts: ["Ca să mănânce", "Ca să ia aer", "Ca să se încălzească"],
+        opts: ["Ca să mănânce", "Ca să ia aer", "Ca să se încălzească la soare"],
         ans: 1,
-        explic: "Ca să ia aer. Delfinul e mamifer și are plămâni, nu branhii."
+        explic: "Ca să ia aer. Delfinul respiră aer, cu plămânii, ca tine. Nu are branhii."
       },
       bucati: [
         {
-          text: "Delfinii sunt mamifere, nu pești. Peștii respiră cu branhii. Delfinii respiră aer, cu plămânii.",
+          text: "Delfinul nu e pește. E ca noi, ca pisica și câinele: respiră aer și își hrănește puii cu lapte. Peștii respiră cu branhii. Delfinul respiră aer, cu plămânii.",
           q: "Cu ce respiră un delfin?",
-          opts: ["Cu branhii", "Cu plămâni", "Cu piele"],
+          opts: ["Cu branhiile", "Cu plămânii", "Cu pielea"],
           ans: 1,
-          dovada: "Delfinii respiră aer, cu plămânii.",
+          dovada: "Delfinul respiră aer, cu plămânii.",
+          vizual: { tip: "imagine", emoji: "🐬💨", text: "delfinul respiră aer, ca tine" },
           sursa: "https://oceanservice.noaa.gov/facts/dolphin.html"
         },
         {
-          text: "Pe capul delfinului e o deschidere numită orificiu respirator. Ea funcționează ca un nas. Delfinul urcă des la suprafață ca să respire.",
-          q: "La ce folosește delfinului orificiul de pe cap?",
+          text: "Pe capul delfinului e o gaură mică. Gaura asta e ca un nas. Tu respiri pe nas, el respiră pe cap. Delfinul urcă des la suprafață ca să respire.",
+          q: "La ce folosește delfinului gaura de pe cap?",
           opts: ["Ca să vadă", "Ca să respire", "Ca să mănânce"],
           ans: 1,
-          dovada: "Ea funcționează ca un nas.",
+          dovada: "Gaura asta e ca un nas.",
+          vizual: { tip: "imagine", emoji: "🐬👃", text: "nasul delfinului e pe cap" },
           sursa: "https://oceanservice.noaa.gov/facts/dolphin.html"
         },
         {
@@ -181,14 +192,16 @@ window.CAIETE.push({
           opts: ["Două", "Trei", "Cinci"],
           ans: 1,
           dovada: "În Marea Neagră trăiesc trei feluri de delfini.",
+          vizual: { tip: "numar", n: 3, emoji: "🐬" },
           sursa: "https://www.greenpeace.org/romania/articol/79747/ghidul-delfinilor-din-marea-neagra-cine-sunt-si-cum-ii-recunosti-pe-locuitorii-de-sub-valuri/"
         },
         {
-          text: "Afalinul e cel mai mare dintre cei trei delfini din Marea Neagră. Marsuinul e cel mai mic. El are sub 1,5 metri lungime.",
+          text: "Afalinul e cel mai mare dintre cei trei. Marsuinul e cel mai mic. El are sub 1,5 metri lungime, adică mai puțin decât mama ta.",
           q: "Care e cel mai mic delfin din Marea Neagră?",
           opts: ["Afalinul", "Delfinul comun", "Marsuinul"],
           ans: 2,
           dovada: "Marsuinul e cel mai mic.",
+          vizual: { tip: "marime", emoji: "🐬", metri: 1.5, nume: "marsuinul", sub: true },
           sursa: "https://www.greenpeace.org/romania/articol/79747/ghidul-delfinilor-din-marea-neagra-cine-sunt-si-cum-ii-recunosti-pe-locuitorii-de-sub-valuri/"
         }
       ],
@@ -197,14 +210,14 @@ window.CAIETE.push({
           emoji: "🐬",
           nume: "Afalin",
           adancime: 10,
-          fapt: "Afalinul e cel mai mare dintre cele trei feluri de delfini care trăiesc în Marea Neagră.",
+          fapt: "Afalinul e cel mai mare dintre cei trei delfini care trăiesc în Marea Neagră.",
           sursa: "https://www.greenpeace.org/romania/articol/79747/ghidul-delfinilor-din-marea-neagra-cine-sunt-si-cum-ii-recunosti-pe-locuitorii-de-sub-valuri/"
         },
         {
           emoji: "🐬",
           nume: "Marsuin",
           adancime: 10,
-          fapt: "Marsuinul, numit și porc de mare, e cel mai mic delfin din Marea Neagră și are sub 1,5 metri lungime.",
+          fapt: "Marsuinul, numit și porc de mare, e cel mai mic delfin din Marea Neagră. Are sub 1,5 metri lungime.",
           sursa: "https://www.greenpeace.org/romania/articol/79747/ghidul-delfinilor-din-marea-neagra-cine-sunt-si-cum-ii-recunosti-pe-locuitorii-de-sub-valuri/"
         }
       ]
@@ -216,33 +229,35 @@ window.CAIETE.push({
       adancime: 10,
       ceCrezi: {
         q: "Cine poartă ouăle căluțului de mare?",
-        opts: ["Mama", "Tatăl", "Niciunul, ouăle stau în nisip"],
+        opts: ["Mama", "Tatăl", "Nimeni, ouăle stau în nisip"],
         ans: 1,
         explic: "Tatăl. Mama își pune ouăle în punga lui, iar el le poartă până ies puii."
       },
       bucati: [
         {
-          text: "Căluții de mare fac întâi un dans de curtare. Apoi, femela își mută ouăle mature în punga masculului. Ouăle sunt fecundate acolo, în pungă.",
+          text: "Căluții de mare fac întâi un dans împreună. Apoi mama își pune ouăle în punga tatălui. Acolo, în pungă, ouăle încep să se facă pui.",
           q: "Unde ajung ouăle căluțului de mare?",
-          opts: ["În nisip", "În punga masculului", "În burta femelei"],
+          opts: ["În nisip", "În punga tatălui", "În burta mamei"],
           ans: 1,
-          dovada: "femela își mută ouăle mature în punga masculului",
+          dovada: "își pune ouăle în punga tatălui",
+          vizual: { tip: "imagine", emoji: "🐠🥚", text: "mama pune ouăle în punga tatălui" },
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         },
         {
-          text: "La căluții de mare, masculul rămâne însărcinat și își naște puii. Sarcina durează de obicei între două și patru săptămâni.",
-          q: "Cât durează de obicei sarcina?",
+          text: "La căluții de mare, tatăl rămâne însărcinat și își naște puii. Asta durează de obicei între două și patru săptămâni, cam cât o lună.",
+          q: "Cât durează de obicei până se nasc puii?",
           opts: ["Două-patru zile", "Două-patru săptămâni", "Două-patru luni"],
           ans: 1,
-          dovada: "Sarcina durează de obicei între două și patru săptămâni.",
+          dovada: "Asta durează de obicei între două și patru săptămâni",
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         },
         {
-          text: "La sfârșit, burta masculului se strânge ritmic. Din pungă ies în apă de la câteva zeci până pe la 1.000 de pui. Puii sunt deja formați.",
-          q: "Câți pui poate naște un mascul?",
-          opts: ["Doar unul sau doi", "Câteva zeci sau mai mulți", "Exact zece"],
+          text: "La sfârșit, burta tatălui se strânge și împinge puii afară. Din pungă ies în apă de la câteva zeci până la 1.000 de pui. Sunt cam câți copii învață într-o școală mare. Puii arată deja ca niște căluți mici.",
+          q: "Câți pui poate naște un tată?",
+          opts: ["Doar unul sau doi", "Câteva zeci sau chiar mai mulți", "Exact zece"],
           ans: 1,
-          dovada: "de la câteva zeci până pe la 1.000 de pui",
+          dovada: "de la câteva zeci până la 1.000 de pui",
+          vizual: { tip: "imagine", emoji: "🐠🐠🐠", text: "până la 1.000 de pui de la un singur tată" },
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         }
       ],
@@ -251,7 +266,7 @@ window.CAIETE.push({
           emoji: "🐠",
           nume: "Căluț de mare",
           adancime: 10,
-          fapt: "Masculul căluțului de mare rămâne însărcinat și naște de la câteva zeci până pe la 1.000 de pui.",
+          fapt: "Tatăl căluțului de mare rămâne însărcinat și naște de la câteva zeci până la 1.000 de pui.",
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         }
       ]
@@ -263,33 +278,36 @@ window.CAIETE.push({
       adancime: 50,
       ceCrezi: {
         q: "Câte inimi are o caracatiță?",
-        opts: ["Una", "Trei", "Opt"],
+        opts: ["Una singură", "Trei", "Opt, câte una pentru fiecare braț"],
         ans: 1,
-        explic: "Trei. Două pompează sângele prin branhii, iar a treia îl trimite în tot corpul."
+        explic: "Trei. Două trimit sângele la branhii, iar a treia îl trimite în tot corpul."
       },
       bucati: [
         {
-          text: "Caracatița are trei inimi. Două pompează sângele prin branhii. A treia trimite sângele cu oxigen în tot corpul.",
-          q: "Câte inimi pompează sângele prin branhii?",
+          text: "Caracatița are trei inimi. Două trimit sângele la branhii, cu care respiră sub apă. A treia trimite sângele cu oxigen în tot corpul.",
+          q: "Câte inimi trimit sângele la branhii?",
           opts: ["Una", "Două", "Trei"],
           ans: 1,
-          dovada: "Două pompează sângele prin branhii.",
+          dovada: "Două trimit sângele la branhii",
+          vizual: { tip: "numar", n: 3, emoji: "❤️" },
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         },
         {
-          text: "Sângele caracatiței e albastru. Culoarea vine de la o proteină cu cupru, numită hemocianină. Ea duce oxigenul prin corp.",
+          text: "Sângele nostru e roșu. Sângele caracatiței e albastru. Sângele ei are cupru, metalul din firele electrice, și de aceea e albastru. El duce oxigenul prin corp.",
           q: "De ce e albastru sângele caracatiței?",
-          opts: ["Din cauza unei proteine cu cupru", "Din cauza algelor pe care le mănâncă", "Din cauza apei în care înoată"],
+          opts: ["Are cupru în el", "Mănâncă alge albastre", "Apa îl face albastru"],
           ans: 0,
-          dovada: "Culoarea vine de la o proteină cu cupru",
+          dovada: "Sângele ei are cupru, metalul din firele electrice",
+          vizual: { tip: "imagine", emoji: "🐙💙", text: "sânge albastru, pentru că are cupru" },
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         },
         {
-          text: "Multe caracatițe își schimbă repede înfățișarea. Folosesc niște celule cu pigment din piele, numite cromatofori. Așa se camuflează, adică se ascund.",
-          q: "Cu ce își schimbă caracatița înfățișarea?",
-          opts: ["Cu cerneală", "Cu celule cu pigment din piele", "Cu solzi colorați"],
+          text: "Multe caracatițe își schimbă repede culoarea. Ele au în piele punguțe mici cu vopsea. Așa se ascund.",
+          q: "Cu ce își schimbă caracatița culoarea?",
+          opts: ["Cu cerneală", "Cu punguțe cu vopsea din piele", "Cu solzi colorați"],
           ans: 1,
-          dovada: "Folosesc niște celule cu pigment din piele, numite cromatofori.",
+          dovada: "Ele au în piele punguțe mici cu vopsea.",
+          vizual: { tip: "imagine", emoji: "🐙🎨", text: "punguțe mici cu vopsea în piele" },
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         }
       ],
@@ -298,7 +316,7 @@ window.CAIETE.push({
           emoji: "🐙",
           nume: "Caracatiță",
           adancime: 50,
-          fapt: "Caracatița are trei inimi și sânge albastru, care duce oxigenul cu ajutorul unei proteine cu cupru.",
+          fapt: "Caracatița are trei inimi și sânge albastru, pentru că sângele ei are cupru, metalul din firele electrice.",
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         }
       ]
@@ -316,35 +334,37 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Coralii sunt animale, nu plante. Ceea ce numim de obicei un coral e format din sute sau mii de animale mici. Ele se numesc polipi.",
-          q: "Din ce e format un coral?",
+          text: "Coralii sunt animale, nu plante. Ce numim de obicei un coral e făcut din sute sau mii de animale mici. Ele se numesc polipi.",
+          q: "Din ce e făcut un coral?",
           opts: ["Din mulți polipi mici", "Dintr-un singur animal mare", "Dintr-o plantă cu rădăcini"],
           ans: 0,
-          dovada: "e format din sute sau mii de animale mici",
+          dovada: "e făcut din sute sau mii de animale mici",
+          vizual: { tip: "imagine", emoji: "🪸", text: "un coral are sute sau mii de animale mici" },
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         },
         {
-          text: "Polipii își prind hrana cu tentaculele. Tentaculele o înțeapă, la fel ca la o meduză.",
+          text: "Polipii își prind hrana cu niște brațe subțiri. Brațele o înțeapă, la fel ca la o meduză.",
           q: "Cu ce își prinde polipul hrana?",
-          opts: ["Cu dinții", "Cu tentaculele", "Cu rădăcinile"],
+          opts: ["Cu dinții", "Cu brațele lui subțiri", "Cu rădăcinile"],
           ans: 1,
-          dovada: "Polipii își prind hrana cu tentaculele.",
+          dovada: "Polipii își prind hrana cu niște brațe subțiri.",
+          vizual: { tip: "imagine", emoji: "🪸🪼", text: "brațe subțiri care înțeapă, ca la meduză" },
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         },
         {
-          text: "Fiecare polip își face un schelet de calcar. Scheletul are forma unei căni și îl apără.",
-          q: "Din ce e scheletul unui polip?",
-          opts: ["Din os", "Din calcar", "Din lemn"],
-          ans: 1,
-          dovada: "Fiecare polip își face un schelet de calcar.",
-          sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
-        },
-        {
-          text: "Unii corali trăiesc împreună cu niște alge. Coralul primește hrană de la alge. La rândul lui, coralul le e de folos algelor.",
-          q: "Ce primește coralul de la alge?",
-          opts: ["Hrană", "Scheletul", "Tentaculele"],
+          text: "Fiecare polip își face un schelet tare, ca de piatră. Scheletul are forma unei căni și îl apără.",
+          q: "Cum e scheletul unui polip?",
+          opts: ["Tare, ca de piatră", "Moale, ca jeleul", "Din lemn"],
           ans: 0,
-          dovada: "Coralul primește hrană de la alge.",
+          dovada: "Fiecare polip își face un schelet tare, ca de piatră.",
+          sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
+        },
+        {
+          text: "Unii corali trăiesc împreună cu niște alge mici. Coralul primește hrană de la alge, iar el le ajută la rândul lui.",
+          q: "Ce primește coralul de la alge?",
+          opts: ["Hrană", "Scheletul", "Brațele"],
+          ans: 0,
+          dovada: "Coralul primește hrană de la alge",
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         }
       ],
@@ -353,7 +373,7 @@ window.CAIETE.push({
           emoji: "🪸",
           nume: "Polip de coral",
           adancime: 10,
-          fapt: "Un coral e o colonie de sute sau mii de animale mici, numite polipi, care își prind hrana înțepând-o cu tentaculele.",
+          fapt: "Un coral e făcut din sute sau mii de animale mici, numite polipi. Ei își prind hrana înțepând-o cu brațele.",
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         }
       ]
@@ -367,39 +387,41 @@ window.CAIETE.push({
         q: "Unde își pune broasca țestoasă de mare ouăle?",
         opts: ["În apă, pe fund", "Pe o plajă cu nisip", "Pe stânci, lângă mal"],
         ans: 1,
-        explic: "Pe o plajă cu nisip. Femela iese din mare ca să-și depună ouăle pe uscat."
+        explic: "Pe o plajă cu nisip. Mama iese din mare ca să-și pună ouăle pe uscat."
       },
       bucati: [
         {
-          text: "Broaștele țestoase de mare sunt reptile. Nu au branhii, așa că trebuie să iasă la suprafață ca să respire aer.",
+          text: "Broaștele țestoase de mare nu sunt pești. Ele nu au branhii. De aceea trebuie să urce la suprafață ca să respire aer, ca tine.",
           q: "Ce trebuie să facă o broască țestoasă de mare ca să respire?",
-          opts: ["Să iasă la suprafață", "Să stea pe fund", "Să deschidă branhiile"],
+          opts: ["Să urce la suprafață", "Să stea pe fund", "Să deschidă branhiile"],
           ans: 0,
-          dovada: "trebuie să iasă la suprafață ca să respire aer",
+          dovada: "trebuie să urce la suprafață ca să respire aer",
+          vizual: { tip: "imagine", emoji: "🐢💨", text: "urcă la suprafață ca să respire aer" },
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
         },
         {
-          text: "Femelele adulte se întorc pe uscat ca să-și depună ouăle. Ele aleg plajele cu nisip.",
-          q: "Unde își depun ouăle femelele?",
+          text: "Mamele țestoase se întorc pe uscat ca să-și pună ouăle. Ele aleg plajele cu nisip.",
+          q: "Unde își pun ouăle mamele țestoase?",
           opts: ["Pe plaje cu nisip", "În alge", "Sub apă"],
           ans: 0,
           dovada: "Ele aleg plajele cu nisip.",
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
         },
         {
-          text: "O broască țestoasă verde depune în jur de 110 ouă într-un cuib. Ea face un cuib nou la fiecare două săptămâni, timp de câteva luni.",
-          q: "Cam câte ouă depune o broască țestoasă verde într-un cuib?",
+          text: "O broască țestoasă verde pune în jur de 110 ouă într-un cuib. Asta e cam cât o cutie mare de bomboane mici. Ea face un cuib nou la fiecare două săptămâni, timp de câteva luni.",
+          q: "Cam câte ouă pune o broască țestoasă verde într-un cuib?",
           opts: ["În jur de 11", "În jur de 110", "În jur de 1.100"],
           ans: 1,
           dovada: "în jur de 110 ouă într-un cuib",
+          vizual: { tip: "numar", n: 110, emoji: "🥚" },
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
         },
         {
-          text: "După ce ies din cuib, puii înoată spre ape mai îndepărtate de țărm.",
+          text: "După ce ies din cuib, puii înoată departe de țărm.",
           q: "Unde înoată puii după ce ies din cuib?",
-          opts: ["Spre ape îndepărtate de țărm", "Înapoi spre plajă", "Spre locul unde au fost ouăle"],
+          opts: ["Departe de țărm", "Înapoi spre plajă", "Spre locul unde au fost ouăle"],
           ans: 0,
-          dovada: "puii înoată spre ape mai îndepărtate de țărm",
+          dovada: "puii înoată departe de țărm",
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
         }
       ],
@@ -408,7 +430,7 @@ window.CAIETE.push({
           emoji: "🐢",
           nume: "Broasca țestoasă verde",
           adancime: 10,
-          fapt: "Broasca țestoasă verde face un cuib nou la fiecare două săptămâni, timp de câteva luni, și depune în jur de 110 ouă în fiecare.",
+          fapt: "Broasca țestoasă verde face un cuib nou la fiecare două săptămâni, timp de câteva luni. În fiecare cuib pune în jur de 110 ouă.",
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
         }
       ]
@@ -420,41 +442,45 @@ window.CAIETE.push({
       adancime: 100,
       ceCrezi: {
         q: "Din ce e făcut scheletul unui rechin?",
-        opts: ["Din os", "Din cartilaj", "Din solzi"],
+        opts: ["Din os", "Din cartilaj", "Din solzi tari"],
         ans: 1,
-        explic: "Din cartilaj, nu din os. Cartilajul e mai ușor decât osul."
+        explic: "Din cartilaj, nu din os. Cartilajul e mai ușor decât osul. Îl ai și tu în vârful nasului."
       },
       bucati: [
         {
-          text: "Scheletul rechinilor e făcut din cartilaj, nu din os. Un schelet de cartilaj e mai ușor decât unul de os.",
+          text: "Scheletul rechinilor e făcut din cartilaj, nu din os. Cartilajul e ce simți în vârful nasului sau în ureche: se îndoaie. Un schelet de cartilaj e mai ușor decât unul de os.",
           q: "Cum e un schelet de cartilaj față de unul de os?",
           opts: ["Mai greu", "Mai ușor", "La fel de greu"],
           ans: 1,
           dovada: "e mai ușor decât unul de os",
+          vizual: { tip: "imagine", emoji: "🦈🦴", text: "schelet de cartilaj, mai ușor decât osul" },
           sursa: "https://dlnr.hawaii.gov/sharks/anatomy/skeleton-and-buoyancy/"
         },
         {
-          text: "În Marea Neagră trăiește un rechin numit câinele de mare. Numele lui științific e Squalus acanthias. Câinele de mare e un prădător.",
+          text: "În Marea Neagră trăiește un rechin numit câinele de mare. E un vânător: prinde alte animale ca să le mănânce.",
           q: "Cum se numește rechinul din Marea Neagră?",
           opts: ["Câinele de mare", "Porcul de mare", "Calul de mare"],
           ans: 0,
           dovada: "un rechin numit câinele de mare",
+          vizual: { tip: "imagine", emoji: "🦈🌊", text: "câinele de mare trăiește în Marea Neagră" },
           sursa: "https://openaccess.mku.edu.tr/items/b4397ee1-9e89-42a8-8bda-28f05ef9c8ca"
         },
         {
-          text: "Câinele de mare se hrănește în principal cu pești mici, cum ar fi merlanul și hamsia. Ca să-i prindă, folosește dinții ascuțiți.",
-          q: "Ce mănâncă în principal câinele de mare?",
+          text: "Câinele de mare mănâncă mai ales pești mici, cum ar fi merlanul și hamsia. Ca să-i prindă, folosește dinții ascuțiți.",
+          q: "Ce mănâncă mai ales câinele de mare?",
           opts: ["Pești mici", "Plancton", "Corali"],
           ans: 0,
-          dovada: "se hrănește în principal cu pești mici",
+          dovada: "mănâncă mai ales pești mici",
+          vizual: { tip: "lant", pasi: [{ emoji: "🐟", nume: "pești mici" }, { emoji: "🦈", nume: "câinele de mare" }] },
           sursa: "https://avesis.cu.edu.tr/yayin/a69136c8-1c5c-4647-b814-f0887226f9bd/age-growth-reproduction-and-feeding-of-the-spurdog-squalus-acanthias-linnaeus-1758-in-the-south-eastern-black-sea"
         },
         {
-          text: "Câinele de mare are spini mari la cele două înotătoare de pe spate. Femelele nu depun ouă. Ele nasc pui vii.",
+          text: "Câinele de mare are spini mari la cele două înotătoare de pe spate. Femelele nu pun ouă. Ele nasc pui vii.",
           q: "Cum vin pe lume puii de câine de mare?",
           opts: ["Se nasc vii", "Ies din ouă", "Cresc într-o pungă"],
           ans: 0,
           dovada: "Ele nasc pui vii.",
+          vizual: { tip: "imagine", emoji: "🦈🐟", text: "nasc pui vii, nu pun ouă" },
           sursa: "https://www.fisheries.noaa.gov/species/atlantic-spiny-dogfish"
         }
       ],
@@ -463,7 +489,7 @@ window.CAIETE.push({
           emoji: "🦈",
           nume: "Câinele de mare",
           adancime: 100,
-          fapt: "Câinele de mare e un rechin, iar femelele lui nasc pui vii, nu depun ouă.",
+          fapt: "Câinele de mare e un rechin, iar femelele lui nasc pui vii, nu pun ouă.",
           sursa: "https://www.fisheries.noaa.gov/species/atlantic-spiny-dogfish"
         }
       ]
@@ -474,42 +500,45 @@ window.CAIETE.push({
       emoji: "🔗",
       adancime: 0,
       ceCrezi: {
-        q: "Cine stă la baza unui lanț trofic?",
+        q: "Cine e primul în șirul „cine pe cine mănâncă”?",
         opts: ["Rechinii mari", "Plantele mici", "Delfinii"],
         ans: 1,
-        explic: "Plantele mici. În ocean, ele sunt fitoplanctonul. Sus stau marii prădători."
+        explic: "Plantele mici. În ocean sunt plantele foarte mici care plutesc. Sus stau animalele mari care vânează."
       },
       bucati: [
         {
-          text: "Un lanț trofic arată cine pe cine mănâncă. El pornește de la plantele de jos și ajunge la marii prădători de sus.",
-          q: "De unde pornește un lanț trofic?",
-          opts: ["De la plantele de jos", "De la prădătorii de sus", "De la delfini"],
+          text: "Șirul „cine pe cine mănâncă” e ca o scară. Totul pornește de la plantele de jos. Sus stau animalele mari care vânează.",
+          q: "De unde pornește șirul?",
+          opts: ["De la plantele de jos", "De la vânătorii de sus", "De la delfini"],
           ans: 0,
-          dovada: "pornește de la plantele de jos",
+          dovada: "Totul pornește de la plantele de jos.",
+          vizual: { tip: "lant", pasi: [{ emoji: "🌱", nume: "plante" }, { emoji: "🐟", nume: "animale" }, { emoji: "🦈", nume: "vânători mari" }] },
           sursa: "https://noaa.gov/node/6419"
         },
         {
-          text: "În ocean, la baza lanțului stă fitoplanctonul. El își face singur hrana. Zooplanctonul, adică animalele minuscule din plancton, mănâncă fitoplancton.",
-          q: "Cine mănâncă fitoplanctonul?",
-          opts: ["Zooplanctonul", "Câinele de mare", "Delfinii"],
+          text: "În ocean, la început sunt plantele foarte mici care plutesc. Ele își fac singure hrana din lumina soarelui. Animalele foarte mici din plancton le mănâncă.",
+          q: "Cine mănâncă plantele mici care plutesc?",
+          opts: ["Animalele mici din plancton", "Câinele de mare", "Delfinii"],
           ans: 0,
-          dovada: "Zooplanctonul, adică animalele minuscule din plancton, mănâncă fitoplancton.",
+          dovada: "Animalele foarte mici din plancton le mănâncă.",
+          vizual: { tip: "lant", pasi: [{ emoji: "🌱", nume: "plante mici" }, { emoji: "🦐", nume: "animale mici" }] },
           sursa: "https://noaa.gov/node/6419"
         },
         {
-          text: "Zooplanctonul e mâncat de pești mici. Peștii mici sunt apoi mâncați de prădători mai mari.",
-          q: "Cine mănâncă zooplanctonul?",
-          opts: ["Peștii mici", "Fitoplanctonul", "Algele"],
+          text: "Animalele foarte mici sunt mâncate de pești mici. Peștii mici sunt apoi mâncați de vânători mai mari.",
+          q: "Cine mănâncă animalele foarte mici?",
+          opts: ["Peștii mici", "Plantele mici", "Algele"],
           ans: 0,
-          dovada: "Zooplanctonul e mâncat de pești mici.",
+          dovada: "Animalele foarte mici sunt mâncate de pești mici.",
           sursa: "https://noaa.gov/node/6419"
         },
         {
-          text: "În Marea Neagră, câinele de mare mănâncă în principal pești mici, cum ar fi merlanul și hamsia. Lanțul are deci patru verigi: fitoplancton, zooplancton, pești mici, câinele de mare.",
-          q: "Care e a patra verigă a lanțului din Marea Neagră?",
-          opts: ["Câinele de mare", "Zooplanctonul", "Fitoplanctonul"],
+          text: "În Marea Neagră, câinele de mare mănâncă mai ales pești mici. De exemplu, merlanul și hamsia. Deci șirul are patru trepte: plante mici, animale mici, pești mici, câinele de mare.",
+          q: "Care e a patra treaptă a șirului din Marea Neagră?",
+          opts: ["Câinele de mare", "Animalele mici", "Plantele mici"],
           ans: 0,
-          dovada: "Lanțul are deci patru verigi: fitoplancton, zooplancton, pești mici, câinele de mare.",
+          dovada: "Deci șirul are patru trepte: plante mici, animale mici, pești mici, câinele de mare.",
+          vizual: { tip: "lant", pasi: [{ emoji: "🌱", nume: "plante mici" }, { emoji: "🦐", nume: "animale mici" }, { emoji: "🐟", nume: "pești mici" }, { emoji: "🦈", nume: "câinele de mare" }] },
           sursa: "https://avesis.cu.edu.tr/yayin/a69136c8-1c5c-4647-b814-f0887226f9bd/age-growth-reproduction-and-feeding-of-the-spurdog-squalus-acanthias-linnaeus-1758-in-the-south-eastern-black-sea"
         }
       ],

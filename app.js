@@ -42,7 +42,7 @@
 
   // ---------- rânduri ----------
   function citeste() { try { return JSON.parse(localStorage.getItem(CHEIE)) || []; } catch (e) { return []; } }
-  function scrie(r) { var t = citeste(); t.push(r); localStorage.setItem(CHEIE, JSON.stringify(t)); sincronizeaza(); }
+  function scrie(r) { var t = citeste().concat(r); localStorage.setItem(CHEIE, JSON.stringify(t)); sincronizeaza(); }
 
   // ---------- codul copilului și salvarea pe server ----------
   // Linkul copilului are ?cod=XXXXXX. Codul se ține în telefon, iar adresa se curăță.
@@ -83,7 +83,7 @@
 
   function stare() {
     var rez = citeste(), cele = {};
-    rez.forEach(function (r) { if (!cele[r.t] || r.s > cele[r.t]) cele[r.t] = r.s; });
+    rez.forEach(function (r) { if (r.t.indexOf("r-") === 0) return; if (!cele[r.t] || r.s > cele[r.t]) cele[r.t] = r.s; });
     var stele = 0; for (var k in cele) stele += cele[k];
     // puncte: stelele cele mai bune x 10, +50 pe probă, +5 pe zi cu lecție
     var zile = {}; rez.forEach(function (r) { zile[zi(r.d)] = true; });
@@ -233,6 +233,80 @@
       h("div", { class: "sub", text: "Ultimele 7 zile" }), pasi));
   }
 
+  // ---------- recapitularea ----------
+  // Întrebările din lecțiile făcute revin după 1, 3, 7, 16, 35 de zile, fără text pe ecran.
+  // Un răspuns bun duce întrebarea la pasul următor; unul greșit o aduce înapoi mâine.
+  var PAUZE = [1, 3, 7, 16, 35];
+  function deRepetat(exceptLectia) {
+    var rez = citeste(), prima = {}, istoric = {}, acum = Date.now(), lista = [];
+    rez.forEach(function (r) {
+      if (r.t.indexOf("r-") === 0) (istoric[r.t.slice(2)] = istoric[r.t.slice(2)] || []).push(r);
+      else if (!prima[r.t] || r.d < prima[r.t]) prima[r.t] = r.d;
+    });
+    (window.CAIETE || []).forEach(function (c) {
+      c.lectii.forEach(function (l) {
+        if (!prima[l.id] || l.id === exceptLectia) return;
+        l.bucati.forEach(function (b, i) {
+          var id = l.id + "-" + (i + 1), h_ = (istoric[id] || []).sort(function (a, b2) { return a.d - b2.d; });
+          var nivel = 0, ultima = prima[l.id];
+          h_.forEach(function (r) { nivel = r.s >= 3 ? nivel + 1 : 0; ultima = r.d; });
+          var scadenta = ultima + PAUZE[Math.min(nivel, PAUZE.length - 1)] * 86400000 - 6 * 3600000;
+          if (acum >= scadenta) lista.push({ id: id, b: b, intarziere: acum - scadenta });
+        });
+      });
+    });
+    return lista.sort(function (a, b) { return b.intarziere - a.intarziere; }).slice(0, 3);
+  }
+
+  // ---------- desenele care explică ----------
+  function desen(v) {
+    if (!v) return null;
+    var d = h("div", { class: "desen" });
+    if (v.tip === "imagine") {
+      d.appendChild(h("div", { class: "d-mare", text: v.emoji }));
+      d.appendChild(h("div", { class: "d-et", text: v.text }));
+    } else if (v.tip === "numar") {
+      var g = h("div", { class: "d-numar" });
+      for (var i = 0; i < v.n; i++) g.appendChild(h("span", { text: v.emoji }));
+      d.appendChild(g);
+      d.appendChild(h("div", { class: "d-et", text: String(v.n) }));
+    } else if (v.tip === "lant") {
+      var r = h("div", { class: "d-lant" });
+      v.pasi.forEach(function (p, i) {
+        if (i) r.appendChild(h("div", { class: "d-sag", text: "➜" }));
+        r.appendChild(h("div", { class: "d-pas" }, h("b", { text: p.emoji }), h("span", { text: p.nume })));
+      });
+      d.appendChild(r);
+      d.appendChild(h("div", { class: "d-et", text: "Săgeata arată: e mâncat de" }));
+    } else if (v.tip === "marime") {
+      // bare de înălțime: tu (1,30 m) lângă animal, la aceeași scară
+      var max = Math.max(1.3, v.metri), px = 140;
+      function bara(em, m, nume, cuSub) {
+        var inalt = Math.max(4, Math.round(px * m / max));
+        return h("div", { class: "d-col" }, h("div", { class: "d-em", text: em }),
+          h("div", { class: "d-bara", style: "height:" + inalt + "px" }),
+          h("b", { text: nume }), h("span", { text: (cuSub ? "sub " : "") + String(m).replace(".", ",") + " m" }));
+      }
+      d.appendChild(h("div", { class: "d-marime" }, bara("🧒", 1.3, "tu", false), bara(v.emoji, v.metri, v.nume, v.sub)));
+    } else if (v.tip === "adancime") {
+      var repere = [{ m: 30, t: "un bloc cu 10 etaje", e: "🏢" }, { m: 330, t: "Turnul Eiffel", e: "🗼" }, { m: 8849, t: "muntele Everest", e: "🏔️" }];
+      var sus = repere.filter(function (x) { return x.m >= v.metri; })[0], top = sus ? sus.m : v.metri;
+      var col = h("div", { class: "d-ad" }, h("div", { class: "d-apa" }));
+      // etichetele prea apropiate se încalecă: rămâne cea mai importantă (adâncimea animalului, apoi suprafața)
+      var semne = [{ m: v.metri, t: "🐟 aici: " + v.metri.toLocaleString("ro-RO") + " m", c: "aici" }, { m: 0, t: "suprafața apei" }];
+      repere.forEach(function (x) { if (x.m <= top) semne.push({ m: x.m, t: x.e + " cât " + x.t + ": " + x.m.toLocaleString("ro-RO") + " m" }); });
+      var puse = [];
+      semne.forEach(function (x) {
+        var y = 8 + 172 * x.m / top;
+        if (puse.some(function (p) { return Math.abs(p - y) < 18; })) return;
+        puse.push(y);
+        col.appendChild(h("div", { class: "d-sem " + (x.c || ""), style: "top:" + y + "px" }, h("i"), h("span", { text: x.t })));
+      });
+      d.appendChild(col);
+    }
+    return d;
+  }
+
   // ---------- lecția ----------
   var lec = document.getElementById("lec"), L = null;
 
@@ -243,10 +317,11 @@
       caiet(o.zona.id).lectii.forEach(function (l) { l.bucati.forEach(function (b) { toate.push(b); }); });
       amesteca(toate).slice(0, 10).forEach(function (b) { pasi.push({ tip: "intrebare", b: b, proba: true }); });
     } else {
+      deRepetat(o.lec.id).forEach(function (x) { pasi.push({ tip: "recap", b: x.b, qid: x.id }); });
       if (o.lec.ceCrezi) pasi.push({ tip: "ceCrezi" });
       o.lec.bucati.forEach(function (b) { pasi.push({ tip: "bucata", b: b }); });
     }
-    L = { o: o, pasi: pasi, i: 0, greseli: 0, inceput: Date.now(), fotoArata: false };
+    L = { o: o, pasi: pasi, i: 0, greseli: 0, inceput: Date.now(), fotoArata: false, recap: [] };
     lec.classList.add("deschis");
     pas();
   }
@@ -304,19 +379,29 @@
       return;
     }
     var b = p.b, cuText = p.tip === "bucata", mesaj = h("div", null);
-    var titlu = p.tip === "repeta" ? "Încă o dată" : p.proba ? "Proba · " + L.o.zona.nume : (L.o.lec.titlu);
+    var titlu = p.tip === "recap" ? "Îți amintești?" : p.tip === "repeta" ? "Încă o dată" : p.proba ? "Proba · " + L.o.zona.nume : (L.o.lec.titlu);
     var pic2 = cadru([h("div", { class: "eticheta", text: titlu }),
       cuText && L.i === (L.o.lec.ceCrezi ? 1 : 0) && L.o.lec.video ? h("div", { class: "video" }, h("video", { src: L.o.lec.video, controls: "", playsinline: "" })) : null,
+      cuText ? desen(b.vizual) : null,
       cuText ? h("div", { class: "text", text: b.text }) : null,
       h("div", { class: "intreb", text: b.q }),
       variante(b.q, b.opts, b.ans, function (bun) {
+        if (p.tip === "recap") {
+          L.recap.push({ t: "r-" + p.qid, s: bun ? 3 : 1, d: Date.now() });
+          if (bun) { mesaj.appendChild(h("div", { class: "raspuns", text: "Bravo, ai ținut minte." })); setTimeout(function () { if (L) { L.i++; pas(); } }, 1300); }
+          else {
+            mesaj.appendChild(h("div", { class: "raspuns", text: "Îți amintești acum? „" + b.dovada + "”" }));
+            pic2.appendChild(h("button", { class: "mare", text: "Mai departe", onclick: function () { L.i++; pas(); } }));
+          }
+          return;
+        }
         if (bun) {
           mesaj.appendChild(h("div", { class: "raspuns", text: "Corect." }));
           setTimeout(function () { if (L) { L.i++; pas(); } }, 1300);
         } else {
           if (p.tip !== "repeta") { L.greseli++; if (!p.proba) L.pasi.push({ tip: "repeta", b: b }); }
           if (p.proba) L.greseliProba = (L.greseliProba || 0) + 1;
-          mesaj.appendChild(h("div", { class: "raspuns", text: "Răspunsul bun e verde." + (p.tip === "bucata" ? " Întrebarea revine la final." : "") }));
+          mesaj.appendChild(h("div", { class: "raspuns", text: "Răspunsul bun e cel verde." + (p.tip === "bucata" ? " Te mai întreb o dată la sfârșit." : "") }));
           pic2.appendChild(h("button", { class: "mare", text: "Mai departe", onclick: function () { L.i++; pas(); } }));
         }
       }), mesaj]);
@@ -337,7 +422,7 @@
 
   function final() {
     var s = stelePentru(L.greseli), inainte = stare().cele[L.o.id] || 0;
-    scrie({ t: L.o.id, s: s, d: Date.now() });
+    scrie(L.recap.concat([{ t: L.o.id, s: s, d: Date.now() }]));
     var castig = Math.max(0, s - inainte) * 10;
     ecranFinal(s, s === 3 ? "Fără nicio greșeală." : s === 2 ? "O singură greșeală." : "Lecție terminată.",
       castig ? "+" + castig + " puncte" : "Ai refăcut lecția.");
