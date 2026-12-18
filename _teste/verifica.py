@@ -1,0 +1,88 @@
+"""Verifică conținutul caietelor. Rulare: python -X utf8 _teste/verifica.py
+Citește continut/caiet-*.js prin node și aplică regulile din BRIEF-AJUTOR.md. Iese cu 1 dacă găsește greșeli."""
+import json, re, subprocess, sys, glob, os
+
+RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ZONE = {"z1": (0, 200), "z2": (200, 1000), "z3": (1000, 4000), "z4": (4000, 6000), "z5": (6000, 11000), "z6": (0, 11000)}
+erori, avert = [], []
+
+def incarca():
+    fisiere = sorted(glob.glob(os.path.join(RAD, "continut", "caiet-*.js")))
+    cod = "global.window={};" + "".join("require(%s);" % json.dumps(f) for f in fisiere) + "process.stdout.write(JSON.stringify(window.CAIETE))"
+    r = subprocess.run(["node", "-e", cod], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        print(r.stderr); sys.exit(1)
+    return json.loads(r.stdout)
+
+def cuvinte(s): return len(re.findall(r"\w+", s))
+def propozitii(s): return [p for p in re.split(r"(?<=[.?:])\s+", s.strip()) if p]
+
+def text_curat(loc, s):
+    if re.search(r"[—–]", s): erori.append(f"{loc}: liniuță lungă")
+    if re.search(r"[şţŞŢ]", s): erori.append(f"{loc}: ș/ț cu sedilă (folosește virgula de dedesubt)")
+    if "!" in s: erori.append(f"{loc}: semnul exclamării")
+    if re.search(r"\b(super|uimitor|incredibil|fascinant)\w*", s, re.I): avert.append(f"{loc}: cuvânt de umplutură")
+
+def variante(loc, opts, ans, lung):
+    if len(opts) != 3: erori.append(f"{loc}: trebuie 3 variante, are {len(opts)}")
+    if len(set(opts)) != len(opts): erori.append(f"{loc}: variante repetate")
+    if not (isinstance(ans, int) and 0 <= ans < len(opts)): erori.append(f"{loc}: ans în afara variantelor"); return
+    for o in opts: text_curat(loc, o)
+    L = [len(o) for o in opts]
+    lung.append(("lung" if L[ans] > max(L[:ans] + L[ans+1:]) else "scurt" if L[ans] < min(L[:ans] + L[ans+1:]) else "mijloc"))
+
+def main():
+    caiete = incarca()
+    ids, nume_foto = set(), set()
+    for c in caiete:
+        de, pana = ZONE[c["id"]]
+        lung = []
+        for n, l in enumerate(c["lectii"], 1):
+            L = l["id"]
+            if L != f"{c['id']}-{n:02d}": erori.append(f"{L}: id-ul trebuia {c['id']}-{n:02d}")
+            if L in ids: erori.append(f"{L}: id repetat")
+            ids.add(L)
+            for k in ("titlu", "emoji", "adancime", "ceCrezi", "bucati", "foto"):
+                if k not in l: erori.append(f"{L}: lipsește {k}")
+            if not (de <= l.get("adancime", -1) <= pana): erori.append(f"{L}: adâncimea {l.get('adancime')} nu e în zona {de}-{pana}")
+            text_curat(L, l.get("titlu", ""))
+            cc = l.get("ceCrezi", {})
+            for k in ("q", "opts", "ans", "explic"):
+                if k not in cc: erori.append(f"{L} ceCrezi: lipsește {k}")
+            text_curat(L + " ceCrezi", cc.get("q", "") + " " + cc.get("explic", ""))
+            variante(L + " ceCrezi", cc.get("opts", []), cc.get("ans"), lung)
+            b = l.get("bucati", [])
+            if not 3 <= len(b) <= 4: erori.append(f"{L}: are {len(b)} bucăți, trebuie 3-4")
+            for i, x in enumerate(b, 1):
+                loc = f"{L} bucata {i}"
+                t = x.get("text", "")
+                text_curat(loc, t + " " + x.get("q", ""))
+                if cuvinte(t) > 60: erori.append(f"{loc}: {cuvinte(t)} cuvinte, maximum 60")
+                for p in propozitii(t):
+                    if cuvinte(p) > 20: erori.append(f"{loc}: propoziție de {cuvinte(p)} cuvinte, maximum 20: «{p[:50]}...»")
+                if not x.get("dovada") or x["dovada"] not in t: erori.append(f"{loc}: dovada nu e copiată exact din text")
+                if not str(x.get("sursa", "")).startswith("https://"): erori.append(f"{loc}: lipsește sursa https")
+                variante(loc, x.get("opts", []), x.get("ans"), lung)
+            f = l.get("foto", [])
+            if len(f) > 3: erori.append(f"{L}: maximum 3 fotografii")
+            for p in f:
+                loc = f"{L} foto {p.get('nume')}"
+                for k in ("emoji", "nume", "adancime", "fapt", "sursa"):
+                    if k not in p: erori.append(f"{loc}: lipsește {k}")
+                if p.get("nume") in nume_foto: erori.append(f"{loc}: animal fotografiat deja în altă lecție")
+                nume_foto.add(p.get("nume"))
+                if not (de <= p.get("adancime", -1) <= pana): erori.append(f"{loc}: adâncimea nu e în zonă")
+                if cuvinte(p.get("fapt", "")) > 30: erori.append(f"{loc}: faptul are peste 30 de cuvinte")
+                if not str(p.get("sursa", "")).startswith("https://"): erori.append(f"{loc}: lipsește sursa https")
+                text_curat(loc, p.get("fapt", ""))
+        if len(lung) >= 10:
+            for fel in ("lung", "scurt"):
+                k = lung.count(fel)
+                if k / len(lung) > 0.4: erori.append(f"{c['id']}: răspunsul corect e cel mai {fel} în {k} din {len(lung)} întrebări (maximum 40%)")
+        print(f"{c['id']}: {len(c['lectii'])} lecții, {len(lung)} întrebări; corectul cel mai lung {lung.count('lung')}, cel mai scurt {lung.count('scurt')}")
+    for a in avert: print("ATENȚIE", a)
+    for e in erori: print("GREȘIT", e)
+    print("PASS" if not erori else f"{len(erori)} greșeli")
+    sys.exit(1 if erori else 0)
+
+main()

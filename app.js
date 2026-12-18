@@ -1,0 +1,332 @@
+// Coborârea în ocean - motorul paginii.
+// Progresul e o listă de rânduri {t, s, d}: t = id lecție sau "proba-<zona>", s = stele (1-3), d = momentul.
+// Tot restul (stele, puncte, zile la rând, catalog, unde ești pe drum) se calculează din rânduri.
+(function () {
+  "use strict";
+
+  var ZONE = [
+    { id: "z1", nume: "Zona luminată", de: 0, pana: 200, sus: "#3fd0d4", jos: "#1690ba", stea: "#ff6a4d" },
+    { id: "z2", nume: "Zona amurgului", de: 200, pana: 1000, sus: "#1690ba", jos: "#0b4f86", stea: "#c2573f" },
+    { id: "z3", nume: "Zona întunecată", de: 1000, pana: 4000, sus: "#0b4f86", jos: "#06265a", stea: "#5b4c8a" },
+    { id: "z4", nume: "Câmpia adâncă", de: 4000, pana: 6000, sus: "#06265a", jos: "#020f2e", stea: "#3c4f7a" },
+    { id: "z5", nume: "Gropile oceanului", de: 6000, pana: 10994, sus: "#020f2e", jos: "#000308", stea: "#2c3a55" },
+    { id: "z6", nume: "Înapoi la suprafață", de: null, pana: null, sus: "#000308", jos: "#3fd0d4", stea: "#2a9d8f" }
+  ];
+  var LECTII_PE_ZONA = 10, PAS = 104, CAP = 130;
+  var CHEIE = "bm-rez-v1";
+  var ZI_INCEPE_LA = 4; // ora 04:00
+
+  // ---------- ajutoare ----------
+  function h(tag, atr) {
+    var e = document.createElement(tag);
+    if (atr) for (var k in atr) {
+      if (k === "class") e.className = atr[k];
+      else if (k === "text") e.textContent = atr[k];
+      else if (k === "style") e.style.cssText = atr[k];
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), atr[k]);
+      else e.setAttribute(k, atr[k]);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c == null || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+      else e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    }
+    return e;
+  }
+  function gol(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function amesteca(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function metri(m) { return m.toLocaleString("ro-RO") + " m"; }
+  function zi(ts) { var d = new Date(ts - ZI_INCEPE_LA * 3600 * 1000); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+  // ---------- rânduri ----------
+  function citeste() { try { return JSON.parse(localStorage.getItem(CHEIE)) || []; } catch (e) { return []; } }
+  function scrie(r) { var t = citeste(); t.push(r); localStorage.setItem(CHEIE, JSON.stringify(t)); }
+
+  function stare() {
+    var rez = citeste(), cele = {};
+    rez.forEach(function (r) { if (!cele[r.t] || r.s > cele[r.t]) cele[r.t] = r.s; });
+    var stele = 0; for (var k in cele) stele += cele[k];
+    // puncte: stelele cele mai bune x 10, +50 pe probă, +5 pe zi cu lecție
+    var zile = {}; rez.forEach(function (r) { zile[zi(r.d)] = true; });
+    var puncte = 0; for (var t in cele) puncte += cele[t] * 10 + (t.indexOf("proba-") === 0 ? 50 : 0);
+    puncte += Object.keys(zile).length * 5;
+    return { cele: cele, stele: stele, puncte: puncte, zile: zile, rez: rez };
+  }
+
+  // zile la rând: o zi lipsă e iertată dacă în ultimele 7 nu a mai lipsit alta
+  function zileLaRand(zile) {
+    var acum = Date.now(), serie = 0, lipsuri = [];
+    var start = zile[zi(acum)] ? 0 : 1;
+    for (var i = start; i < 1000; i++) {
+      var k = zi(acum - i * 86400000);
+      if (zile[k]) { serie++; continue; }
+      if (lipsuri.every(function (x) { return i - x >= 7; }) && serie > 0) { lipsuri.push(i); continue; }
+      break;
+    }
+    return serie;
+  }
+
+  // ---------- drumul: lista opririlor, în ordine ----------
+  function caiet(id) { return (window.CAIETE || []).filter(function (c) { return c.id === id; })[0]; }
+  function opriri() {
+    var lista = [];
+    ZONE.forEach(function (z) {
+      var c = caiet(z.id), lectii = c ? c.lectii : [];
+      for (var i = 0; i < LECTII_PE_ZONA; i++) {
+        var l = lectii[i];
+        lista.push(l ? { tip: "lectie", zona: z, lec: l, id: l.id, i: i } : { tip: "curand", zona: z, id: z.id + "-c" + i, i: i });
+      }
+      lista.push({ tip: "proba", zona: z, id: "proba-" + z.id, i: LECTII_PE_ZONA, gata: !!c && lectii.length >= LECTII_PE_ZONA });
+    });
+    return lista;
+  }
+  function urmatoarea(lista, cele) {
+    for (var i = 0; i < lista.length; i++) {
+      var o = lista[i];
+      if (o.tip === "curand") return null;
+      if (o.tip === "proba" && !o.gata) return null;
+      if (!cele[o.id]) return o;
+    }
+    return null;
+  }
+
+  // ---------- ecrane ----------
+  var ecran = document.getElementById("ecran"), tab = sessionStorage.getItem("bm-tab") || "drum";
+  document.querySelectorAll("#menu button").forEach(function (b) {
+    b.addEventListener("click", function () { tab = b.dataset.tab; sessionStorage.setItem("bm-tab", tab); arata(); });
+  });
+  function arata() {
+    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); });
+    gol(ecran); ecran.scrollTop = 0;
+    if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else drum();
+  }
+
+  var XS = [0.42, 0.66, 0.46, 0.7, 0.5, 0.36, 0.62, 0.44, 0.68, 0.48, 0.55];
+  function drum() {
+    var s = stare(), lista = opriri(), azi = urmatoarea(lista, s.cele), latime = ecran.clientWidth || 360;
+    var zonaAzi = azi ? azi.zona : ZONE[0];
+    ecran.appendChild(h("div", { class: "sus" },
+      h("span", { class: "pill", text: (azi ? zonaAzi.nume : "Drumul") }),
+      h("span", { class: "pill", text: "⭐ " + s.stele + "   👣 " + zileLaRand(s.zile) })));
+    var d = h("div", { class: "drum" }), tinta = null;
+    ZONE.forEach(function (z, zi_) {
+      var inaltime = CAP + (LECTII_PE_ZONA + 1) * PAS + 30;
+      var b = h("div", { class: "banda", style: "height:" + inaltime + "px;background:linear-gradient(" + z.sus + "," + z.jos + ")" });
+      var rigla = h("div", { class: "rigla" });
+      if (z.de !== null) {
+        rigla.appendChild(h("span", { style: "top:58px", text: metri(z.de) }));
+        rigla.appendChild(h("span", { style: "top:" + (inaltime - 24) + "px", text: metri(z.pana) }));
+      } else rigla.appendChild(h("span", { style: "top:58px", text: "↑" }));
+      b.appendChild(rigla);
+      b.appendChild(h("div", { class: "cap" }, "Caietul " + (zi_ + 1) + " · " + z.nume,
+        h("small", { text: z.de !== null ? "de la " + metri(z.de) + " la " + metri(z.pana) : "oamenii și oceanul" })));
+      if (zi_ >= 2 && zi_ <= 4) for (var g = 0; g < 7; g++) b.appendChild(h("div", { class: "lumina", style: "top:" + (CAP + Math.random() * (inaltime - CAP)) + "px;left:" + (60 + Math.random() * (latime - 80)) + "px" }));
+      lista.filter(function (o) { return o.zona === z; }).forEach(function (o) {
+        var top = CAP + o.i * PAS, left = Math.round(XS[o.i] * latime);
+        var facut = s.cele[o.id], eAzi = azi && azi.id === o.id;
+        var deschis = facut || eAzi;
+        var cls = "st" + (o.tip === "proba" ? " proba" : "") + (facut ? " facut" : eAzi ? " azi" : " lacat");
+        var semn = !deschis ? "🔒" : o.tip === "proba" ? "🏅" : (o.lec.emoji || "🐟");
+        var btn = h("button", { class: cls, style: "top:" + top + "px;left:" + left + "px;" + (deschis ? "background:" + z.stea : ""), "aria-label": o.tip === "proba" ? "Proba caietului" : (o.lec ? o.lec.titlu : "Lecție în curând") }, semn,
+          facut ? h("span", { class: "stele", text: "⭐".repeat(facut) }) : null);
+        if (deschis) btn.addEventListener("click", function () { porneste(o); });
+        b.appendChild(btn);
+        if (eAzi) {
+          tinta = top + zi_ * inaltime;
+          var stanga = left > latime / 2 ? Math.max(8, left - 240) : Math.min(latime - 196, left + 58);
+          b.appendChild(h("div", { class: "balon", style: "top:" + (top - 4) + "px;left:" + stanga + "px" },
+            o.tip === "proba" ? "Proba caietului: 10 întrebări." : "Azi: " + o.lec.titlu,
+            h("button", { text: "Începe", onclick: function () { porneste(o); } })));
+        }
+      });
+      d.appendChild(b);
+    });
+    ecran.appendChild(d);
+    if (tinta !== null) setTimeout(function () { ecran.scrollTop = Math.max(0, tinta - 200); }, 30);
+  }
+
+  function toateFoto() {
+    var f = [];
+    (window.CAIETE || []).forEach(function (c) { c.lectii.forEach(function (l) { (l.foto || []).forEach(function (p) { f.push({ p: p, lec: l }); }); }); });
+    return f;
+  }
+  function catalog() {
+    var s = stare(), f = toateFoto(), gasite = f.filter(function (x) { return s.cele[x.lec.id]; });
+    var p = h("div", { class: "pagina" }, h("h1", { text: "Catalogul meu" }),
+      h("div", { class: "sub", text: gasite.length + " animale fotografiate din " + f.length }));
+    var g = h("div", { class: "grila" });
+    f.forEach(function (x) {
+      if (s.cele[x.lec.id]) g.appendChild(h("button", { class: "poza", onclick: function () { fisa(x.p); } }, x.p.emoji, h("small", { text: x.p.nume + " · " + metri(x.p.adancime) })));
+      else g.appendChild(h("div", { class: "poza lipsa" }, h("span", { text: x.p.emoji })));
+    });
+    if (!f.length) p.appendChild(h("div", { class: "sub", text: "Primele fotografii le faci în lecțiile cu animale." }));
+    p.appendChild(g); ecran.appendChild(p);
+  }
+  function fisa(p) {
+    var d = h("div", { class: "dialog", onclick: function (e) { if (e.target === d) d.remove(); } },
+      h("div", { class: "cutie" },
+        h("div", { style: "font-size:64px;text-align:center", text: p.emoji }),
+        h("h3", { text: p.nume }), h("p", { text: "Fotografiat la " + metri(p.adancime) + ". " + p.fapt }),
+        h("button", { class: "mare", text: "Închide", onclick: function () { d.remove(); } })));
+    document.body.appendChild(d);
+  }
+  function eu() {
+    var s = stare(), lista = opriri(), lectii = lista.filter(function (o) { return o.tip === "lectie" && s.cele[o.id]; });
+    var adanc = 0; lectii.forEach(function (o) { if (o.lec.adancime > adanc) adanc = o.lec.adancime; });
+    var pasi = h("div", { class: "pasi" });
+    var numeZile = ["D", "L", "Ma", "Mi", "J", "V", "S"];
+    for (var i = 6; i >= 0; i--) {
+      var t = Date.now() - i * 86400000, are = s.zile[zi(t)];
+      pasi.appendChild(h("div", { class: are ? "" : "gol" }, h("b", { text: "👣" }), numeZile[new Date(t - ZI_INCEPE_LA * 3600000).getDay()]));
+    }
+    ecran.appendChild(h("div", { class: "pagina" }, h("h1", { text: "Jurnalul meu de scufundare" }),
+      h("div", { class: "sub", text: "Cel mai adânc ai ajuns la " + metri(adanc) + "." }),
+      h("div", { class: "cifre" },
+        h("div", { class: "cifra" }, h("b", { text: "⭐ " + s.stele }), h("span", { text: "stele" })),
+        h("div", { class: "cifra" }, h("b", { text: String(s.puncte) }), h("span", { text: "puncte" })),
+        h("div", { class: "cifra" }, h("b", { text: String(zileLaRand(s.zile)) }), h("span", { text: "zile la rând" })),
+        h("div", { class: "cifra" }, h("b", { text: String(lectii.length) }), h("span", { text: "lecții terminate" }))),
+      h("div", { class: "sub", text: "Ultimele 7 zile" }), pasi));
+  }
+
+  // ---------- lecția ----------
+  var lec = document.getElementById("lec"), L = null;
+
+  function porneste(o) {
+    var pasi = [];
+    if (o.tip === "proba") {
+      var toate = [];
+      caiet(o.zona.id).lectii.forEach(function (l) { l.bucati.forEach(function (b) { toate.push(b); }); });
+      amesteca(toate).slice(0, 10).forEach(function (b) { pasi.push({ tip: "intrebare", b: b, proba: true }); });
+    } else {
+      if (o.lec.ceCrezi) pasi.push({ tip: "ceCrezi" });
+      o.lec.bucati.forEach(function (b) { pasi.push({ tip: "bucata", b: b }); });
+    }
+    L = { o: o, pasi: pasi, i: 0, greseli: 0, inceput: Date.now(), fotoArata: false };
+    lec.classList.add("deschis");
+    pas();
+  }
+
+  function iesi() {
+    var d = h("div", { class: "dialog" }, h("div", { class: "cutie" },
+      h("h3", { text: "Ieși din lecție?" }),
+      h("p", { text: "Dacă ieși acum, lecția nu se salvează și o iei de la început data viitoare." }),
+      h("button", { class: "mare", text: "Rămân", onclick: function () { d.remove(); } }),
+      h("button", { class: "mare gri", text: "Ies", onclick: function () { d.remove(); inchide(); } })));
+    document.body.appendChild(d);
+  }
+  function inchide() { L = null; lec.classList.remove("deschis"); gol(lec); arata(); }
+
+  function cadru(continut, jos) {
+    gol(lec);
+    var total = L.pasi.length + 1;
+    lec.appendChild(h("div", { class: "lsus" },
+      h("button", { class: "x", "aria-label": "Ieși", text: "✕", onclick: iesi }),
+      h("div", { class: "bara" }, h("i", { style: "width:" + Math.round(100 * L.i / total) + "%" }))));
+    var corp = h("div", { class: "lcorp" }, continut);
+    lec.appendChild(corp);
+    var pic = h("div", { class: "lpic" }, jos || null);
+    lec.appendChild(pic);
+    return pic;
+  }
+
+  function variante(q, opts, ans, laRaspuns) {
+    var ordine = amesteca(opts.map(function (_, i) { return i; })), butoane = [];
+    var cutie = h("div", null);
+    ordine.forEach(function (k) {
+      var b = h("button", { class: "opt", text: opts[k] });
+      b.addEventListener("click", function () {
+        butoane.forEach(function (x) { x.b.disabled = true; if (x.k === ans) x.b.classList.add("bun"); });
+        if (k !== ans) b.classList.add("gresit");
+        laRaspuns(k === ans);
+      });
+      butoane.push({ b: b, k: k });
+      cutie.appendChild(b);
+    });
+    return cutie;
+  }
+
+  function pas() {
+    if (L.i >= L.pasi.length) return L.o.tip === "proba" ? finalProba() : foto();
+    var p = L.pasi[L.i];
+    if (p.tip === "ceCrezi") {
+      var c = L.o.lec.ceCrezi, zona = h("div", null);
+      var pic = cadru([h("div", { class: "eticheta", text: "Ce crezi?" }), h("h2", { text: L.o.lec.titlu }),
+        h("div", { class: "intreb", text: c.q }),
+        variante(c.q, c.opts, c.ans, function (bun) {
+          zona.appendChild(h("div", { class: "raspuns", text: (bun ? "Ai ghicit. " : "Nu chiar. ") + c.explic }));
+          pic.appendChild(h("button", { class: "mare", text: "Mai departe", onclick: function () { L.i++; pas(); } }));
+        }), zona]);
+      return;
+    }
+    var b = p.b, cuText = p.tip === "bucata", mesaj = h("div", null);
+    var titlu = p.tip === "repeta" ? "Încă o dată" : p.proba ? "Proba · " + L.o.zona.nume : (L.o.lec.titlu);
+    var pic2 = cadru([h("div", { class: "eticheta", text: titlu }),
+      cuText && L.i === (L.o.lec.ceCrezi ? 1 : 0) && L.o.lec.video ? h("div", { class: "video" }, h("video", { src: L.o.lec.video, controls: "", playsinline: "" })) : null,
+      cuText ? h("div", { class: "text", text: b.text }) : null,
+      h("div", { class: "intreb", text: b.q }),
+      variante(b.q, b.opts, b.ans, function (bun) {
+        if (bun) {
+          mesaj.appendChild(h("div", { class: "raspuns", text: "Corect." }));
+          setTimeout(function () { if (L) { L.i++; pas(); } }, 1300);
+        } else {
+          if (p.tip !== "repeta") { L.greseli++; if (!p.proba) L.pasi.push({ tip: "repeta", b: b }); }
+          if (p.proba) L.greseliProba = (L.greseliProba || 0) + 1;
+          mesaj.appendChild(h("div", { class: "raspuns", text: "Răspunsul bun e verde." + (p.tip === "bucata" ? " Întrebarea revine la final." : "") }));
+          pic2.appendChild(h("button", { class: "mare", text: "Mai departe", onclick: function () { L.i++; pas(); } }));
+        }
+      }), mesaj]);
+  }
+
+  function foto() {
+    var f = L.o.lec.foto || [];
+    if (!f.length || L.fotoArata) return final();
+    L.fotoArata = true;
+    cadru([h("div", { class: "eticheta", text: "Fotografie nouă în catalog" }),
+      f.map(function (p) {
+        return h("div", { class: "foto" }, h("div", { class: "em", text: p.emoji }),
+          h("div", null, h("b", { text: p.nume }), h("small", { text: "📷 " + metri(p.adancime) }), h("p", { text: p.fapt })));
+      })], h("button", { class: "mare", text: "Mai departe", onclick: final }));
+  }
+
+  function stelePentru(greseli) { return greseli === 0 ? 3 : greseli === 1 ? 2 : 1; }
+
+  function final() {
+    var s = stelePentru(L.greseli), inainte = stare().cele[L.o.id] || 0;
+    scrie({ t: L.o.id, s: s, d: Date.now() });
+    var castig = Math.max(0, s - inainte) * 10;
+    ecranFinal(s, s === 3 ? "Fără nicio greșeală." : s === 2 ? "O singură greșeală." : "Lecție terminată.",
+      castig ? "+" + castig + " puncte" : "Ai refăcut lecția.");
+  }
+  function finalProba() {
+    var gres = L.greseliProba || 0, bune = 10 - gres;
+    if (bune >= 8) {
+      var s = bune === 10 ? 3 : bune === 9 ? 2 : 1;
+      scrie({ t: L.o.id, s: s, d: Date.now() });
+      ecranFinal(s, bune + " din 10. Ai trecut proba caietului.", "Medalie pentru " + L.o.zona.nume);
+    } else {
+      cadru([h("div", { class: "final" }, h("div", { style: "font-size:60px", text: "🤿" }),
+        h("h2", { text: bune + " din 10" }), h("p", { text: "Ca să treci, îți trebuie 8. Mai citește lecțiile caietului și încearcă din nou." }))],
+        h("button", { class: "mare", text: "Înapoi pe drum", onclick: inchide }));
+    }
+  }
+  function ecranFinal(s, rand1, rand2) {
+    var st = h("div", { class: "stelemari" });
+    for (var i = 0; i < 3; i++) st.appendChild(h("span", { class: i < s ? "" : "stinsa", style: "animation-delay:" + (0.25 + i * 0.3) + "s", text: "⭐" }));
+    cadru([h("div", { class: "final" }, h("h2", { text: "Bravo!" }), st, h("p", { text: rand1 }), h("p", { style: "opacity:.85", text: rand2 }))],
+      h("button", { class: "mare", text: "Înapoi pe drum", onclick: inchide }));
+    confetti();
+  }
+  function confetti() {
+    var c = ["#ffd24a", "#ff6a4d", "#3fd0d4", "#7dffb7", "#fff"];
+    for (var i = 0; i < 60; i++) {
+      var e = h("div", { class: "confetti", style: "left:" + Math.random() * 100 + "vw;background:" + c[i % c.length] + ";animation-delay:" + Math.random() * 0.6 + "s;animation-duration:" + (1.8 + Math.random() * 1.4) + "s" });
+      document.body.appendChild(e);
+      setTimeout(function (x) { return function () { x.remove(); }; }(e), 3600);
+    }
+  }
+
+  window.addEventListener("resize", function () { if (tab === "drum") arata(); });
+  arata();
+})();
