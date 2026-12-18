@@ -42,7 +42,44 @@
 
   // ---------- rânduri ----------
   function citeste() { try { return JSON.parse(localStorage.getItem(CHEIE)) || []; } catch (e) { return []; } }
-  function scrie(r) { var t = citeste(); t.push(r); localStorage.setItem(CHEIE, JSON.stringify(t)); }
+  function scrie(r) { var t = citeste(); t.push(r); localStorage.setItem(CHEIE, JSON.stringify(t)); sincronizeaza(); }
+
+  // ---------- codul copilului și salvarea pe server ----------
+  // Linkul copilului are ?cod=XXXXXX. Codul se ține în telefon, iar adresa se curăță.
+  // Rândurile din telefon și de pe server se unesc; nimic nu se șterge.
+  (function () {
+    var m = location.search.match(/[?&]cod=([A-Za-z0-9]{6})/);
+    if (m) {
+      localStorage.setItem("bm-cod", m[1].toUpperCase());
+      history.replaceState(null, "", location.pathname);
+    }
+  })();
+  function uneste(a, b) {
+    var vazut = {}, tot = [];
+    a.concat(b).forEach(function (r) { var k = r.t + "|" + r.d; if (!vazut[k]) { vazut[k] = 1; tot.push(r); } });
+    return tot.sort(function (x, y) { return x.d - y.d; });
+  }
+  var sincronizez = false;
+  function sincronizeaza() {
+    var cod = localStorage.getItem("bm-cod");
+    if (!cod || sincronizez || location.protocol === "file:") return;
+    sincronizez = true;
+    fetch("api.php", { headers: { "X-Cod": cod }, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (srv) {
+        var local = citeste(), server = srv.rez || [], tot = uneste(server, local);
+        var schimbat = tot.length !== local.length;
+        localStorage.setItem(CHEIE, JSON.stringify(tot));
+        if (schimbat && !L) arata();
+        if (tot.length > server.length) {
+          return fetch("api.php", { method: "POST", headers: { "X-Cod": cod, "Content-Type": "application/json" }, body: JSON.stringify({ rez: tot }) });
+        }
+      })
+      .catch(function () { /* fără internet: rămâne în telefon și se trimite data viitoare */ })
+      .then(function () { sincronizez = false; });
+  }
+  window.addEventListener("online", sincronizeaza);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) sincronizeaza(); });
 
   function stare() {
     var rez = citeste(), cele = {};
@@ -133,6 +170,11 @@
           facut ? h("span", { class: "stele", text: "⭐".repeat(facut) }) : null);
         if (deschis) btn.addEventListener("click", function () { porneste(o); });
         b.appendChild(btn);
+        if (!azi && o.tip === "curand" && tinta === null) {
+          tinta = top + zi_ * inaltime;
+          b.appendChild(h("div", { class: "balon", style: "top:" + (top - 4) + "px;left:" + (left > latime / 2 ? Math.max(8, left - 240) : Math.min(latime - 196, left + 58)) + "px" },
+            "Ai terminat tot ce e gata. Caietul " + (zi_ + 1) + " vine în curând."));
+        }
         if (eAzi) {
           tinta = top + zi_ * inaltime;
           var stanga = left > latime / 2 ? Math.max(8, left - 240) : Math.min(latime - 196, left + 58);
@@ -328,6 +370,7 @@
     }
   }
 
-  window.addEventListener("resize", function () { if (tab === "drum") arata(); });
+  window.addEventListener("resize", function () { if (tab === "drum" && !L) arata(); });
   arata();
+  sincronizeaza();
 })();

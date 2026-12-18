@@ -15,7 +15,7 @@ window.CAIETE.push({
         q: "Până unde ajunge lumina soarelui în ocean?",
         opts: ["Câțiva metri", "Până la 1.000 de metri", "Până pe fund"],
         ans: 1,
-        explic: "Lumina ajunge tot mai slabă până pe la 1.000 de metri. Mai jos e întuneric tot timpul."
+        explic: "Lumina ajunge până pe la 1.000 de metri, dar e tot mai slabă. Mai jos e întuneric tot timpul."
       },
       bucati: [
         {
@@ -35,9 +35,9 @@ window.CAIETE.push({
           sursa: "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
         },
         {
-          text: "Sub 1.000 de metri e întuneric tot timpul. Acolo e zona întunecată. De la 4.000 de metri începe câmpia adâncă, iar de la 6.000 de metri, gropile oceanului. Cea mai adâncă groapă coboară aproape 11.000 de metri.",
-          q: "De unde e întuneric tot timpul?",
-          opts: ["De sub 10 metri", "De sub 1.000 de metri", "De sub 11.000 de metri"],
+          text: "Sub 1.000 de metri e întuneric tot timpul. Acolo e zona întunecată. De la 4.000 de metri începe câmpia adâncă, iar de la 6.000 de metri, gropile oceanului. Cea mai adâncă groapă coboară până la aproape 11.000 de metri.",
+          q: "De la ce adâncime e întuneric tot timpul?",
+          opts: ["De la 10 metri în jos", "De la 1.000 de metri în jos", "De la 11.000 de metri în jos"],
           ans: 1,
           dovada: "Sub 1.000 de metri e întuneric tot timpul.",
           sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean"
@@ -47,7 +47,7 @@ window.CAIETE.push({
     },
     {
       id: "z1-02",
-      titlu: "Planctonul: viața prea mică să o vezi",
+      titlu: "Planctonul: viețuitoare prea mici ca să le vezi",
       emoji: "🦠",
       adancime: 0,
       ceCrezi: {
@@ -58,7 +58,7 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Planctonul înseamnă viețuitoare care plutesc în apă. Curenții și mareele le duc dintr-un loc în altul. De obicei sunt microscopice, adică prea mici ca să le vezi cu ochii.",
+          text: "Planctonul e format din viețuitoare care plutesc în apă. Curenții și mareele le duc dintr-un loc în altul. De obicei sunt microscopice, adică prea mici ca să le vezi cu ochiul liber.",
           q: "Cum sunt de obicei viețuitoarele din plancton?",
           opts: ["Uriașe, cât balenele", "Microscopice, foarte mici", "Mari, cât niște pești"],
           ans: 1,
@@ -66,7 +66,7 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Oamenii de știință împart planctonul în două feluri: fitoplancton și zooplancton. Fitoplanctonul e format din plante microscopice. Zooplanctonul e format din animale.",
+          text: "Oamenii de știință împart planctonul în două grupe: fitoplancton și zooplancton. Fitoplanctonul e format din plante microscopice. Zooplanctonul e format din animale.",
           q: "Din ce e format zooplanctonul?",
           opts: ["Din plante mici", "Din animale", "Din nisip fin"],
           ans: 1,
@@ -82,7 +82,7 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/plankton.html"
         },
         {
-          text: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e produsă de plancton. Aproape tot atâta oxigen consumă viețuitoarele din mare.",
+          text: "Cam jumătate din oxigenul Pământului vine din ocean. Cea mai mare parte e produsă de plancton. Viețuitoarele din mare consumă aproape tot atât oxigen.",
           q: "Cât din oxigenul Pământului vine din ocean?",
           opts: ["Cam jumătate", "Aproape nimic", "Aproape tot"],
           ans: 0,
@@ -109,11 +109,11 @@ window.CAIETE.push({
         q: "Cât oxigen are apa față de aer?",
         opts: ["Mai mult", "La fel de mult", "Mult mai puțin"],
         ans: 2,
-        explic: "Apa are mult mai puțin oxigen decât aerul. De aceea peștii trebuie să treacă multă apă prin branhii."
+        explic: "Apa are mult mai puțin oxigen decât aerul. De aceea prin branhiile peștilor trebuie să treacă multă apă."
       },
       bucati: [
         {
-          text: "Ca noi, peștii au nevoie de oxigen. Ei scot din corp și dioxidul de carbon. Dar în loc de plămâni, peștii folosesc branhii.",
+          text: "La fel ca noi, și peștii au nevoie de oxigen. Ei scot din corp și dioxidul de carbon. Dar în loc de plămâni, peștii folosesc branhii.",
           q: "Ce folosesc peștii în loc de plămâni?",
           opts: ["Branhii", "Aripioare", "Solzi"],
           ans: 0,
@@ -121,7 +121,7 @@ window.CAIETE.push({
           sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
         },
         {
-          text: "Branhiile sunt organe ramificate, pe părțile capului. Sunt pline de vase de sânge foarte mici. Când peștele deschide gura, apa trece peste branhii.",
+          text: "Branhiile sunt organe ramificate, aflate de o parte și de alta a capului. Sunt pline de vase de sânge foarte mici. Când peștele deschide gura, apa trece peste branhii.",
           q: "Când trece apa peste branhii?",
           opts: ["Când peștele doarme", "Când peștele deschide gura", "Când peștele înghite alge"],
           ans: 1,
@@ -137,7 +137,7 @@ window.CAIETE.push({
           sursa: "https://oceanconservancy.org/blog/2020/01/17/gills/"
         },
         {
-          text: "Apa are mult mai puțin oxigen decât aerul. De aceea peștele trebuie să treacă multă apă peste branhii. Peștii cu schelet de os au și o placă osoasă, numită opercul, care le apără branhiile.",
+          text: "Apa are mult mai puțin oxigen decât aerul. De aceea peste branhiile peștelui trebuie să treacă multă apă. Peștii cu schelet de os au și o placă osoasă, numită opercul, care le apără branhiile.",
           q: "La ce folosește placa osoasă numită opercul?",
           opts: ["Apără branhiile", "Ajută peștele să înoate", "Ține peștele la fund"],
           ans: 0,
@@ -204,7 +204,7 @@ window.CAIETE.push({
           emoji: "🐬",
           nume: "Marsuin",
           adancime: 10,
-          fapt: "Marsuinul, numit și porc de mare, e cel mai mic delfin din Marea Neagră, cu sub 1,5 metri lungime.",
+          fapt: "Marsuinul, numit și porc de mare, e cel mai mic delfin din Marea Neagră și are sub 1,5 metri lungime.",
           sursa: "https://www.greenpeace.org/romania/articol/79747/ghidul-delfinilor-din-marea-neagra-cine-sunt-si-cum-ii-recunosti-pe-locuitorii-de-sub-valuri/"
         }
       ]
@@ -222,11 +222,11 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Căluții de mare fac întâi un dans de curtare. După el, femela își mută ouăle coapte în punga masculului. Ouăle sunt fecundate acolo, în pungă.",
+          text: "Căluții de mare fac întâi un dans de curtare. Apoi, femela își mută ouăle mature în punga masculului. Ouăle sunt fecundate acolo, în pungă.",
           q: "Unde ajung ouăle căluțului de mare?",
           opts: ["În nisip", "În punga masculului", "În burta femelei"],
           ans: 1,
-          dovada: "femela își mută ouăle coapte în punga masculului",
+          dovada: "femela își mută ouăle mature în punga masculului",
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         },
         {
@@ -238,11 +238,11 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         },
         {
-          text: "La sfârșit, burta masculului se strânge ritmic. Din pungă ies în apă de la câteva zeci până la cam 1.000 de pui. Puii sunt deja formați.",
+          text: "La sfârșit, burta masculului se strânge ritmic. Din pungă ies în apă de la câteva zeci până pe la 1.000 de pui. Puii sunt deja formați.",
           q: "Câți pui poate naște un mascul?",
           opts: ["Doar unul sau doi", "Câteva zeci sau mai mulți", "Exact zece"],
           ans: 1,
-          dovada: "de la câteva zeci până la cam 1.000 de pui",
+          dovada: "de la câteva zeci până pe la 1.000 de pui",
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         }
       ],
@@ -251,7 +251,7 @@ window.CAIETE.push({
           emoji: "🐠",
           nume: "Căluț de mare",
           adancime: 10,
-          fapt: "Masculul căluțului de mare rămâne însărcinat și naște de la câteva zeci până la cam 1.000 de pui.",
+          fapt: "Masculul căluțului de mare rămâne însărcinat și naște de la câteva zeci până pe la 1.000 de pui.",
           sursa: "https://oceanservice.noaa.gov/facts/seahorse.html"
         }
       ]
@@ -277,19 +277,19 @@ window.CAIETE.push({
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         },
         {
-          text: "Sângele caracatiței e albastru. Culoarea vine dintr-o proteină cu cupru, numită hemocianină. Ea duce oxigenul prin corp.",
+          text: "Sângele caracatiței e albastru. Culoarea vine de la o proteină cu cupru, numită hemocianină. Ea duce oxigenul prin corp.",
           q: "De ce e albastru sângele caracatiței?",
           opts: ["Din cauza unei proteine cu cupru", "Din cauza algelor pe care le mănâncă", "Din cauza apei în care înoată"],
           ans: 0,
-          dovada: "Culoarea vine dintr-o proteină cu cupru",
+          dovada: "Culoarea vine de la o proteină cu cupru",
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         },
         {
-          text: "Multe caracatițe își schimbă repede înfățișarea. Folosesc niște celule de culoare din piele, numite cromatofori. Așa se camuflează, adică se ascund.",
+          text: "Multe caracatițe își schimbă repede înfățișarea. Folosesc niște celule cu pigment din piele, numite cromatofori. Așa se camuflează, adică se ascund.",
           q: "Cu ce își schimbă caracatița înfățișarea?",
-          opts: ["Cu cerneală", "Cu celule de culoare din piele", "Cu solzi colorați"],
+          opts: ["Cu cerneală", "Cu celule cu pigment din piele", "Cu solzi colorați"],
           ans: 1,
-          dovada: "Folosesc niște celule de culoare din piele, numite cromatofori.",
+          dovada: "Folosesc niște celule cu pigment din piele, numite cromatofori.",
           sursa: "https://www.pbs.org/wnet/nature/group/other-species/octopus/"
         }
       ],
@@ -316,8 +316,8 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Coralii sunt animale, nu plante. Ce numim de obicei un coral e format din sute sau mii de animale mici. Ele se numesc polipi.",
-          q: "Din ce e format ce numim un coral?",
+          text: "Coralii sunt animale, nu plante. Ceea ce numim de obicei un coral e format din sute sau mii de animale mici. Ele se numesc polipi.",
+          q: "Din ce e format un coral?",
           opts: ["Din mulți polipi mici", "Dintr-un singur animal mare", "Dintr-o plantă cu rădăcini"],
           ans: 0,
           dovada: "e format din sute sau mii de animale mici",
@@ -340,7 +340,7 @@ window.CAIETE.push({
           sursa: "https://oceanexplorer.noaa.gov/facts/coral-animal.html"
         },
         {
-          text: "Unii corali trăiesc împreună cu niște alge. Coralul primește hrană de la alge. Algele se folosesc de coral.",
+          text: "Unii corali trăiesc împreună cu niște alge. Coralul primește hrană de la alge. La rândul lui, coralul le e de folos algelor.",
           q: "Ce primește coralul de la alge?",
           opts: ["Hrană", "Scheletul", "Tentaculele"],
           ans: 0,
@@ -439,15 +439,15 @@ window.CAIETE.push({
           opts: ["Câinele de mare", "Porcul de mare", "Calul de mare"],
           ans: 0,
           dovada: "un rechin numit câinele de mare",
-          sursa: "https://www.bzi.ro/ce-este-cainele-de-mare-singura-specie-de-rechin-din-marea-neagra-5038555"
+          sursa: "https://openaccess.mku.edu.tr/items/b4397ee1-9e89-42a8-8bda-28f05ef9c8ca"
         },
         {
-          text: "Câinele de mare se hrănește în principal cu pești mici, cum ar fi heringul și sardinele. Ca să-i prindă, folosește dinții ascuțiți.",
+          text: "Câinele de mare se hrănește în principal cu pești mici, cum ar fi merlanul și hamsia. Ca să-i prindă, folosește dinții ascuțiți.",
           q: "Ce mănâncă în principal câinele de mare?",
           opts: ["Pești mici", "Plancton", "Corali"],
           ans: 0,
           dovada: "se hrănește în principal cu pești mici",
-          sursa: "https://www.bzi.ro/ce-este-cainele-de-mare-singura-specie-de-rechin-din-marea-neagra-5038555"
+          sursa: "https://avesis.cu.edu.tr/yayin/a69136c8-1c5c-4647-b814-f0887226f9bd/age-growth-reproduction-and-feeding-of-the-spurdog-squalus-acanthias-linnaeus-1758-in-the-south-eastern-black-sea"
         },
         {
           text: "Câinele de mare are spini mari la cele două înotătoare de pe spate. Femelele nu depun ouă. Ele nasc pui vii.",
@@ -489,7 +489,7 @@ window.CAIETE.push({
           sursa: "https://noaa.gov/node/6419"
         },
         {
-          text: "În ocean, jos stă fitoplanctonul. El își face singur hrana. Zooplanctonul, adică animalele minuscule din plancton, mănâncă fitoplancton.",
+          text: "În ocean, la baza lanțului stă fitoplanctonul. El își face singur hrana. Zooplanctonul, adică animalele minuscule din plancton, mănâncă fitoplancton.",
           q: "Cine mănâncă fitoplanctonul?",
           opts: ["Zooplanctonul", "Câinele de mare", "Delfinii"],
           ans: 0,
@@ -505,12 +505,12 @@ window.CAIETE.push({
           sursa: "https://noaa.gov/node/6419"
         },
         {
-          text: "În Marea Neagră, câinele de mare mănâncă în principal pești mici, cum ar fi heringul și sardinele. Lanțul are deci patru verigi: fitoplancton, zooplancton, pești mici, câinele de mare.",
-          q: "Care e a patra verigă din lanțul din Marea Neagră?",
+          text: "În Marea Neagră, câinele de mare mănâncă în principal pești mici, cum ar fi merlanul și hamsia. Lanțul are deci patru verigi: fitoplancton, zooplancton, pești mici, câinele de mare.",
+          q: "Care e a patra verigă a lanțului din Marea Neagră?",
           opts: ["Câinele de mare", "Zooplanctonul", "Fitoplanctonul"],
           ans: 0,
           dovada: "Lanțul are deci patru verigi: fitoplancton, zooplancton, pești mici, câinele de mare.",
-          sursa: "https://www.bzi.ro/ce-este-cainele-de-mare-singura-specie-de-rechin-din-marea-neagra-5038555"
+          sursa: "https://avesis.cu.edu.tr/yayin/a69136c8-1c5c-4647-b814-f0887226f9bd/age-growth-reproduction-and-feeding-of-the-spurdog-squalus-acanthias-linnaeus-1758-in-the-south-eastern-black-sea"
         }
       ],
       foto: []
