@@ -230,7 +230,14 @@
         h("div", { class: "cifra" }, h("b", { text: String(s.puncte) }), h("span", { text: "puncte" })),
         h("div", { class: "cifra" }, h("b", { text: String(zileLaRand(s.zile)) }), h("span", { text: "zile la rând" })),
         h("div", { class: "cifra" }, h("b", { text: String(lectii.length) }), h("span", { text: "lecții terminate" }))),
-      h("div", { class: "sub", text: "Ultimele 7 zile" }), pasi));
+      h("div", { class: "sub", text: "Ultimele 7 zile" }), pasi,
+      (function () {
+        var filme = ZONE.filter(function (z) { return s.cele["proba-" + z.id] && filmCuriozitati(z); });
+        if (!filme.length) return null;
+        return h("div", null, h("div", { class: "sub", style: "margin-top:18px", text: "Filmele mele bonus" }),
+          filme.map(function (z) { return h("button", { class: "mare gri", style: "margin-bottom:8px", text: "🎬 Curiozități din " + z.nume, onclick: function () { arataFilm(filmCuriozitati(z), "Curiozități din " + z.nume); } }); }));
+      })(),
+      s.cele["proba-z6"] ? h("button", { class: "mare", style: "margin-top:18px", text: "🎓 Diploma mea", onclick: diploma }) : null));
   }
 
   // ---------- recapitularea ----------
@@ -256,6 +263,20 @@
       });
     });
     return lista.sort(function (a, b) { return b.intarziere - a.intarziere; }).slice(0, 3);
+  }
+
+  // ---------- filmulețele ----------
+  function videoLectie(l) { return l.video || (window.VIDEO || {})[l.id] || null; }
+  function filmulet(src, eticheta) {
+    return h("div", { class: "video" }, h("video", { src: src, controls: "", playsinline: "", preload: "metadata", poster: src.replace(/\.mp4$/, ".jpg") }),
+      eticheta ? h("div", { class: "video-et", text: "▶ " + eticheta }) : null);
+  }
+  function filmCuriozitati(z) { return (window.VIDEO || {})["cur-" + z.id] || null; }
+  function arataFilm(src, titlu) {
+    var d = h("div", { class: "dialog dip-fundal", onclick: function (e) { if (e.target === d) d.remove(); } },
+      h("div", { class: "dip" }, h("div", { class: "dip-unelte" }, h("h3", { style: "margin-bottom:8px", text: titlu }), filmulet(src),
+        h("button", { class: "mare gri", text: "Închide", onclick: function () { d.remove(); } }))));
+    document.body.appendChild(d);
   }
 
   // ---------- desenele care explică ----------
@@ -395,7 +416,7 @@
       // întâi citește (cu desenul), apoi întrebarea vine fără text: își amintește, nu caută în text
       var bb = p.b;
       cadru([h("div", { class: "eticheta", text: L.o.lec.titlu }),
-        L.i === (L.o.lec.ceCrezi ? 1 : 0) && L.o.lec.video ? h("div", { class: "video" }, h("video", { src: L.o.lec.video, controls: "", playsinline: "" })) : null,
+        L.i === L.pasi.findIndex(function (x) { return x.tip === "bucata"; }) && videoLectie(L.o.lec) ? filmulet(videoLectie(L.o.lec), "Filmul lecției") : null,
         desen(bb.vizual), h("div", { class: "text", text: bb.text })],
         h("button", { class: "mare", text: "Am citit, întreabă-mă", onclick: function () { p.citit = true; pas(); } }));
       return;
@@ -537,13 +558,42 @@
     if (bune >= 8) {
       var s = bune === 10 ? 3 : bune === 9 ? 2 : 1;
       scrie({ t: L.o.id, s: s, d: Date.now() });
-      ecranFinal(s, bune + " din 10. Ai trecut proba caietului.", "Medalie pentru " + L.o.zona.nume);
+      var ultima = L.o.zona.id === "z6", fc = filmCuriozitati(L.o.zona), zonaP = L.o.zona;
+      ecranFinal(s, bune + " din 10. Ai trecut proba caietului.", ultima ? "Ai terminat toată coborârea. Te așteaptă diploma." : "Medalie pentru " + L.o.zona.nume);
+      if (fc) lec.querySelector(".lpic").appendChild(h("button", { class: "mare gri", style: "margin-top:10px", text: "🎬 Film bonus: curiozități din " + zonaP.nume, onclick: function () { inchide(); arataFilm(fc, "Curiozități din " + zonaP.nume); } }));
+      if (ultima) lec.querySelector(".lpic").appendChild(h("button", { class: "mare gri", style: "margin-top:10px", text: "Vezi diploma", onclick: function () { inchide(); diploma(); } }));
     } else {
       cadru([h("div", { class: "final" }, h("div", { style: "font-size:60px", text: "🤿" }),
         h("h2", { text: bune + " din 10" }), h("p", { text: "Ca să treci, îți trebuie 8. Mai citește lecțiile caietului și încearcă din nou." }))],
         h("button", { class: "mare", text: "Înapoi pe drum", onclick: inchide }));
     }
   }
+  // ---------- diploma ----------
+  // apare după proba ultimului caiet; numele îl scrie ea și rămâne doar în telefon (nu pleacă pe server)
+  function diploma() {
+    var s = stare(), f = toateFoto().filter(function (x) { return s.cele[x.lec.id]; }).length;
+    var nume = localStorage.getItem("bm-nume") || "";
+    var camp = h("input", { class: "dip-camp", placeholder: "Scrie-ți numele", value: nume });
+    var numeAfis = h("div", { class: "dip-nume", text: nume || "..." });
+    camp.addEventListener("input", function () { localStorage.setItem("bm-nume", camp.value.trim()); numeAfis.textContent = camp.value.trim() || "..."; });
+    var d = h("div", { class: "dialog dip-fundal", onclick: function (e) { if (e.target === d) d.remove(); } },
+      h("div", { class: "dip" },
+        h("div", { class: "dip-foaie" },
+          h("div", { class: "dip-sus", text: "🌊 🐙 🐋 🦑 🐠" }),
+          h("div", { class: "dip-titlu", text: "Diplomă de exploratoare a oceanului" }),
+          h("div", { class: "dip-mic", text: "pentru" }), numeAfis,
+          h("p", { text: "care a coborât de la suprafață până în cea mai adâncă groapă a oceanului, la aproape 11.000 de metri, și s-a întors înapoi." }),
+          h("div", { class: "dip-cifre" },
+            h("div", null, h("b", { text: "⭐ " + s.stele }), "stele"),
+            h("div", null, h("b", { text: "📷 " + f }), "animale în catalog"),
+            h("div", null, h("b", { text: "🏅 6" }), "caiete")),
+          h("div", { class: "dip-data", text: new Date().toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) })),
+        h("div", { class: "dip-unelte" }, camp,
+          h("button", { class: "mare", text: "Tipărește", onclick: function () { window.print(); } }),
+          h("button", { class: "mare gri", style: "margin-top:8px", text: "Închide", onclick: function () { d.remove(); } }))));
+    document.body.appendChild(d);
+  }
+
   function ecranFinal(s, rand1, rand2) {
     var st = h("div", { class: "stelemari" });
     for (var i = 0; i < 3; i++) st.appendChild(h("span", { class: i < s ? "" : "stinsa", style: "animation-delay:" + (0.25 + i * 0.3) + "s", text: "⭐" }));

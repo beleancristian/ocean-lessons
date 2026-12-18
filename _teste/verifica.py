@@ -53,7 +53,7 @@ def joc(loc, j):
 
 # Lucruri care nu au ce căuta într-o încercare făcută de un copil singur acasă
 PERICOL = ["foc", "chibrit", "brichet", "lumânare", "cuțit", "foarfec", "aragaz", "cuptor", "priză", "fierbe", "fierbinte",
-           "baie singur", "cadă", "piscin", "medicament", "detergent", "înghite", "gust", "mănânci", "mănânce"]
+           "baie singur", "cadă", "piscin", "medicament", "detergent", "înghite", "gust", "mănânci", "mănânce", "cere cuiva", "roagă pe cineva"]
 
 def incearca(loc, x):
     if x is None: erori.append(f"{loc}: lipsește „Încearcă și tu” (incearca)"); return
@@ -136,6 +136,8 @@ def main():
                 if cuvinte(p.get("fapt", "")) > 30: erori.append(f"{loc}: faptul are peste 30 de cuvinte")
                 if not str(p.get("sursa", "")).startswith("https://"): erori.append(f"{loc}: lipsește sursa https")
                 text_curat(loc, p.get("fapt", ""))
+        ordine = sum(1 for l in c["lectii"] if (l.get("joc") or {}).get("tip") == "ordine")
+        if ordine > 4: erori.append(f"{c['id']}: {ordine} jocuri „ordine”, cel mult 4 pe caiet")
         if len(lung) >= 10:
             for fel in ("lung", "scurt"):
                 k = lung.count(fel)
