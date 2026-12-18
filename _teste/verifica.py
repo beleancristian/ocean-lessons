@@ -7,7 +7,7 @@ ZONE = {"z1": (0, 200), "z2": (200, 1000), "z3": (1000, 4000), "z4": (4000, 6000
 erori, avert = [], []
 # Cuvinte de carte pe care o fetiță de 8 ani nu le folosește. Se spune lucrul pe înțelesul ei (BRIEF-AJUTOR.md, „Limba”).
 GRELE = ["fecund", "hemocianin", "cromatofor", "dioxid", "fotosintez", "dizolvat", "ramificat", "opercul", "organ",
-         "microscopic", "trofic", "prădător", "viețuitoare", "specie", "specii", "se hrănește", "reptil", "fitoplancton",
+         "microscopic", "trofic", "prădător", "viețuitoare", "specie", "specii", "se hrănește", "se hrănesc", "reptil", "fitoplancton",
          "zooplancton", "proteină", "pigment", "colonie", "calcar", "orificiu", "respirator", "matur", "mamifer"]
 VIZUALE = {"cantar": ("stanga", "dreapta"), "marime": ("emoji", "metri", "nume"), "adancime": ("metri",), "numar": ("n", "emoji"), "lant": ("pasi",), "imagine": ("emoji", "text")}
 
