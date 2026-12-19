@@ -71,14 +71,16 @@
   function citeste() { try { return JSON.parse(localStorage.getItem(CHEIE)) || []; } catch (e) { return []; } }
   function scrie(r) { var t = citeste().concat(r); localStorage.setItem(CHEIE, JSON.stringify(t)); sincronizeaza(); }
 
+  var RAPID_LINK = /[?&]rapid=1/.test(location.search);
   // ---------- codul copilului și salvarea pe server ----------
   // Linkul copilului are ?cod=XXXXXX. Codul se ține în telefon, iar adresa se curăță.
   // Rândurile din telefon și de pe server se unesc; nimic nu se șterge.
   (function () {
     var m = location.search.match(/[?&]cod=([A-Za-z0-9]{6})/);
     if (m) {
+      if (localStorage.getItem("bm-cod") !== m[1].toUpperCase()) localStorage.removeItem("bm-cod-ok");
       localStorage.setItem("bm-cod", m[1].toUpperCase());
-      history.replaceState(null, "", location.pathname);
+      history.replaceState(null, "", location.pathname + (RAPID_LINK ? "?rapid=1" : ""));
     }
   })();
   function uneste(a, b) {
@@ -92,7 +94,7 @@
     if (!cod || sincronizez || location.protocol === "file:") return;
     sincronizez = true;
     fetch("api.php", { headers: { "X-Cod": cod }, cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (r) { if (r.status === 403) { localStorage.removeItem("bm-cod-ok"); poarta("Codul acesta nu mai merge. Cere unul nou de la profesoara ta."); throw r.status; } if (!r.ok) throw r.status; return r.json(); })
       .then(function (srv) {
         var local = citeste(), server = srv.rez || [], tot = uneste(server, local);
         var schimbat = tot.length !== local.length;
@@ -365,7 +367,8 @@
       s.cele["proba-z6"] ? h("button", { class: "mare", style: "margin-top:18px", text: "🎓 Diploma mea", onclick: diploma }) : null,
       h("button", { class: "mare gri", style: "margin-top:22px", text: localStorage.getItem("bm-sunet") === "nu" ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le",
         onclick: function (e) { var nu = localStorage.getItem("bm-sunet") !== "nu"; localStorage.setItem("bm-sunet", nu ? "nu" : "da");
-          e.target.textContent = nu ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le"; if (!nu) sunet("bun"); } })));
+          e.target.textContent = nu ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le"; if (!nu) sunet("bun"); } }),
+      localStorage.getItem("bm-cod") ? h("p", { class: "eu-cod", text: "Codul tău: " + localStorage.getItem("bm-cod") }) : null));
   }
 
   // ---------- recapitularea ----------
@@ -761,6 +764,36 @@
   }
 
   window.addEventListener("resize", function () { if (tab === "drum" && !L) arata(); });
-  arata();
-  sincronizeaza();
+
+  // ---------- poarta: pagina merge doar cu un cod dat de noi (Cristian, 19 dec 2026) ----------
+  // Codul se verifică o dată pe server (api.php); apoi rămâne în telefon și merge și fără internet.
+  // Pe calculatorul de lucru (localhost) poarta nu apare, ca testele să meargă fără server.
+  function poarta(mesaj) {
+    var vechi = document.getElementById("poarta"); if (vechi) vechi.remove();
+    var camp = h("input", { class: "poarta-cod", maxlength: "6", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", placeholder: "••••••", value: localStorage.getItem("bm-cod") || "" });
+    var msg = h("p", { class: "poarta-msg", text: mesaj || "" });
+    var btn = h("button", { class: "mare", text: "Intră" });
+    var d = h("div", { id: "poarta", style: DES.zone.z1 ? "background-image:linear-gradient(rgba(3,22,42,.35),rgba(3,22,42,.85)),url(desene/" + DES.zone.z1 + ")" : "" },
+      h("div", { class: "poarta-foaie" },
+        h("h1", { text: "Coborârea în ocean" }),
+        h("p", { text: "Scrie codul tău de 6 litere și cifre. L-ai primit de la SmartyKids." }),
+        camp, msg, btn));
+    var incearca = function () {
+      var cod = camp.value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(cod)) { msg.textContent = "Codul are 6 litere și cifre."; return; }
+      btn.disabled = true; msg.textContent = "Verific...";
+      fetch("api.php", { headers: { "X-Cod": cod }, cache: "no-store" }).then(function (r) {
+        btn.disabled = false;
+        if (r.ok) { localStorage.setItem("bm-cod", cod); localStorage.setItem("bm-cod-ok", "1"); d.remove(); arata(); sincronizeaza(); return; }
+        msg.textContent = r.status === 429 ? "Prea multe încercări. Mai încearcă peste 15 minute." : "Codul nu e bun. Uită-te încă o dată la litere sau cere-l de la profesoara ta.";
+      }).catch(function () { btn.disabled = false; msg.textContent = "Nu am internet acum. Mai încearcă puțin mai târziu."; });
+    };
+    btn.addEventListener("click", incearca);
+    camp.addEventListener("keydown", function (e) { if (e.key === "Enter") incearca(); });
+    document.body.appendChild(d);
+    if (localStorage.getItem("bm-cod") && !mesaj) incearca();
+  }
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
+  if (LOCAL || localStorage.getItem("bm-cod-ok") === "1") { arata(); sincronizeaza(); }
+  else poarta();
 })();
