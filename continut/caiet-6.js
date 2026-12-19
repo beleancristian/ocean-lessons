@@ -15,20 +15,20 @@ window.CAIETE.push({
         emoji: "🥛",
         titlu: "Straturi care nu se amestecă",
         aiNevoie: ["un pahar de plastic transparent", "apă de la robinet", "o lingură de ulei", "un șervețel"],
-        pasi: ["Umple paharul până la jumătate cu apă, împreună cu un adult.", "Toarnă deasupra o lingură de ulei și amestecă cu lingura.", "Lasă paharul pe masă și privește 10 secunde. Adună uleiul cu șervețelul, nu în chiuvetă."],
+        pasi: ["Umple paharul până la jumătate cu apă, împreună cu un adult.", "Toarnă deasupra o lingură de ulei și amestecă cu lingura.", "Lasă paharul pe masă și privește 10 secunde. Adună uleiul cu șervețelul, nu-l vărsa în chiuvetă."],
         ceObservi: "Uleiul urcă singur deasupra, pentru că e mai ușor decât apa. Și în Marea Neagră apa dulce din râuri, mai ușoară, stă deasupra apei sărate.",
         cuAdult: true
       },
       joc: {"tip": "sortare", "cerinta": "Apă cu oxigen sau fără oxigen?", "cutii": ["Are oxigen", "Fără oxigen"], "elemente": [{"emoji": "🏖️", "nume": "Apa de lângă plajă, unde e mică", "cutie": 0}, {"emoji": "🌊", "nume": "Apa de la 50 de metri adâncime", "cutie": 0}, {"emoji": "🕳️", "nume": "Apa de la 300 de metri adâncime", "cutie": 1}, {"emoji": "🚢", "nume": "Apa unde stă corabia veche, la peste 2 kilometri", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău galben a ieșit din groapă și urcă spre casă, prin Marea Neagră. Ce crezi că au găsit cercetătorii pe fundul ei, la peste 2 kilometri adâncime?",
-        opts: ["O corabie veche de peste 2.000 de ani", "Bucăți mici de lemn, rămase dintr-o corabie", "Un tun de fier, de pe o corabie mai nouă"],
+        opts: ["O corabie veche de peste 2.000 de ani", "Bucăți mici de lemn, rămase dintr-o corabie", "Un tun de fier, de pe o navă mai nouă"],
         ans: 0,
         explic: "O corabie grecească, veche de cel puțin 2.400 de ani. Vei afla în lecție de ce s-a păstrat."
       },
       bucati: [
         {
-          text: "Marea Neagră are două straturi de apă. Jos e apă sărată și grea. Ea vine din Marea Mediterană, printr-un canal îngust de apă, numit strâmtoarea Bosfor. Sus stă apa dulce din râuri, ca Dunărea, mai ușoară.",
+          text: "Marea Neagră are două straturi de apă. Jos e apă sărată și grea. Ea vine din Marea Mediterană, printr-un canal îngust, numit strâmtoarea Bosfor. Sus stă apa dulce din râuri, ca Dunărea, mai ușoară.",
           q: "De ce stă apa dulce din râuri deasupra celei din adânc?",
           opts: ["Pentru că e mai ușoară decât apa sărată", "Pentru că e mai caldă și urcă mereu", "Pentru că un curent puternic o ține sus"],
           ans: 0,
@@ -37,7 +37,7 @@ window.CAIETE.push({
           sursa: "https://www.reflexions.uliege.be/cms/c_423483/en/the-black-sea-has-lost-more-than-a-third-of-its-habitable-volume https://uol.de/en/news/article/sulfur-enhances-carbon-storage-in-the-black-sea-1-5160"
         },
         {
-          text: "Oxigenul de sus vine din aer și de la plantele foarte mici din apă. Le știi din lecția despre plancton. Straturile aproape nu se amestecă, așa că oxigenul nu coboară. Sub cam 150 de metri, aproape nu mai e oxigen.",
+          text: "Oxigenul de sus vine din aer și de la plantele foarte mici din apă. Le știi din lecția despre plancton. Straturile aproape nu se amestecă, așa că oxigenul nu coboară. De la vreo 150 de metri în jos, aproape nu mai e oxigen.",
           q: "De unde ia oxigen apa din stratul de sus?",
           opts: ["Din fundul mării, de la bacterii", "Doar din apa râurilor", "Din aer și de la plantele mici din apă"],
           ans: 2,
@@ -79,7 +79,7 @@ window.CAIETE.push({
         ceObservi: "Calcanul adult stă pe fund cu amândoi ochii sus. Culoarea lui seamănă cu fundul pe care stă, așa că abia se vede.",
         cuAdult: false
       },
-      joc: {"tip": "sortare", "cerinta": "Calcan sau pisica de mare?", "cutii": ["Calcanul", "Pisica de mare"], "elemente": [{"emoji": "👀", "nume": "Adult, are amândoi ochii pe partea de sus", "cutie": 0}, {"emoji": "🐣", "nume": "Se naște cu un ochi pe fiecare parte", "cutie": 0}, {"emoji": "🏖️", "nume": "Culoarea lui seamănă cu fundul", "cutie": 0}, {"emoji": "🍼", "nume": "Își naște puii vii", "cutie": 1}, {"emoji": "☠️", "nume": "Are pe coadă un spin cu venin", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Calcan sau pisica de mare?", "cutii": ["Calcanul", "Pisica de mare"], "elemente": [{"emoji": "👀", "nume": "Când e adult, are amândoi ochii pe partea de sus", "cutie": 0}, {"emoji": "🐣", "nume": "Se naște cu un ochi pe fiecare parte", "cutie": 0}, {"emoji": "🏖️", "nume": "Culoarea lui seamănă cu fundul", "cutie": 0}, {"emoji": "🍼", "nume": "Își naște puii vii", "cutie": 1}, {"emoji": "☠️", "nume": "Are pe coadă un spin cu venin", "cutie": 1}]},
       ceCrezi: {
         q: "Am ieșit din apa fără oxigen și trecem pe lângă fundul mării. Care pește crezi că stă culcat pe nisip, ca o clătită?",
         opts: ["Hamsia", "Calcanul", "Stavridul"],
@@ -88,7 +88,7 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Puiul de calcan are câte un ochi pe fiecare parte, ca alți pești. Până la 2 sau 3 centimetri, un ochi i se mută pe partea cealaltă. La adult, amândoi ochii sunt pe partea de sus.",
+          text: "Puiul de calcan are câte un ochi pe fiecare parte, ca ceilalți pești. Până ajunge la 2 sau 3 centimetri, un ochi i se mută pe partea cealaltă. La adult, amândoi ochii sunt pe partea de sus.",
           q: "Ce se schimbă la calcan, pe măsură ce crește?",
           opts: ["Ochii se apropie și se unesc într-unul mare", "Un ochi se mută, și ajung amândoi pe aceeași parte", "Ochii rămân pe părți, dar se fac mai mari"],
           ans: 1,
@@ -105,7 +105,7 @@ window.CAIETE.push({
           sursa: "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_turbot.htm"
         },
         {
-          text: "Pisica de mare nu e o pisică și nici rechin. E un pește plat, din aceeași mare grupă cu rechinii. Trăiește pe nisip și pe mâl, adică noroi moale. Puii ei se nasc vii, 4 până la 7 odată.",
+          text: "Pisica de mare nu e o pisică și nici rechin. E un pește plat, din aceeași grupă mare cu rechinii. Trăiește pe nisip și pe mâl, adică noroi moale. Puii ei se nasc vii, 4 până la 7 odată.",
           q: "Cum vin pe lume puii pisicii de mare?",
           opts: ["Ies din ouă lăsate pe nisip, lângă țărm", "Se nasc vii, 4 până la 7 odată", "Mama îi ține în gură până cresc"],
           ans: 1,
@@ -118,7 +118,7 @@ window.CAIETE.push({
           opts: ["Pisica de mare", "Vulpea de mare", "Niciuna, amândouă nasc pui vii"],
           ans: 1,
           dovada: "Vulpea de mare, o altă rudă a ei, face altfel: își lasă ouăle în capsule tari, cu colțuri la capete.",
-          vizual: { tip: "marime", emoji: "🐟", metri: 0.35, nume: "spinul cu venin al pisicii de mare, lung până la 35 de centimetri", sub: true },
+          vizual: { tip: "marime", emoji: "🐟", metri: 0.35, nume: "spinul cu venin al pisicii de mare, lung de până la 35 de centimetri", sub: true },
           sursa: "https://fishbase.se/summary/2060 https://ciesm.org/marine/programs/skatesandrays/raja-clavata/"
         }
       ],
@@ -134,7 +134,7 @@ window.CAIETE.push({
           emoji: "🦈",
           nume: "Pisica de mare",
           adancime: 30,
-          fapt: "Pisica de mare e un pește plat, nu rechin. Își naște puii vii și are pe coadă un spin cu venin, lung până la 35 de centimetri.",
+          fapt: "Pisica de mare e un pește plat, nu rechin. Își naște puii vii și are pe coadă un spin cu venin, lung de până la 35 de centimetri.",
           sursa: "https://fishbase.se/summary/2060"
         },
         {
@@ -153,7 +153,7 @@ window.CAIETE.push({
       adancime: 0,
       incearca: {
         emoji: "🏠",
-        titlu: "Câte lucruri de plastic are camera ta",
+        titlu: "Câte lucruri de plastic sunt în camera ta",
         aiNevoie: ["hârtie", "un creion"],
         pasi: ["Alege o cameră, de exemplu camera ta.", "Numără lucrurile de plastic pe care le vezi: jucării, sticle, pungi.", "Scrie pe hârtie câte sunt și încercuiește-le pe cele folosite o singură dată."],
         ceObservi: "Plasticul e peste tot în casă. Cel care ajunge pe jos poate pleca, cu ploaia și vântul, spre râuri și spre mare.",
@@ -186,15 +186,15 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/hazards/marinedebris/plastics-in-the-ocean.html"
         },
         {
-          text: "Țestoasele de mare mănâncă meduze. NOAA spune că ele pot lua o pungă de plastic drept meduză. Păsările și peștii pot lua plasticul drept hrană. Alte animale se încurcă în plase pierdute.",
+          text: "Țestoasele de mare mănâncă meduze. NOAA spune că ele pot crede că o pungă de plastic e o meduză. Păsările și peștii pot crede că plasticul e hrană. Alte animale se încurcă în plase pierdute.",
           q: "De ce înghit uneori țestoasele pungi de plastic?",
-          opts: ["Le iau drept alge, hrana lor", "Le iau drept pești mici, pe care îi vânează", "Le iau drept meduze, hrana lor"],
+          opts: ["Cred că sunt alge, hrana lor", "Cred că sunt pești mici, pe care îi vânează", "Cred că sunt meduze, hrana lor"],
           ans: 2,
-          dovada: "ele pot lua o pungă de plastic drept meduză",
+          dovada: "ele pot crede că o pungă de plastic e o meduză",
           sursa: "https://www.fisheries.noaa.gov/feature-story/what-can-you-do-help-sea-turtles https://oceanservice.noaa.gov/hazards/marinedebris/plastics-in-the-ocean.html"
         },
         {
-          text: "Se spune că, în fiecare minut, în ocean ajunge o mașină de gunoi cu plastic. Din gunoiul de pe mări, până la 90 de bucăți din 100 sunt de plastic.",
+          text: "Se crede că în ocean ajunge, în fiecare minut, cam un camion de plastic. Din gunoiul de pe mări, până la 90 de bucăți din 100 sunt de plastic.",
           q: "Din 100 de bucăți de gunoi care plutesc pe mare, câte sunt de plastic?",
           opts: ["Până la 10", "Până la 50", "Până la 90"],
           ans: 2,
@@ -218,16 +218,16 @@ window.CAIETE.push({
         ceObservi: "Numerele ies apropiate. Din câteva linguri poți ghici cam câtă fasole e în tot castronul. Peștii din mare sunt prea mulți ca să-i numeri pe toți.",
         cuAdult: false
       },
-      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre pești?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🌍", "nume": "Din 100 de grupuri de pești din lume, cam 65 sunt pescuite cu măsură", "cutie": 0}, {"emoji": "🌊", "nume": "În Marea Neagră și Mediterană, toate grupurile sunt pescuite cu măsură", "cutie": 1}, {"emoji": "📈", "nume": "Din 2013, în Marea Neagră și Mediterană s-a pescuit mai puțin", "cutie": 0}, {"emoji": "🐟", "nume": "Calcanul nu a fost niciodată pescuit prea mult", "cutie": 1}, {"emoji": "🗓️", "nume": "Pescuitul calcanului se oprește câteva luni, când își depune ouăle", "cutie": 0}]},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre pești?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🌍", "nume": "Din 100 de grupuri de pești din lume, cam 65 sunt pescuite cu măsură", "cutie": 0}, {"emoji": "🌊", "nume": "În Marea Neagră și în Mediterană, toate grupurile sunt pescuite cu măsură", "cutie": 1}, {"emoji": "📈", "nume": "Din 2013, în Marea Neagră și în Mediterană s-a pescuit mai puțin", "cutie": 0}, {"emoji": "🐟", "nume": "Calcanul nu a fost niciodată pescuit prea mult", "cutie": 1}, {"emoji": "🗓️", "nume": "Pescuitul calcanului se oprește câteva luni, când își depune ouăle", "cutie": 0}]},
       ceCrezi: {
-        q: "Submarinul tău galben trece pe sub niște bărci de pescuit. Într-o mare unde peștii au fost prinși prea mult, ce crezi că îi ajută să se înmulțească la loc?",
+        q: "Submarinul tău galben trece pe sub niște bărci de pescuit. Într-o mare unde s-au prins prea mulți pești, ce crezi că îi ajută să se înmulțească la loc?",
         opts: ["Să se pună în mare pești noi din acvarii", "Să se prindă mai puțini pești o vreme", "Să se arunce în apă hrană pentru ei"],
         ans: 1,
         explic: "Să se prindă mai puțini pești o vreme. Așa rămân destui care să facă pui."
       },
       bucati: [
         {
-          text: "Un grup de pești înseamnă pești de același fel dintr-o zonă de mare. FAO, un grup al Națiunilor Unite, a verificat 2.570 de grupuri. Din 100 de grupuri, cam 65 sunt pescuite cu măsură. Celelalte sunt pescuite prea mult.",
+          text: "Un grup de pești înseamnă pești de același fel dintr-o zonă de mare. FAO, o organizație a Națiunilor Unite, a verificat 2.570 de grupuri. Din 100 de grupuri, cam 65 sunt pescuite cu măsură. Celelalte sunt pescuite prea mult.",
           q: "Cum sunt pescuite cele mai multe grupuri de pești din lume?",
           opts: ["Cu măsură, dar nu toate", "Prea mult, aproape toate", "Nu se știe, nu au fost verificate"],
           ans: 0,
@@ -236,12 +236,12 @@ window.CAIETE.push({
           sursa: "https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/"
         },
         {
-          text: "În Marea Neagră și Mediterană, doar 35 din 100 de grupuri sunt pescuite cu măsură. Din 2013, s-a pescuit mai puțin, iar în mare au apărut mai mulți pești.",
-          q: "Cam câte din 100 de grupuri sunt pescuite cu măsură în Marea Neagră și Mediterană?",
+          text: "În Marea Neagră și în Mediterană, doar 35 din 100 sunt pescuite cu măsură. Din 2013, s-a pescuit mai puțin, iar în mare au apărut mai mulți pești.",
+          q: "Cam câte din 100 de grupuri sunt pescuite cu măsură în Marea Neagră și în Mediterană?",
           opts: ["Cam 35", "Cam 65", "Cam 95"],
           ans: 0,
-          dovada: "doar 35 din 100 de grupuri sunt pescuite cu măsură",
-          vizual: { tip: "cantar", stanga: { emoji: "✅", nume: "grupuri pescuite cu măsură, din 100", cat: 35 }, dreapta: { emoji: "⚠️", nume: "grupuri pescuite prea mult, din 100", cat: 65 }, text: "în Marea Neagră și Mediterană, doar 35 din 100 de grupuri sunt pescuite cu măsură" },
+          dovada: "doar 35 din 100 sunt pescuite cu măsură",
+          vizual: { tip: "cantar", stanga: { emoji: "✅", nume: "grupuri pescuite cu măsură, din 100", cat: 35 }, dreapta: { emoji: "⚠️", nume: "grupuri pescuite prea mult, din 100", cat: 65 }, text: "în Marea Neagră și în Mediterană, doar 35 din 100 de grupuri sunt pescuite cu măsură" },
           sursa: "https://www.fao.org/newsroom/detail/fao-releases-the-most-detailed-global-assessment-of-marine-fish-stocks-to-date/"
         },
         {
@@ -265,7 +265,7 @@ window.CAIETE.push({
         emoji: "🎨",
         titlu: "Coralul care își pierde culoarea",
         aiNevoie: ["hârtie", "creioane colorate", "o radieră"],
-        pasi: ["Desenează ușor, fără să apeși, un coral cu creioane colorate vii.", "Adaugă puncte mici verzi pe el. Ele sunt algele din coral.", "Șterge cu radiera punctele verzi și o parte din culoare."],
+        pasi: ["Desenează ușor, fără să apeși, un coral cu creioane în culori vii.", "Adaugă puncte mici verzi pe el. Ele sunt algele din coral.", "Șterge cu radiera punctele verzi și o parte din culoare."],
         ceObservi: "Coralul tău a rămas aproape alb, ca un coral albit. Algele dau coralului culoarea și hrana. Fără ele, el e palid, dar poate fi încă viu.",
         cuAdult: false
       },
@@ -274,21 +274,21 @@ window.CAIETE.push({
         q: "Submarinul tău galben a ajuns la un recif de corali. Vedem un coral alb ca hârtia. Crezi că e mort?",
         opts: ["Da, un coral alb e mort de tot", "Da, dar numai dacă e alb pe jumătate", "Nu, poate fi încă viu"],
         ans: 2,
-        explic: "Un coral alb poate fi încă viu. Depinde cât timp a stat apa caldă."
+        explic: "Un coral alb poate fi încă viu. Depinde cât timp a fost apa caldă."
       },
       bucati: [
         {
-          text: "În corali trăiesc alge foarte mici. Ele dau coralului culoarea lui. Ele sunt și hrana lui principală.",
+          text: "În corali trăiesc alge foarte mici. Ele îi dau coralului culoarea. Ele sunt și hrana lui principală.",
           q: "Ce primește coralul de la algele din el?",
           opts: ["Schelet și brațe", "Căldură și lumină", "Culoare și hrană"],
           ans: 2,
-          dovada: "Ele dau coralului culoarea lui.",
+          dovada: "Ele îi dau coralului culoarea.",
           vizual: { tip: "imagine", emoji: "🪸🌿", text: "algele mici dau coralului culoarea și hrana" },
           sursa: "https://oceanservice.noaa.gov/facts/coral_bleach.html"
         },
         {
           text: "Când apa e prea caldă, coralul își dă afară algele. Pielea lui devine transparentă, ca sticla. Se vede scheletul alb de dedesubt. Așa se albește un coral.",
-          q: "De ce arată alb un coral albit?",
+          q: "De ce e alb un coral albit?",
           opts: ["Algele din el au devenit albe", "I se vede scheletul, fără alge", "Apa îi spală culoarea de pe schelet"],
           ans: 1,
           dovada: "Se vede scheletul alb de dedesubt.",
@@ -296,9 +296,9 @@ window.CAIETE.push({
           sursa: "https://coralreef.noaa.gov/digital-corals/visual-media/infographics/water-temp-coral-bleaching-diagram/ https://oceanservice.noaa.gov/facts/coral_bleach.html"
         },
         {
-          text: "Dacă apa se răcește repede la loc, coralul poate prinde alge noi și își revine. Unii corali devin chiar roz sau portocalii aprins. Oamenii de știință cred că așa își fac o cremă de soare.",
+          text: "Dacă apa se răcește repede la loc, coralul poate prinde alge noi și își revine. Unii corali devin chiar roz sau portocaliu aprins. Oamenii de știință cred că așa își fac o cremă de soare.",
           q: "De ce cred oamenii de știință că unii corali devin colorați aprins?",
-          opts: ["Ca să atragă peștii care îi hrănesc", "Ca să se apere de soare, ca printr-o cremă", "Pentru că apa caldă le vopsește scheletul"],
+          opts: ["Ca să atragă peștii care îi hrănesc", "Ca să se apere de soare, la fel ca o cremă", "Pentru că apa caldă le vopsește scheletul"],
           ans: 1,
           dovada: "Oamenii de știință cred că așa își fac o cremă de soare.",
           sursa: "https://oceanservice.noaa.gov/facts/coral_bleach.html https://www.southampton.ac.uk/news/2020/05/colourful-corals.page"
@@ -333,10 +333,10 @@ window.CAIETE.push({
         titlu: "Harta unui loc protejat",
         aiNevoie: ["hârtie", "creioane colorate"],
         pasi: ["Desenează o bucată de mare, cu țărm și câțiva pești.", "Trage o linie punctată în jurul unui loc: aici e aria protejată.", "Scrie lângă ea două reguli, de exemplu: fără pescuit, fără ancore."],
-        ceObservi: "O arie protejată e un loc cu reguli. În rezervația din Florida, pescuitul a fost închis, iar meroul negru a devenit mai numeros și mai mare.",
+        ceObservi: "O arie protejată e un loc cu reguli. În rezervația din Florida, pescuitul a fost oprit, iar meroul negru s-a înmulțit și a crescut mai mare.",
         cuAdult: false
       },
-      joc: {"tip": "sortare", "cerinta": "Din ce ai citit, adevărat sau fals?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🐟", "nume": "În Florida, meroul negru a devenit mai numeros", "cutie": 0}, {"emoji": "📏", "nume": "În Florida, meroul negru a devenit mai mare", "cutie": 0}, {"emoji": "💸", "nume": "Pescarii din zona din Florida au pierdut bani", "cutie": 1}, {"emoji": "🎣", "nume": "În rezervația din Florida s-a pescuit mai departe", "cutie": 1}, {"emoji": "🌺", "nume": "La Hawaii, cercetătorii au găsit semne că tonul iese din rezervație", "cutie": 0}]},
+      joc: {"tip": "sortare", "cerinta": "Din ce ai citit, adevărat sau fals?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🐟", "nume": "În Florida, meroul negru a devenit mai numeros", "cutie": 0}, {"emoji": "📏", "nume": "În Florida, meroul negru a devenit mai mare", "cutie": 0}, {"emoji": "💸", "nume": "Pescarii din acea zonă din Florida au pierdut bani", "cutie": 1}, {"emoji": "🎣", "nume": "În rezervația din Florida s-a pescuit mai departe", "cutie": 1}, {"emoji": "🌺", "nume": "La Hawaii, cercetătorii au găsit semne că tonul iese din rezervație", "cutie": 0}]},
       ceCrezi: {
         q: "Submarinul tău galben se apropie de țărm. Cam câtă mare din toată lumea e trecută oficial ca loc protejat?",
         opts: ["Cam 1 parte din 100", "Cam 10 părți din 100", "Cam 50 de părți din 100"],
@@ -345,32 +345,32 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Un loc din mare poate fi trecut ca arie protejată. NOAA, agenția americană care studiază oceanul, spune că ele ocrotesc locuri importante din ocean. Acolo sunt reguli, ca să fie ocrotit ce trăiește în apă.",
+          text: "Un loc din mare poate fi trecut ca arie protejată. NOAA, agenția americană care studiază oceanul, spune că ariile protejate ocrotesc locuri importante din ocean. Acolo sunt reguli, ca să fie ocrotit ce trăiește în apă.",
           q: "Ce este o arie protejată din mare?",
           opts: ["O parte de mare în care nu are voie nimeni, niciodată", "Un loc important al mării, ocrotit prin reguli", "O zonă în care apa e curățată cu filtre"],
           ans: 1,
-          dovada: "NOAA, agenția americană care studiază oceanul, spune că ele ocrotesc locuri importante din ocean.",
+          dovada: "NOAA, agenția americană care studiază oceanul, spune că ariile protejate ocrotesc locuri importante din ocean.",
           sursa: "https://marineprotectedareas.noaa.gov/"
         },
         {
-          text: "În 2001, în Florida, o bucată de mare a fost închisă pescuitului. Meroul negru, un pește mare de recif, a devenit mai numeros și mai mare. Pescarii din zonă nu au pierdut bani.",
+          text: "În 2001, în Florida, o bucată de mare a fost închisă pescuitului. Meroul negru, un pește mare de recif, s-a înmulțit și a crescut mai mare. Pescarii din zonă nu au pierdut bani.",
           q: "Ce s-a întâmplat cu peștii mari din rezervația din Florida?",
-          opts: ["Au plecat în alte părți ale mării", "Au rămas la fel ca înainte", "Au devenit mai mulți și mai mari"],
+          opts: ["Au plecat în alte părți ale mării", "Au rămas la fel ca înainte", "S-au înmulțit și au crescut mai mari"],
           ans: 2,
-          dovada: "Meroul negru, un pește mare de recif, a devenit mai numeros și mai mare.",
-          vizual: { tip: "imagine", emoji: "🐟📈", text: "în rezervație, peștii mari au devenit mai mulți și mai mari" },
+          dovada: "Meroul negru, un pește mare de recif, s-a înmulțit și a crescut mai mare.",
+          vizual: { tip: "imagine", emoji: "🐟📈", text: "în rezervație, peștii mari s-au înmulțit și au crescut mai mari" },
           sursa: "https://www.noaa.gov/noaa-tortugas-marine-reserve-yields-more-larger-fish"
         },
         {
-          text: "La Hawaii e o rezervație uriașă, unde pescuitul e interzis. Cercetătorii au găsit semne că peștii ton ies din ea, spre locurile unde se pescuiește. Așa și pescarii au de câștigat.",
-          q: "Cum pot câștiga pescarii de la o rezervație unde nu pescuiesc?",
+          text: "La Hawaii e o rezervație uriașă, unde pescuitul e interzis. Cercetătorii au găsit semne că tonii ies din ea, spre locurile unde se pescuiește. Așa și pescarii au de câștigat.",
+          q: "Cum au de câștigat pescarii dintr-o rezervație unde nu pescuiesc?",
           opts: ["Primesc bani de la rezervație, în fiecare an", "Pescuiesc în ea o zi pe săptămână", "Peștii ies din ea și ajung unde se pescuiește"],
           ans: 2,
-          dovada: "Cercetătorii au găsit semne că peștii ton ies din ea, spre locurile unde se pescuiește.",
+          dovada: "Cercetătorii au găsit semne că tonii ies din ea, spre locurile unde se pescuiește.",
           sursa: "https://repository.library.noaa.gov/view/noaa/54071"
         },
         {
-          text: "România are mai multe locuri protejate pe mare. Comisia Europeană numără 8 situri Natura 2000 pentru habitate și unul pentru păsări. Cea mai mare arie protejată marină e partea de mare a Deltei Dunării.",
+          text: "România are mai multe locuri protejate în mare. Comisia Europeană numără 8 situri Natura 2000 pentru habitate și unul pentru păsări. Cea mai mare arie protejată marină e partea de mare a Deltei Dunării.",
           q: "Care e cea mai mare arie protejată marină a României?",
           opts: ["Zona Vama Veche, din sudul litoralului", "Golful din jurul Constanței", "Partea de mare a Deltei Dunării"],
           ans: 2,
@@ -384,7 +384,7 @@ window.CAIETE.push({
           emoji: "🐟",
           nume: "Meroul negru",
           adancime: 30,
-          fapt: "Meroul negru, un pește mare de recif, a devenit mai numeros și mai mare în rezervația Tortugas din Florida, după ce pescuitul a fost oprit.",
+          fapt: "Meroul negru, un pește mare de recif, s-a înmulțit și a crescut mai mare în rezervația Tortugas din Florida, după ce pescuitul a fost oprit.",
           sursa: "https://www.noaa.gov/noaa-tortugas-marine-reserve-yields-more-larger-fish"
         }
       ]
@@ -398,11 +398,11 @@ window.CAIETE.push({
         emoji: "🔍",
         titlu: "Fii biolog o zi",
         aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Alege un animal sau o plantă pe care le vezi de la fereastră sau din casă.", "Privește-l 3 minute, fără să-l atingi.", "Scrie 3 lucruri despre el și desenează-l."],
-        ceObservi: "Un biolog marin studiază viața din mare. Tu ai studiat acum o viață mică, de lângă tine: ai privit atent, ai notat și ai desenat.",
+        pasi: ["Alege un animal sau o plantă din casă ori de la fereastră.", "Privește-l 3 minute, fără să-l atingi.", "Scrie 3 lucruri despre el și desenează-l."],
+        ceObservi: "Un biolog marin studiază viața din mare. Tu ai studiat acum o mică parte din natura de lângă tine: ai privit atent, ai notat și ai desenat.",
         cuAdult: false
       },
-      joc: {"tip": "sortare", "cerinta": "Biolog marin sau altă meserie din explorarea oceanului?", "cutii": ["Biologul marin", "Altă meserie"], "elemente": [{"emoji": "🐙", "nume": "Studiază animalele din adâncuri", "cutie": 0}, {"emoji": "🗣️", "nume": "Vorbește cu cei care hotărăsc regulile pentru mare", "cutie": 0}, {"emoji": "🗺️", "nume": "Face hărți ale fundului", "cutie": 1}, {"emoji": "💻", "nume": "Scrie programe de calculator", "cutie": 1}, {"emoji": "🚢", "nume": "Conduce corabia", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Biolog marin sau altă meserie din explorarea oceanului?", "cutii": ["Biologul marin", "Altă meserie"], "elemente": [{"emoji": "🐙", "nume": "Studiază animalele din adâncuri", "cutie": 0}, {"emoji": "🗣️", "nume": "Vorbește cu cei care hotărăsc regulile pentru mare", "cutie": 0}, {"emoji": "🗺️", "nume": "Face hărți ale fundului", "cutie": 1}, {"emoji": "💻", "nume": "Scrie programe de calculator", "cutie": 1}, {"emoji": "🚢", "nume": "Conduce nava", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău galben a ieșit la suprafață, lângă o barcă de cercetare. Cât crezi că știu oamenii despre ce trăiește în adâncurile oceanului?",
         opts: ["Aproape tot, pentru că au explorat tot fundul", "Încă foarte puțin, sunt multe de aflat", "Tot ce trăiește sub 1.000 de metri, dar nimic mai sus"],
@@ -420,7 +420,7 @@ window.CAIETE.push({
           sursa: "https://purdue.edu/science/careers/what_can_i_do_with_a_major/Career%20Pages/marine-biologist.html https://www.nimrd.ro/"
         },
         {
-          text: "Diva Amon e biolog marin. Ea studiază animalele din adâncuri și cum le schimbă oamenii locurile în care trăiesc. Cea mai adâncă scufundare a ei a fost la cam 2.600 de metri.",
+          text: "Diva Amon e biolog marin. Ea studiază animalele din adâncuri și cum le schimbă oamenii locurile în care trăiesc. Cea mai adâncă scufundare a ei a fost la vreo 2.600 de metri.",
           q: "Ce studiază Diva Amon?",
           opts: ["Planctonul din apa de lângă suprafață", "Animalele din adâncurile oceanului", "Peștii din Marea Neagră"],
           ans: 1,
@@ -437,11 +437,11 @@ window.CAIETE.push({
           sursa: "https://www.nationalgeographic.com/impact/article/diva-amon"
         },
         {
-          text: "NOAA numără 12 feluri de meserii în explorarea oceanului. Unii fac hărți ale fundului, alții fac chimie sau scriu programe de calculator. Alții conduc corabia, desenează sau predau.",
+          text: "NOAA numără 12 feluri de meserii în explorarea oceanului. Unii fac hărți ale fundului, alții sunt chimiști sau scriu programe de calculator. Alții conduc nava, desenează sau predau.",
           q: "Cine mai lucrează în explorarea oceanului, pe lângă biologi?",
           opts: ["Scafandrii care coboară în adâncuri", "Cei care fac hărți sau scriu programe", "Pescarii care ies cu bărcile"],
           ans: 1,
-          dovada: "Alții conduc corabia, desenează sau predau.",
+          dovada: "Alții conduc nava, desenează sau predau.",
           vizual: { tip: "numar", n: 12, emoji: "🧭" },
           sursa: "https://oceanexplorer.noaa.gov/explainers/careers/"
         }
@@ -458,27 +458,27 @@ window.CAIETE.push({
         titlu: "Întrebările unui explorator",
         aiNevoie: ["o foaie", "un creion"],
         pasi: ["Scrie sus pe foaie: Întrebările mele despre mare.", "Scrie 3 întrebări la care nu știi răspunsul.", "Alege una și desenează cum crezi tu că e răspunsul."],
-        ceObservi: "Ai început ca un explorator: curios despre natură. NOAA spune că a rămâne curios e un început bun. Păstrează foaia și vezi peste un an cât ai aflat.",
+        ceObservi: "Ai început ca un explorator: curioasă să afli despre natură. NOAA spune că a rămâne curios e un început bun. Păstrează foaia și vezi peste un an cât ai aflat.",
         cuAdult: false
       },
       joc: {"tip": "ordine", "cerinta": "Drumul spre meseria de biolog marin. Pune pașii în ordine.", "elemente": [{"emoji": "📚", "nume": "Înveți bine la școală și ești curioasă"}, {"emoji": "🎓", "nume": "Faci o facultate de biologie sau despre mare"}, {"emoji": "🔬", "nume": "Mai înveți câțiva ani, ca să faci cercetare"}], "bravo": "Gata. Ai urmat drumul până la cercetător."},
       ceCrezi: {
-        q: "Submarinul tău galben a ajuns în port. Biologa Diva Amon a crescut pe o coastă, în Trinidad și Tobago. Ce crezi că făcea ea când era de vârsta ta?",
-        opts: ["Citea cărți despre submarine în bibliotecă", "Stătea mult la plajă și înota cu mască", "Ajuta oamenii de știință de pe o corabie"],
+        q: "Submarinul tău galben a ajuns în port. Biologa Diva Amon a crescut lângă mare, în Trinidad și Tobago. Ce crezi că făcea ea când era de vârsta ta?",
+        opts: ["Citea cărți despre submarine în bibliotecă", "Stătea mult la plajă și înota cu mască", "Ajuta oamenii de știință de pe o navă"],
         ans: 1,
         explic: "Stătea mult la plajă, înota cu mască și ieșea cu barca."
       },
       bucati: [
         {
-          text: "Poți începe de oriunde. NOAA spune: un început bun e să înveți bine și să fii curios despre natură. Natura e și lângă casa ta, nu doar la mare.",
-          q: "Care e un început bun, spune NOAA?",
-          opts: ["Să locuiești chiar lângă ocean", "Să înveți pe de rost numele tuturor peștilor", "Să înveți bine și să fii curios despre natură"],
+          text: "Poți începe de oriunde. NOAA spune că un început bun e să înveți bine și să fii curioasă. Natura e și lângă casa ta, nu doar la mare.",
+          q: "Ce spune NOAA că e un început bun?",
+          opts: ["Să locuiești chiar lângă ocean", "Să înveți pe de rost numele tuturor peștilor", "Să înveți bine și să fii curioasă"],
           ans: 2,
-          dovada: "un început bun e să înveți bine și să fii curios despre natură",
+          dovada: "un început bun e să înveți bine și să fii curioasă",
           sursa: "https://oceanexplorer.noaa.gov/explainers/careers/"
         },
         {
-          text: "Diva Amon a crescut în Trinidad și Tobago. Ca fetiță, stătea mult pe plajă, înota cu mască și ieșea cu barca. Se uita la apa întunecată și își dorea să vadă ce trăiește în adânc.",
+          text: "Diva Amon a crescut în Trinidad și Tobago. Când era mică, stătea mult pe plajă, înota cu mască și ieșea cu barca. Se uita la apa întunecată și își dorea să vadă ce trăiește în adânc.",
           q: "Ce își dorea Diva când se uita la mare?",
           opts: ["Să prindă cel mai mare pește din mare", "Să vadă ce trăiește în adâncuri", "Să construiască o barcă mare"],
           ans: 1,
@@ -497,7 +497,7 @@ window.CAIETE.push({
         },
         {
           text: "Diva a aflat cât de important e adâncul oceanului. Nu a mai vrut doar să descopere adâncul, ci și să-l apere.",
-          q: "Ce a început să vrea Diva, după ce a aflat cât de important e adâncul?",
+          q: "Ce și-a dorit Diva, după ce a aflat cât de important e adâncul?",
           opts: ["Să se oprească din scufundări pentru totdeauna", "Să se mute într-un oraș departe de mare", "Să ocrotească adâncul, nu doar să-l vadă"],
           ans: 2,
           dovada: "Nu a mai vrut doar să descopere adâncul, ci și să-l apere.",
@@ -515,38 +515,38 @@ window.CAIETE.push({
         emoji: "📝",
         titlu: "Ce folosesc eu o singură dată azi",
         aiNevoie: ["o foaie", "un creion"],
-        pasi: ["Scrie sus pe foaie: Ce folosesc o singură dată azi.", "Fă o liniuță pentru fiecare lucru folosit o singură dată, de exemplu un pahar de plastic.", "Seara, numără liniuțele și scrie numărul mare pe foaie."],
-        ceObservi: "Elevii din lecție fac la fel, dar pe o săptămână. Numărul îi ajută să vadă ce folosesc o singură dată.",
+        pasi: ["Scrie sus pe foaie: Ce folosesc o singură dată azi.", "Fă o liniuță pentru fiecare lucru folosit o singură dată, de exemplu un pahar de plastic.", "Seara, numără liniuțele și scrie numărul cu cifre mari pe foaie."],
+        ceObservi: "Elevii din lecție fac la fel, dar timp de o săptămână. Numărul îi ajută să vadă ce folosesc o singură dată.",
         cuAdult: false
       },
-      joc: {"tip": "sortare", "cerinta": "Singură sau cu clasa?", "cutii": ["Pot face singură", "Fac împreună cu clasa"], "elemente": [{"emoji": "🍴", "nume": "A spune „nu, mulțumesc” tacâmurilor de plastic", "cutie": 0}, {"emoji": "🚰", "nume": "A folosi mereu aceeași sticlă pentru apă", "cutie": 0}, {"emoji": "🍱", "nume": "A folosi mereu aceeași cutie pentru mâncare", "cutie": 0}, {"emoji": "🗒️", "nume": "A nota o săptămână tot ce aruncă clasa", "cutie": 1}, {"emoji": "🗣️", "nume": "A-i îndemna pe colegi să spună „nu, mulțumesc”", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Singură sau cu clasa?", "cutii": ["Pot face singură", "Fac împreună cu clasa"], "elemente": [{"emoji": "🍴", "nume": "Să spun „nu, mulțumesc” tacâmurilor de plastic", "cutie": 0}, {"emoji": "🚰", "nume": "Să folosesc mereu aceeași sticlă pentru apă", "cutie": 0}, {"emoji": "🍱", "nume": "Să folosesc mereu aceeași cutie pentru mâncare", "cutie": 0}, {"emoji": "🗒️", "nume": "Să notăm o săptămână tot ce aruncă clasa", "cutie": 1}, {"emoji": "🗣️", "nume": "Să-i îndemn pe colegi să spună „nu, mulțumesc”", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău galben a ieșit pe plajă. Cine crezi că poate ajuta marea?",
-        opts: ["Oamenii mari, care lucrează pe barci de cercetare", "Și copiii, cu mici obiceiuri de acasă și de la școală", "Cei care locuiesc chiar lângă mare"],
+        opts: ["Oamenii mari, care lucrează pe bărci de cercetare", "Și copiii, cu mici obiceiuri de acasă și de la școală", "Cei care locuiesc chiar lângă mare"],
         ans: 1,
         explic: "Și copiii. Cei de la NOAA dau idei chiar pentru elevi."
       },
       bucati: [
         {
-          text: "NOAA, agenția americană a oceanelor, are patru idei pentru acasă: refuză, refolosește, redu, reciclează. A refuza înseamnă să spui „nu, mulțumesc” la lucrurile folosite o singură dată. Un exemplu sunt tacâmurile de plastic de la mâncarea la pachet.",
-          q: "Ce înseamnă să refuzi, la ideile NOAA?",
+          text: "NOAA, agenția americană a oceanelor, are patru idei pentru acasă: refuză, refolosește, redu, reciclează. Să refuzi înseamnă să spui „nu, mulțumesc” la lucrurile folosite o singură dată. Un exemplu sunt tacâmurile de plastic de la mâncarea la pachet.",
+          q: "Ce înseamnă să refuzi, după ideile NOAA?",
           opts: ["Să nu mai folosești niciun lucru de plastic", "Să spui „nu, mulțumesc” la ce folosești o singură dată", "Să strângi tot plasticul de pe plajă"],
           ans: 1,
-          dovada: "A refuza înseamnă să spui „nu, mulțumesc” la lucrurile folosite o singură dată.",
+          dovada: "Să refuzi înseamnă să spui „nu, mulțumesc” la lucrurile folosite o singură dată.",
           vizual: { tip: "numar", n: 4, emoji: "♻️" },
           sursa: "https://marinedebris.noaa.gov/how-help/home"
         },
         {
-          text: "A refolosi înseamnă să folosești același lucru iar și iar. De exemplu: aceeași sticlă pentru apă, aceeași pungă de cumpărături, aceeași cutie pentru mâncare. NOAA spune că acestea sunt locuri ușoare de început.",
-          q: "Care e un loc ușor de început, spun cei de la NOAA?",
+          text: "Să refolosești înseamnă să folosești același lucru iar și iar. De exemplu: aceeași sticlă pentru apă, aceeași pungă de cumpărături, aceeași cutie pentru mâncare. NOAA spune că de aici e ușor să începi.",
+          q: "Cu ce e ușor să începi, spun cei de la NOAA?",
           opts: ["O sticlă de apă mai mare, ca să bei mai rar", "O pungă de hârtie nouă la fiecare cumpărătură", "O sticlă de apă folosită iar și iar"],
           ans: 2,
-          dovada: "NOAA spune că acestea sunt locuri ușoare de început.",
+          dovada: "NOAA spune că de aici e ușor să începi.",
           vizual: { tip: "imagine", emoji: "🚰🛍️", text: "aceeași sticlă, aceeași pungă, aceeași cutie" },
           sursa: "https://marinedebris.noaa.gov/how-help/home"
         },
         {
-          text: "La școală, elevii pot nota o săptămână tot ce aruncă clasa. Apoi adună totul și caută idei ca să arunce mai puțin. Alții își îndeamnă colegii să spună „nu, mulțumesc” lucrurilor folosite o singură dată.",
+          text: "La școală, elevii pot nota o săptămână tot ce aruncă clasa. Apoi numără tot ce au notat și caută idei ca să arunce mai puțin. Alții își îndeamnă colegii să spună „nu, mulțumesc” lucrurilor folosite o singură dată.",
           q: "Cum află elevii cât gunoi aruncă clasa?",
           opts: ["Notează o săptămână tot ce aruncă", "Cântăresc fiecare pungă de gunoi pe zi", "Strâng gunoiul din tot orașul"],
           ans: 0,
@@ -573,20 +573,20 @@ window.CAIETE.push({
         emoji: "🗺️",
         titlu: "Harta coborârii tale",
         aiNevoie: ["o foaie obișnuită", "creioane colorate"],
-        pasi: ["Ține foaia în picioare, pe lung. Trage 4 linii peste ea, ca să iasă 5 etaje.", "Scrie la fiecare etaj, de sus în jos: luminată, amurgului, întunecată, câmpia adâncă, gropile.", "Desenează în fiecare etaj un animal pe care îl știi."],
+        pasi: ["Ține foaia în picioare. Trage 4 linii peste ea, ca să iasă 5 etaje.", "Scrie la fiecare etaj, de sus în jos: luminată, amurgului, întunecată, câmpia adâncă, gropile.", "Desenează în fiecare etaj un animal pe care îl știi."],
         ceObservi: "Ai făcut harta coborârii. Zona luminată ține până la 200 de metri, iar sub 1.000 de metri nu mai ajunge lumina soarelui.",
         cuAdult: false
       },
-      joc: {"tip": "ordine", "cerinta": "Pune în ordine, de sus în jos, ce ai întâlnit în coborâre.", "elemente": [{"emoji": "🐬", "nume": "Delfinul, lângă suprafață"}, {"emoji": "🐋", "nume": "Cașalotul, în zona amurgului"}, {"emoji": "🪱", "nume": "Viermele Osedax, în zona întunecată"}, {"emoji": "🕳️", "nume": "Groapa Marianelor, în cel mai de jos loc"}], "bravo": "Gata. Ai refăcut coborârea, de la delfin până în cea mai adâncă groapă."},
+      joc: {"tip": "ordine", "cerinta": "Pune în ordine, de sus în jos, ce ai întâlnit în coborâre.", "elemente": [{"emoji": "🐬", "nume": "Delfinul, lângă suprafață"}, {"emoji": "🐋", "nume": "Cașalotul, în zona amurgului"}, {"emoji": "🪱", "nume": "Viermele Osedax, în zona întunecată"}, {"emoji": "🕳️", "nume": "Groapa Marianelor, în locul cel mai adânc"}], "bravo": "Gata. Ai refăcut coborârea, de la delfin până în cea mai adâncă groapă."},
       ceCrezi: {
-        q: "Submarinul tău galben a urcat tot drumul înapoi. Cam câți kilometri ai coborât în cea mai adâncă groapă din ocean?",
+        q: "Submarinul tău galben a urcat înapoi până sus. Cam câți kilometri ai coborât în cea mai adâncă groapă din ocean?",
         opts: ["Cam 1 kilometru", "Cam 5 kilometri", "Cam 11 kilometri"],
         ans: 2,
         explic: "Cam 11 kilometri. Cea mai adâncă groapă din ocean are aproape 11.000 de metri."
       },
       bucati: [
         {
-          text: "Ai urcat toate etajele oceanului. Lângă suprafață ai întâlnit delfini. Zona luminată ține până la 200 de metri. Zona amurgului ține de la 200 la 1.000 de metri. Sub ea nu mai ajunge lumina soarelui.",
+          text: "Ai trecut prin toate etajele oceanului. Lângă suprafață ai întâlnit delfini. Zona luminată ține până la 200 de metri. Zona amurgului ține de la 200 la 1.000 de metri. Sub ea nu mai ajunge lumina soarelui.",
           q: "Care zonă vine imediat sub zona luminată?",
           opts: ["Zona întunecată", "Zona amurgului", "Câmpia adâncă"],
           ans: 1,
@@ -595,16 +595,16 @@ window.CAIETE.push({
           sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean https://oceanexplorer.noaa.gov/facts/light-distributed.html"
         },
         {
-          text: "Zona întunecată ține de la 1.000 la 4.000 de metri. Singura lumină de acolo vine de la animalele care o fac singure. Pe urmă vine câmpia adâncă, până la 6.000 de metri. Mai jos sunt gropile.",
+          text: "Zona întunecată ține de la 1.000 la 4.000 de metri. Singura lumină de acolo vine de la animalele care își fac singure lumină. Pe urmă vine câmpia adâncă, până la 6.000 de metri. Mai jos sunt gropile.",
           q: "De unde vine singura lumină din zona întunecată?",
-          opts: ["De la lumina soarelui, foarte slabă", "De la animalele care o fac singure", "De la vulcanii de pe fund"],
+          opts: ["De la soare, o lumină foarte slabă", "De la animalele care își fac singure lumină", "De la vulcanii de pe fund"],
           ans: 1,
-          dovada: "Singura lumină de acolo vine de la animalele care o fac singure.",
+          dovada: "Singura lumină de acolo vine de la animalele care își fac singure lumină.",
           vizual: { tip: "adancime", metri: 4000 },
           sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean"
         },
         {
-          text: "Cașalotul se scufundă des pe la 600 de metri. Osedax a fost găsit la aproape 2.900 de metri, pe oasele unei balene moarte. Nu are gură. Își bagă rădăcini în oase.",
+          text: "Cașalotul se scufundă des până pe la 600 de metri. Osedax a fost găsit la aproape 2.900 de metri, pe oasele unei balene moarte. Nu are gură. Își bagă rădăcini în oase.",
           q: "Cum își ia hrana viermele Osedax, care nu are gură?",
           opts: ["Prinde pești mici cu rădăcinile", "Își bagă rădăcini în oasele unei balene moarte", "Suge apa cu burta, ca un burete"],
           ans: 1,
@@ -613,8 +613,8 @@ window.CAIETE.push({
           sursa: "https://www.mbari.org/whale-carcass-yields-bone-devouring-worms/ https://www.fisheries.noaa.gov/species/sperm-whale"
         },
         {
-          text: "Cea mai adâncă groapă e Groapa Marianelor, cu aproape 11.000 de metri. Muntele Everest ar încăpea în ea cu totul. La întoarcere ai trecut prin Marea Neagră, unde animalele trăiesc sus, în apa cu oxigen.",
-          q: "Unde trăiesc animalele Mării Negre, față de apa fără oxigen?",
+          text: "Cea mai adâncă groapă e Groapa Marianelor, adâncă de aproape 11.000 de metri. Muntele Everest ar încăpea în ea cu totul. La întoarcere ai trecut prin Marea Neagră, unde animalele trăiesc sus, în apa cu oxigen.",
+          q: "Unde trăiesc animalele din Marea Neagră, față de apa fără oxigen?",
           opts: ["Sub ea, pe fundul întunecat al mării", "Deasupra ei, în apa cu oxigen", "Peste tot, la orice adâncime"],
           ans: 1,
           dovada: "unde animalele trăiesc sus, în apa cu oxigen",
