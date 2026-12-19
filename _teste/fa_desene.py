@@ -87,6 +87,9 @@ def main():
             continue
         im = taie(im, fx, fy, lat, 1).resize((224, 224))
         f = f"l-{idl}.webp"; im.save(os.path.join(OUT, f), quality=74); lista["lectii"][idl] = f; control.append(im)
+        # varianta mare, 4:3, pentru primul ecran de citit al lecțiilor fără film
+        mare = taie(deschide(k), fx, min(max(fy, .35), .6), .9, .75).resize((540, 405))
+        mare.save(os.path.join(OUT, f"m-{idl}.webp"), quality=68); lista.setdefault("mari", {})[idl] = f"m-{idl}.webp"
     for nume, v in ANIMALE.items():
         k, fx, fy, lat = (v, .5, .45, .8) if isinstance(v, str) else v
         im = deschide(k)

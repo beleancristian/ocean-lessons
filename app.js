@@ -377,6 +377,9 @@
       if (o.lec.incearca) pasi.push({ tip: "incearca" });
     }
     L = { o: o, pasi: pasi, i: 0, greseli: 0, inceput: Date.now(), fotoArata: false, recap: [] };
+    // lecția se petrece în zona ei: fundalul e oceanul pictat al zonei, întunecat ca textul să se citească
+    var fz = DES.zone[o.zona.id];
+    lec.style.background = (fz ? "linear-gradient(rgba(3,22,42,.74),rgba(3,22,42,.9)),url(desene/" + fz + ") center/cover," : "") + "linear-gradient(" + o.zona.sus + "," + o.zona.jos + ")";
     lec.classList.add("deschis");
     pas();
   }
@@ -391,12 +394,18 @@
   }
   function inchide() { L = null; lec.classList.remove("deschis"); gol(lec); arata(); }
 
+  // hubloul unei opriri: desenul lecției, sau emoji-ul ei, sau medalia la probă
+  function hublou(o, cls) {
+    var des = o.lec && DES.lectii[o.id];
+    return h("div", { class: "hub " + cls }, des ? poza(des) : h("span", { text: o.tip === "proba" ? "🏅" : (o.lec && o.lec.emoji || "🐟") }));
+  }
   function cadru(continut, jos) {
     gol(lec);
     var total = L.pasi.length + 1;
     lec.appendChild(h("div", { class: "lsus" },
       h("button", { class: "x", "aria-label": "Ieși", text: "✕", onclick: iesi }),
-      h("div", { class: "bara" }, h("i", { style: "width:" + Math.round(100 * L.i / total) + "%" }))));
+      h("div", { class: "bara" }, h("i", { style: "width:" + Math.round(100 * L.i / total) + "%" })),
+      hublou(L.o, "hmic")));
     var corp = h("div", { class: "lcorp" }, continut);
     lec.appendChild(corp);
     var pic = h("div", { class: "lpic" }, jos || null);
@@ -425,7 +434,7 @@
     var p = L.pasi[L.i];
     if (p.tip === "ceCrezi") {
       var c = L.o.lec.ceCrezi, zona = h("div", null);
-      var pic = cadru([h("div", { class: "eticheta", text: "Ce crezi?" }), h("h2", { text: L.o.lec.titlu }),
+      var pic = cadru([hublou(L.o, "hmare"), h("div", { class: "eticheta centru", text: "Ce crezi?" }), h("h2", { class: "centru", text: L.o.lec.titlu }),
         h("div", { class: "intreb", text: c.q }),
         variante(c.q, c.opts, c.ans, function (bun) {
           zona.appendChild(h("div", { class: "raspuns", text: (bun ? "Ai ghicit. " : "Nu chiar. ") + c.explic }));
@@ -439,7 +448,8 @@
       // întâi citește (cu desenul), apoi întrebarea vine fără text: își amintește, nu caută în text
       var bb = p.b;
       cadru([h("div", { class: "eticheta", text: L.o.lec.titlu }),
-        L.i === L.pasi.findIndex(function (x) { return x.tip === "bucata"; }) && videoLectie(L.o.lec) ? filmulet(videoLectie(L.o.lec), "Filmul lecției") : null,
+        L.i === L.pasi.findIndex(function (x) { return x.tip === "bucata"; }) ? (videoLectie(L.o.lec) ? filmulet(videoLectie(L.o.lec), "Filmul lecției")
+          : (DES.mari || {})[L.o.id] ? poza(DES.mari[L.o.id], "tablou") : null) : null,
         desen(bb.vizual), h("div", { class: "text", text: bb.text })],
         h("button", { class: "mare", text: "Am citit, întreabă-mă", onclick: function () { p.citit = true; pas(); } }));
       return;
@@ -562,7 +572,7 @@
     L.fotoArata = true;
     cadru([h("div", { class: "eticheta", text: "Fotografie nouă în catalog" }),
       f.map(function (p) {
-        return h("div", { class: "foto" }, DES.animale[p.nume] ? poza(DES.animale[p.nume], "em-poza") : h("div", { class: "em", text: p.emoji }),
+        return h("div", { class: "foto" + (DES.animale[p.nume] ? " cupoza" : "") }, DES.animale[p.nume] ? poza(DES.animale[p.nume], "em-poza") : h("div", { class: "em", text: p.emoji }),
           h("div", null, h("b", { text: p.nume }), h("small", { text: "📷 " + metri(p.adancime) }), h("p", { text: p.fapt })));
       })], h("button", { class: "mare", text: "Mai departe", onclick: final }));
   }
@@ -620,7 +630,7 @@
   function ecranFinal(s, rand1, rand2) {
     var st = h("div", { class: "stelemari" });
     for (var i = 0; i < 3; i++) st.appendChild(h("span", { class: i < s ? "" : "stinsa", style: "animation-delay:" + (0.25 + i * 0.3) + "s", text: "⭐" }));
-    cadru([h("div", { class: "final" }, h("h2", { text: "Bravo!" }), st, h("p", { text: rand1 }), h("p", { style: "opacity:.85", text: rand2 }))],
+    cadru([h("div", { class: "final" }, hublou(L.o, "hmare"), h("h2", { text: "Bravo!" }), st, h("p", { text: rand1 }), h("p", { style: "opacity:.85", text: rand2 }))],
       h("button", { class: "mare", text: "Înapoi pe drum", onclick: inchide }));
     confetti();
   }
