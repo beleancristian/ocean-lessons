@@ -75,8 +75,14 @@
   .lpic{padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
   .mare{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;background:#ffd24a;color:#0b3a66;box-shadow:0 5px 0 #c99a12}
   .mare.gri{background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
-  .video{border-radius:16px;overflow:hidden;margin-bottom:14px;background:#0b4f86}
-  .video video{display:block;max-height:46vh;max-width:100%;width:auto;margin:0 auto;background:#000}
+  .video-coperta{position:relative;display:block;width:100%;aspect-ratio:4/3;border:4px solid #f6efdf;border-radius:16px;overflow:hidden;padding:0;margin-bottom:14px;background:#000;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+  .video-coperta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .video-coperta .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#ffd24a;color:#0b3a66;font-size:32px;line-height:76px;text-align:center;padding-left:6px;box-shadow:0 5px 0 #c99a12,0 0 0 8px rgba(255,210,74,.35);animation:puls-play 1.8s ease-in-out infinite}
+  @keyframes puls-play{50%{box-shadow:0 5px 0 #c99a12,0 0 0 16px rgba(255,210,74,0)}}
+  .video-coperta .video-et{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;text-align:left;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75))}
+  .film-tot{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center}
+  .film-tot video{width:100%;height:100%;object-fit:contain;background:#000}
+  .film-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:22px;z-index:2}
   .foto{background:#04161d;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;border:2px solid #7dffb7}
   .foto .em{font-size:54px;line-height:1}
   .foto .em-poza{width:96px;height:110px;object-fit:cover;border-radius:12px;flex:none}
@@ -137,14 +143,15 @@
   .d-cant span{font-size:14px;font-weight:700}
   .dip-fundal{align-items:center;overflow:auto;padding:12px}
   .dip{width:100%;max-width:560px}
-  .dip-foaie{background:#fffdf5;color:#0b3a66;border:6px double #1690ba;border-radius:16px;padding:26px 18px;text-align:center}
-  .dip-sus{font-size:28px;letter-spacing:6px;margin-bottom:10px}
-  .dip-titlu{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:12px}
+  .dip-foaie{background:#f6efdf;color:#173a55;border:8px double #c9962f;border-radius:18px;padding:22px 16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dip-sus{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+  .dip-sus .hub{width:40px;height:40px;border-width:3px}
+  .dip-titlu{font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:12px;color:#0b4f86}
   .dip-mic{font-size:14px;opacity:.7}
-  .dip-nume{font-size:30px;font-weight:800;color:#e4572e;margin:6px 0 12px;min-height:38px}
+  .dip-nume{font-family:Titluri,"Segoe UI",sans-serif;font-size:36px;color:#e4572e;margin:6px 0 12px;min-height:42px;border-bottom:2px dashed #c9962f;display:inline-block;padding:0 16px}
   .dip-foaie p{font-size:16px;line-height:1.45;margin-bottom:16px}
   .dip-cifre{display:flex;justify-content:space-around;font-size:12px;margin-bottom:14px}
-  .dip-cifre b{display:block;font-size:20px}
+  .dip-cifre b{display:block;font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:24px}
   .dip-data{font-size:13px;opacity:.7}
   .dip-unelte{background:#fff;border-radius:16px;padding:12px;margin-top:10px}
   .dip-camp{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2px solid #cfe3ee;margin-bottom:10px;font-family:inherit}
@@ -220,11 +227,49 @@
   .fisa.lipsa .chip{filter:blur(5px) brightness(.32) saturate(.2)}
   .fisa.lipsa span.chip{filter:brightness(0) opacity(.45);background:none}
   .fisa .semn{position:absolute;left:0;right:0;top:28%;text-align:center;font-family:Titluri,sans-serif;font-size:50px;color:#a9bcc8}
+  .fisa-tot{position:fixed;inset:0;z-index:45;overflow-y:auto;background:linear-gradient(rgba(3,22,42,.92),rgba(3,22,42,.97)),#03162a;padding:64px 14px calc(24px + env(safe-area-inset-bottom))}
+  .fm-foaie{max-width:560px;margin:0 auto;background:#f6efdf;color:#173a55;border-radius:20px;padding:10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .fm-foaie h3{font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:30px;line-height:1.05;margin:4px 6px 2px}
+  .fm-em{font-size:90px;text-align:center;padding:20px 0;background:linear-gradient(#1690ba,#0b4f86);border-radius:14px;margin-bottom:12px}
+  .fm-adanc{font-size:13px;font-weight:800;color:#3d7a99;margin:0 6px 8px}
+  .fm-fapt{font-size:17px;line-height:1.45;margin:0 6px 14px}
+  .fm-marime{background:#0b4f86;color:#fff;border-radius:14px;padding:12px 10px 10px;margin-bottom:12px}
+  .fm-bare{display:flex;justify-content:space-around;align-items:flex-end;min-height:200px}
+  .fm-foaie .mare.gri{background:#e3d8c0;color:#173a55}
+  .fm-cat{text-align:center;font-weight:700;font-size:15px;margin-top:8px}
+  .fm-rand{display:flex;gap:10px;align-items:flex-start;border-top:2px dashed #d9ccb0;padding:11px 6px}
+  .fm-rand > b{font-size:26px;line-height:1.1;flex:none;width:32px;text-align:center}
+  .fm-rand small{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#3d7a99}
+  .fm-rand p{font-size:17px;line-height:1.4;margin:2px 0 0}
   .fisa-mare{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:14px;margin-bottom:12px}
   .poza{aspect-ratio:1;border-radius:10px;border:0;background:#0f3f45;position:relative;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff}
   .poza small{position:absolute;left:6px;right:6px;bottom:5px;font-size:10px;font-family:Consolas,monospace;color:#d8fbe9;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .poza.lipsa{background:#0a2226;font-size:30px;color:#1d5b4f;cursor:default}
   .poza.lipsa span{filter:brightness(0) opacity(.5)}
+  /* pagina Eu, în stilul oceanului pictat */
+  .pagina.eu{background:linear-gradient(#0b3d5f,#04161d 70%)}
+  .eu-col{position:relative;border-radius:16px;overflow:visible;margin:6px 0 20px 0;border:4px solid #f6efdf;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+  .eu-strat{position:relative;overflow:hidden}
+  .eu-strat:first-child{border-radius:12px 12px 0 0}.eu-strat:nth-child(5){border-radius:0 0 12px 12px}
+  .eu-strat span{position:absolute;right:10px;top:8px;font-size:12px;font-weight:800;text-shadow:0 1px 3px #000}
+  .eu-semn{position:absolute;left:10px;display:flex;align-items:center;gap:8px;transform:translateY(-50%);z-index:2}
+  .eu-semn b{background:#ffd24a;color:#0b3a66;border-radius:12px;padding:4px 10px;font-size:15px;box-shadow:0 3px 0 #c99a12}
+  .eu-cifre{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+  .eu-cifra{background:#f6efdf;color:#173a55;border-radius:16px;padding:12px 14px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+  .eu-cifra i{font-style:normal;font-size:24px}
+  .eu-cifra b{display:block;font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:32px;line-height:1.1}
+  .eu-cifra span{font-size:13px;font-weight:800;color:#3d7a99}
+  .eu-t{font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:22px;margin:22px 0 10px}
+  .eu-zile{display:flex;justify-content:space-between}
+  .eu-zi{text-align:center;font-size:12px;font-weight:800;color:#7fa6b8}
+  .eu-zi .hub{width:40px;height:40px;font-size:18px;margin-bottom:4px;border-width:3px;border-color:#5c6b75;background:#0d2233}
+  .eu-zi.da{color:#ffd36a}.eu-zi.da .hub{border-color:#e8b44c;background:#1690ba}
+  .eu-medalii{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+  .eu-medalie{text-align:center}
+  .eu-medalie .hub{width:74px;height:74px;margin:0 auto 6px;font-size:30px;border-color:#5c6b75;filter:grayscale(.9) brightness(.5)}
+  .eu-medalie.da .hub{border-color:#e8b44c;filter:none}
+  .eu-medalie span{position:relative;z-index:1;font-family:Titluri,sans-serif;color:#fff;text-shadow:0 2px 4px #000}
+  .eu-medalie small{font-size:12px;font-weight:800;color:#9fd6c0}
   .cifre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
   .cifra{background:#0a2a2e;border-radius:14px;padding:14px}
   .cifra b{display:block;font-size:30px}
@@ -253,6 +298,7 @@
 <script src="continut/caiet-6.js"></script>
 <script src="video/lista.js"></script>
 <script src="desene/lista.js"></script>
+<script src="continut/catalog.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

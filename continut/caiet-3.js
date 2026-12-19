@@ -239,7 +239,7 @@ window.CAIETE.push({
           emoji: "🦑",
           nume: "Calmarul colosal",
           adancime: 1000,
-          fapt: "Calmarul colosal are ochi de cam 27 de centimetri. Din 1925 încoace, oamenii au găsit doar nouă calmari mari.",
+          fapt: "Calmarul colosal are ochi cam de 27 de centimetri. Din 1925 încoace, oamenii au găsit doar nouă calmari mari.",
           sursa: "https://www.tepapa.govt.nz/discover-collections/read-watch-play/science/colossal-squid-te-papa/"
         }
       ]
@@ -553,7 +553,7 @@ window.CAIETE.push({
           emoji: "🐍",
           nume: "Peștele-viperă",
           adancime: 1000,
-          fapt: "Peștele-viperă are doi colți atât de lungi că trec de ochi, iar dinții lui fac o cușcă din care hrana nu mai scapă.",
+          fapt: "Peștele-viperă are doi colți atât de lungi, încât trec de ochi, iar dinții lui fac o cușcă din care hrana nu mai scapă.",
           sursa: "https://www.mbari.org/animal/pacific-viperfish/"
         }
       ]

@@ -134,14 +134,14 @@ window.CAIETE.push({
           emoji: "🦈",
           nume: "Pisica de mare",
           adancime: 30,
-          fapt: "Pisica de mare e un pește plat, nu rechin. Își naște puii vii și are pe coadă un spin cu venin, lung de până la 35 de centimetri.",
+          fapt: "Pisica de mare e un pește plat, nu un rechin. Își naște puii vii și are pe coadă un spin cu venin, lung de până la 35 de centimetri.",
           sursa: "https://fishbase.se/summary/2060"
         },
         {
           emoji: "🐠",
           nume: "Vulpea de mare",
           adancime: 30,
-          fapt: "Vulpea de mare își lasă ouăle în capsule tari, cu colțuri. O capsulă are cam 5 până la 9 centimetri.",
+          fapt: "Vulpea de mare își lasă ouăle în capsule tari, cu colțuri. O capsulă are cam între 5 și 9 centimetri.",
           sursa: "https://ciesm.org/marine/programs/skatesandrays/raja-clavata/"
         }
       ]

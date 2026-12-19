@@ -494,7 +494,7 @@ window.CAIETE.push({
           emoji: "🟣",
           nume: "Peștele-melc mov",
           adancime: 7500,
-          fapt: "Peștele-melc mov din Groapa Atacama are cam 9 centimetri și corpul transparent. Doar unul a fost prins.",
+          fapt: "Peștele-melc mov din Groapa Atacama are cam 9 centimetri și corpul transparent. A fost prins doar unul.",
           sursa: "https://www.popsci.com/new-species-snailfish-deep-trenches/"
         }
       ]

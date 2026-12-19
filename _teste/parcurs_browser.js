@@ -37,7 +37,7 @@ const OUT = path.join(__dirname, "capturi");
       document.querySelector('[data-tab=drum]').click(); await wait(150);
       const balon = document.querySelector(".balon");
       const start = balon && balon.querySelector("button");
-      if (!start) { out.push({ stop: balon ? balon.textContent : "fara balon" }); break; }
+      if (!start || /toată coborârea/.test(balon.textContent)) { out.push({ stop: balon ? balon.textContent : "fara balon" }); break; }
       const titlu = balon.firstChild.textContent;
       const zona = (document.querySelector(".sus .pill") || {}).textContent || "";
       start.click(); await wait(120);

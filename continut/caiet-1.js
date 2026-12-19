@@ -254,7 +254,7 @@ window.CAIETE.push({
           emoji: "🐬",
           nume: "Afalin",
           adancime: 10,
-          fapt: "Afalinul e cel mai mare dintre cei trei delfini care trăiesc în Marea Neagră. Poate ajunge la 2,5 metri.",
+          fapt: "Afalinul e cel mai mare dintre cele trei feluri de delfini care trăiesc în Marea Neagră. Poate ajunge la 2,5 metri.",
           sursa: "https://www.greenpeace.org/romania/articol/79747/ghidul-delfinilor-din-marea-neagra-cine-sunt-si-cum-ii-recunosti-pe-locuitorii-de-sub-valuri/"
         },
         {
@@ -519,7 +519,7 @@ window.CAIETE.push({
           emoji: "🐢",
           nume: "Broasca țestoasă verde",
           adancime: 10,
-          fapt: "Broasca țestoasă verde pune în jur de 110 ouă într-un cuib, cât mingile de ping-pong. Face un cuib nou la fiecare două săptămâni.",
+          fapt: "Broasca țestoasă verde depune într-un cuib în jur de 110 ouă, fiecare cât o minge de ping-pong. Face un cuib nou la fiecare două săptămâni.",
           sursa: "https://www.fisheries.noaa.gov/species/green-turtle"
         }
       ]

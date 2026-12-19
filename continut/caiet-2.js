@@ -47,16 +47,16 @@ window.CAIETE.push({
           sursa: "https://manoa.hawaii.edu/exploringourfluidearth/physical/ocean-depths/light-ocean https://oceanexplorer.noaa.gov/facts/red-color.html"
         },
         {
-          text: "Un animal roșu trimite înapoi spre ochii tăi lumina roșie, ca o oglindă. De aceea îl vezi roșu. Jos nu mai e lumină roșie. Animalul nu are ce să trimită înapoi și arată negru.",
-          q: "De ce arată negru un animal roșu din zona amurgului?",
+          text: "Un animal roșu trimite înapoi spre ochii tăi lumina roșie, ca o oglindă. De aceea îl vezi roșu. Jos nu mai e lumină roșie. Animalul nu are ce să trimită înapoi și pare negru.",
+          q: "De ce pare negru un animal roșu din zona amurgului?",
           opts: ["Nu are lumină roșie de trimis înapoi", "Apa îi face pielea neagră", "Își schimbă singur culoarea, să se ascundă"],
           ans: 0,
-          dovada: "Animalul nu are ce să trimită înapoi și arată negru.",
-          vizual: { tip: "imagine", emoji: "🦀⬛", text: "roșu fără lumină roșie arată negru" },
+          dovada: "Animalul nu are ce să trimită înapoi și pare negru.",
+          vizual: { tip: "imagine", emoji: "🦀⬛", text: "roșu fără lumină roșie pare negru" },
           sursa: "https://oceanexplorer.noaa.gov/facts/red-color.html"
         },
         {
-          text: "Multe animale din zona amurgului sunt roșii. Un crab roșu arată negru și se pierde în întuneric. Așa e greu de văzut, și pentru vânători, și pentru hrana lui.",
+          text: "Multe animale din zona amurgului sunt roșii. Un crab roșu pare negru și se pierde în întuneric. Așa e greu de văzut, și pentru vânători, și pentru hrana lui.",
           q: "De ce le ajută roșul pe animalele din zona amurgului?",
           opts: ["Se ascund bine în întuneric", "Strălucesc roșu și atrag hrana", "Se văd mai bine între ele"],
           ans: 0,
@@ -69,7 +69,7 @@ window.CAIETE.push({
           emoji: "🦀",
           nume: "Crab roșu",
           adancime: 400,
-          fapt: "Crabul roșu arată negru în zona amurgului, pentru că acolo nu mai ajunge lumină roșie.",
+          fapt: "Crabul roșu pare negru în zona amurgului, pentru că acolo nu mai ajunge lumină roșie.",
           sursa: "https://www.fisheries.noaa.gov/science-blog/critters-twilight-zone"
         }
       ]
@@ -150,7 +150,7 @@ window.CAIETE.push({
           emoji: "🦑",
           nume: "Calmar uriaș",
           adancime: 700,
-          fapt: "Calmarul uriaș are ochi de cam 25 de centimetri, cât o farfurie. Unul a fost filmat viu în adânc, cam la 700 de metri.",
+          fapt: "Calmarul uriaș are ochi cam de 25 de centimetri, cât o farfurie. Unul a fost filmat viu în adânc, cam la 700 de metri.",
           sursa: "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid https://www.scientificamerican.com/article/live-giant-squid-filmed-in-deep-ocean/"
         }
       ]
@@ -507,7 +507,7 @@ window.CAIETE.push({
           sursa: "https://www.nationalgeographic.com/science/article/octopuses-and-squids-can-switch-camouflage-mode-to-stay-invisible-in-the-twilight-zone"
         },
         {
-          text: "Calmarul-sticlă trăiește între 200 și 1.000 de metri. Corpul lui e aproape tot transparent. Ochii lui se văd cel mai bine.",
+          text: "Calmarul-sticlă trăiește între 200 și 1.000 de metri. Corpul lui e aproape complet transparent. Ochii lui se văd cel mai bine.",
           q: "Ce se vede cel mai bine la calmarul-sticlă?",
           opts: ["Ochii lui", "Brațele lui", "Burta lui"],
           ans: 0,
@@ -538,7 +538,7 @@ window.CAIETE.push({
           emoji: "🫧",
           nume: "Calmar-sticlă",
           adancime: 600,
-          fapt: "Calmarul-sticlă e aproape tot transparent. Ochii lui se văd, dar luminițele de sub ei le ascund umbra.",
+          fapt: "Calmarul-sticlă e aproape complet transparent. Ochii lui se văd, dar luminițele de sub ei le ascund umbra.",
           sursa: "https://www.nationalgeographic.com/science/article/this-squid-has-glowing-eyeshadow-that-acts-like-an-invisibility-cloak"
         }
       ]
@@ -583,7 +583,7 @@ window.CAIETE.push({
           sursa: "https://www.fisheries.noaa.gov/species/sperm-whale"
         },
         {
-          text: "Cașalotul face pocnete, cele mai puternice sunete făcute de un animal. Ele lovesc prada și se întorc, ca un ecou. Cu cât ecoul vine mai târziu, cu atât prada e mai departe.",
+          text: "Cașalotul scoate pocnete, cele mai puternice sunete făcute de un animal. Ele lovesc prada și se întorc, ca un ecou. Cu cât ecoul vine mai târziu, cu atât prada e mai departe.",
           q: "Cum află cașalotul cât de departe e prada?",
           opts: ["După cât de târziu se întoarce ecoul", "După mirosul apei din jur", "După lumina pe care o face prada"],
           ans: 0,
@@ -606,7 +606,7 @@ window.CAIETE.push({
           emoji: "🐋",
           nume: "Cașalot",
           adancime: 600,
-          fapt: "Cașalotul coboară de obicei cam 600 de metri și face pocnete, cele mai puternice sunete făcute de un animal.",
+          fapt: "Cașalotul coboară de obicei cam 600 de metri și scoate pocnete, cele mai puternice sunete făcute de un animal.",
           sursa: "https://www.fisheries.noaa.gov/species/sperm-whale https://www.fisheries.noaa.gov/science-blog/diving-deep-sperm-whale-clicks"
         }
       ]
