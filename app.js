@@ -202,7 +202,8 @@
   }
 
   // ---------- ecrane ----------
-  var ecran = document.getElementById("ecran"), tab = sessionStorage.getItem("bm-tab") || "acasa";
+  // la fiecare încărcare pagina pornește de la „Acasă” (Cristian, 19 dec 2026)
+  var ecran = document.getElementById("ecran"), tab = "acasa";
   document.querySelectorAll("#menu button").forEach(function (b) {
     b.addEventListener("click", function () { tab = b.dataset.tab; sessionStorage.setItem("bm-tab", tab); arata(); });
   });
