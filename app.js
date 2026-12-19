@@ -38,6 +38,9 @@
   // desenele din video-uri (desene/lista.js); fără desen rămâne emoji-ul din caiet
   var DES = window.DESENE || { zone: {}, lectii: {}, animale: {} };
   function poza(f, cls) { return f ? h("img", { src: "desene/" + f, alt: "", loading: "lazy", class: cls || "" }) : null; }
+  // ?rapid=1: doar pentru testul automat - pauzele puse pentru copil (1,3 s după răspuns) devin scurte
+  var RAPID = /[?&]rapid=1/.test(location.search);
+  function pauza(ms) { return RAPID ? 40 : ms; }
   // sunetele: făcute în browser (Web Audio), fără fișiere. Se opresc din pagina „Eu” (bm-sunet = "nu").
   var AC = null;
   function sunet(tip) {
@@ -530,7 +533,7 @@
       variante(b.q, b.opts, b.ans, function (bun) {
         if (p.tip === "recap") {
           L.recap.push({ t: "r-" + p.qid, s: bun ? 3 : 1, d: Date.now() });
-          if (bun) { mesaj.appendChild(h("div", { class: "raspuns", text: "Bravo, ai ținut minte." })); setTimeout(function () { if (L) { L.i++; pas(); } }, 1300); }
+          if (bun) { mesaj.appendChild(h("div", { class: "raspuns", text: "Bravo, ai ținut minte." })); setTimeout(function () { if (L) { L.i++; pas(); } }, pauza(1300)); }
           else {
             mesaj.appendChild(h("div", { class: "raspuns", text: "Îți amintești acum? „" + b.dovada + "”" }));
             pic2.appendChild(h("button", { class: "mare", text: "Mai departe", onclick: function () { L.i++; pas(); } }));
@@ -539,7 +542,7 @@
         }
         if (bun) {
           mesaj.appendChild(h("div", { class: "raspuns", text: "Corect." }));
-          setTimeout(function () { if (L) { L.i++; pas(); } }, 1300);
+          setTimeout(function () { if (L) { L.i++; pas(); } }, pauza(1300));
         } else {
           if (p.tip !== "repeta") { L.greseli++; if (!p.proba) L.pasi.push({ tip: "repeta", b: b }); }
           if (p.proba) L.greseliProba = (L.greseliProba || 0) + 1;
@@ -555,7 +558,7 @@
   function joc(j) {
     var gresitAici = false, gata = function () {
       if (gresitAici) L.greseli++;
-      setTimeout(function () { if (L) { L.i++; pas(); } }, 1400);
+      setTimeout(function () { if (L) { L.i++; pas(); } }, pauza(1400));
     };
     var cap = [h("div", { class: "eticheta", text: "Joc" }), h("h2", { text: j.cerinta })];
     if (j.tip === "ordine" || j.tip === "lant") {
@@ -594,7 +597,7 @@
           var b = h("button", { class: "j-cutie", text: c });
           b.addEventListener("click", function () {
             [].forEach.call(cutii.children, function (x) { x.disabled = true; });
-            if (ci === e.cutie) { b.classList.add("bun"); sunet("bun"); n++; setTimeout(urmatorul, 700); }
+            if (ci === e.cutie) { b.classList.add("bun"); sunet("bun"); n++; setTimeout(urmatorul, pauza(700)); }
             else {
               gresitAici = true; b.classList.add("gresit"); sunet("gresit"); cutii.children[e.cutie].classList.add("bun");
               zona.appendChild(h("button", { class: "mare", style: "margin-top:12px", text: "Mai departe", onclick: function () { n++; urmatorul(); } }));

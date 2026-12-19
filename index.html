@@ -210,13 +210,24 @@
   .final h2{font-size:40px}
   .final .hub.hmare{animation:sare .6s both}
 
+  /* tabletă și calculator: pagina rămâne o coloană de 760 px; pe laterale se vede oceanul pictat, estompat */
+  .grila{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .tablou,.video-coperta,.foto.cupoza{max-width:520px;margin-left:auto;margin-right:auto}
+  .tablou,.video-coperta{max-height:40vh}
+  @media (min-width:600px){.pagina.eu .eu-cifre{grid-template-columns:repeat(4,1fr)}.pagina.eu .eu-medalii{grid-template-columns:repeat(6,1fr)}.pagina.eu .eu-medalie .hub{width:64px;height:64px}}
+  @media (min-width:780px){
+    body::before{content:"";position:fixed;inset:-30px;background:url(desene/z-z2.webp) center/cover;filter:blur(14px) brightness(.38);z-index:-1}
+    #app,#lec{box-shadow:0 0 60px rgba(0,0,0,.6)}
+    #app{background:#020b22}
+  }
+
   /* catalog și eu */
   .pagina{padding:18px 16px 30px;min-height:100%;background:#04161d;font-family:"Segoe UI",system-ui,sans-serif}
   .pagina h1{font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin-bottom:4px}
   .pagina .sub{color:#9fd6c0;font-size:15px;margin-bottom:16px}
   .cat-bara{height:10px;border-radius:6px;background:rgba(255,255,255,.14);margin:-6px 0 18px;overflow:hidden}
   .cat-bara i{display:block;height:100%;background:#ffd24a;border-radius:6px}
-  .grila{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
+  .grila{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px}
   /* catalog: fiecare animal găsit e o fișă cu desenul lui; cele negăsite stau estompate, cu semnul întrebării */
   .fisa{position:relative;border:0;background:#f6efdf;color:#123;border-radius:14px;padding:6px 6px 9px;text-align:left;box-shadow:0 6px 14px rgba(0,0,0,.45);font-family:inherit}
   .fisa .chip{display:block;width:100%;aspect-ratio:320/368;object-fit:cover;border-radius:9px;background:linear-gradient(#1690ba,#0b4f86)}

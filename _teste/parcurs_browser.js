@@ -5,6 +5,9 @@
 const path = require("path"), fs = require("fs");
 const { chromium } = require(path.join(process.env.APPDATA, "npm", "node_modules", "playwright"));
 const PORT = process.argv[2] || "8796";
+// „scurt”: doar prima lecție din fiecare zonă și cele 6 probe (restul lecțiilor sunt trecute ca făcute), pentru schimbări de aspect.
+// Fără „scurt”: tot drumul, pentru schimbări la lecții. În ambele, pagina merge cu ?rapid=1 (fără pauzele puse pentru copil).
+const SCURT = process.argv.includes("scurt");
 const OUT = path.join(__dirname, "capturi");
 
 (async () => {
@@ -16,14 +19,17 @@ const OUT = path.join(__dirname, "capturi");
   page.on("console", m => { if (m.type() === "error") erori.push("console: " + m.text()); });
   let n = 0;
   await page.exposeFunction("poza", async nume => { n++; await page.screenshot({ path: path.join(OUT, String(n).padStart(3, "0") + "-" + nume + ".png") }); });
-  await page.goto(`http://127.0.0.1:${PORT}/`);
-  await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await page.goto(`http://127.0.0.1:${PORT}/?rapid=1`);
+  await page.evaluate(scurt => {
+    localStorage.clear(); sessionStorage.clear();
+    if (scurt) localStorage.setItem("bm-rez-v1", JSON.stringify([].concat.apply([], window.CAIETE.map(c => c.lectii.slice(1).map(l => ({ t: l.id, s: 3, d: Date.now() }))))));
+  }, SCURT);
   await page.reload();
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(OUT, "000-drum-start.png") });
 
   const raport = await page.evaluate(async () => {
-    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const wait = ms => new Promise(r => setTimeout(r, Math.max(10, ms * 0.1)));
     const out = [], vazut = {};
     const bun = new Map(), jocuri = {};
     window.CAIETE.forEach(c => c.lectii.forEach(l => {
