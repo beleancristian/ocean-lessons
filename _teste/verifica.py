@@ -119,7 +119,7 @@ def main():
                 variante(loc, x.get("opts", []), x.get("ans"), lung)
                 vizual(loc, x.get("vizual"))
             joc(L, l.get("joc"))
-            incearca(L, l.get("incearca"))
+            # „Încearcă și tu” scos pe 19 dec 2026 (Cristian: „extrem de degeaba ... scoate-le. pe toate.”)
             imagini = sum(1 for x in b if (x.get("vizual") or {}).get("tip") == "imagine")
             altele = sum(1 for x in b if x.get("vizual") and x["vizual"].get("tip") != "imagine")
             if altele < 1 or imagini > 2: erori.append(f"{L}: cel puțin un desen care compară (mărime, adâncime, număr, lanț, cântar) și cel mult 2 de tip imagine")

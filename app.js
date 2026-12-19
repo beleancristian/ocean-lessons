@@ -436,7 +436,6 @@
       if (o.lec.ceCrezi) pasi.push({ tip: "ceCrezi" });
       o.lec.bucati.forEach(function (b) { pasi.push({ tip: "bucata", b: b }); });
       if (o.lec.joc) pasi.push({ tip: "joc" });
-      if (o.lec.incearca) pasi.push({ tip: "incearca" });
     }
     L = { o: o, pasi: pasi, i: 0, greseli: 0, inceput: Date.now(), fotoArata: false, recap: [] };
     // lecția se petrece în zona ei: fundalul e oceanul pictat al zonei, întunecat ca textul să se citească

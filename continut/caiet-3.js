@@ -10,14 +10,6 @@ window.CAIETE.push({
       id: "z3-01",
       titlu: "Aici nu ajunge deloc lumina soarelui",
       emoji: "🌑",
-      incearca: {
-        emoji: "🙈",
-        titlu: "Întunericul din palme",
-        aiNevoie: ["mâinile tale"],
-        pasi: ["Stai pe un scaun, într-o cameră luminată.", "Acoperă-ți ochii ușor cu palmele, fără să apeși pe ei, și numără până la 5.", "Ia mâinile de la ochi și uită-te în jur."],
-        ceObservi: "Cu palmele pe ochi nu vezi nimic. Așa e jos, sub 1.000 de metri: lumina soarelui nu mai ajunge deloc. Singura lumină o fac animalele.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "sortare", "cerinta": "Unde mai ajunge lumina soarelui?", "cutii": ["Ajunge puțină lumină", "Întuneric tot timpul"], "elemente": [{"emoji": "🌆", "nume": "Zona amurgului", "cutie": 0}, {"emoji": "🌑", "nume": "Zona întunecată", "cutie": 1}, {"emoji": "🔦", "nume": "La 2.000 de metri", "cutie": 1}, {"emoji": "🌅", "nume": "La 500 de metri", "cutie": 0}, {"emoji": "🕳️", "nume": "Fundul celei mai adânci gropi", "cutie": 1}]},
       ceCrezi: {
@@ -61,14 +53,6 @@ window.CAIETE.push({
       id: "z3-02",
       titlu: "Animale care își fac singure lumina",
       emoji: "✨",
-      incearca: {
-        emoji: "🖍️",
-        titlu: "Lumini în întuneric",
-        aiNevoie: ["hârtie neagră sau albastru închis", "un creion galben sau alb"],
-        pasi: ["Desenează pe hârtia închisă la culoare un pește cu creionul galben sau alb, doar cu linii subțiri.", "Adaugă câteva puncte mari pe burta lui, tot cu creionul galben sau alb.", "Uită-te la desen de la depărtare."],
-        ceObservi: "Pe hârtia închisă la culoare se văd mai ales punctele de lumină. În zona întunecată, multe animale își fac singure lumina și se văd așa.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "sortare", "cerinta": "De unde vine lumina?", "cutii": ["De la soare", "O fac animalele"], "elemente": [{"emoji": "🏖️", "nume": "Lumina de pe plajă", "cutie": 0}, {"emoji": "🌑", "nume": "Lumina de la 2.000 de metri adâncime", "cutie": 1}, {"emoji": "🐟", "nume": "Lumina unui animal din adânc, cu care atrage hrană", "cutie": 1}, {"emoji": "🦠", "nume": "Lumina unor bacterii din adânc", "cutie": 1}, {"emoji": "🌤️", "nume": "Lumina de la suprafața mării", "cutie": 0}]},
       ceCrezi: {
@@ -112,14 +96,6 @@ window.CAIETE.push({
       id: "z3-03",
       titlu: "Peștele-pescar și „undița” lui care luminează",
       emoji: "🎣",
-      incearca: {
-        emoji: "🧵",
-        titlu: "Fă-ți un pește-pescar",
-        aiNevoie: ["un pai sau o lingură de lemn", "un fir de ață", "hârtie galbenă", "bandă adezivă"],
-        pasi: ["Rupe un cerc mic din hârtia galbenă și leagă-l de capătul unui fir de ață.", "Lipește celălalt capăt al aței cu bandă adezivă de un pai sau de o lingură de lemn.", "Ține capătul paiului pe frunte, ca să atârne cercul în fața ta."],
-        ceObservi: "Așa arată peștele-pescar: un fir lung pe frunte și o lumină care atârnă în fața gurii. Peștii mici vin spre lumină, iar el așteaptă.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "ordine", "cerinta": "Cum prinde peștele-pescar hrana? Pune pașii în ordine.", "elemente": [{"emoji": "🦠", "nume": "Bacteriile din undiță fac lumină"}, {"emoji": "🎣", "nume": "Peștele-pescar stă nemișcat"}, {"emoji": "🐟", "nume": "Un pește mic vine spre lumină"}, {"emoji": "🦷", "nume": "Peștele-pescar îl prinde cu gura mare"}], "bravo": "Gata. Peștele-pescar nu aleargă după hrană, o așteaptă."},
       ceCrezi: {
@@ -180,14 +156,6 @@ window.CAIETE.push({
       id: "z3-04",
       titlu: "Calmarul colosal și ochii lui uriași",
       emoji: "🦑",
-      incearca: {
-        emoji: "📏",
-        titlu: "Cât de mare e un ochi de calmar",
-        aiNevoie: ["o riglă de 30 de centimetri", "o minge de fotbal, dacă ai"],
-        pasi: ["Pune degetul mare la 0 pe riglă și arătătorul la 27 de centimetri.", "Lasă rigla jos și ține degetele depărtate la fel.", "Ține degetele în fața ta, cu brațul întins, ca să vezi cât de mare e ochiul."],
-        ceObservi: "Între degete vezi cât de mare e ochiul unui calmar colosal viu, cam cât o minge de fotbal. Dacă ai o minge, ține-o lângă degete și compară.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals despre calmarul colosal?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "👁️", "nume": "Ochiul lui e cam cât o minge de fotbal", "cutie": 0}, {"emoji": "☀️", "nume": "Stă la suprafață, în soare", "cutie": 1}, {"emoji": "🔭", "nume": "Din 1925 încoace, oamenii au găsit doar nouă calmari colosali mari", "cutie": 0}, {"emoji": "🌑", "nume": "Punctul negru din ochiul lui lasă să intre multă lumină", "cutie": 0}, {"emoji": "🙈", "nume": "Nu are ochi", "cutie": 1}]},
       ceCrezi: {
@@ -248,14 +216,6 @@ window.CAIETE.push({
       id: "z3-05",
       titlu: "Apa e rece toată ziua, tot anul",
       emoji: "🧊",
-      incearca: {
-        emoji: "🥛",
-        titlu: "Cât de rece e în adânc",
-        aiNevoie: ["două pahare de plastic", "o sticlă cu apă din frigider", "apă de la robinet"],
-        pasi: ["Umple un pahar de plastic cu apă din sticla care stă în frigider.", "Ține paharul strâns în palme și numără până la 10.", "Umple alt pahar cu apă de la robinet, ține-l în palme și compară."],
-        ceObservi: "Apa din frigider are cam 4 grade. Tot atât de rece e apa din zona întunecată, în fiecare zi din an.",
-        cuAdult: false
-      },
       adancime: 2000,
       joc: {"tip": "sortare", "cerinta": "Cam 4 grade sau mult mai caldă?", "cutii": ["Cam 4 grade", "Mult mai caldă"], "elemente": [{"emoji": "🌑", "nume": "Apa din zona întunecată, vara", "cutie": 0}, {"emoji": "🌑", "nume": "Apa din zona întunecată, iarna", "cutie": 0}, {"emoji": "🧊", "nume": "Aerul din frigider", "cutie": 0}, {"emoji": "🔥", "nume": "Apa de la suprafață, într-o mare foarte caldă din Asia", "cutie": 1}]},
       ceCrezi: {
@@ -299,14 +259,6 @@ window.CAIETE.push({
       id: "z3-06",
       titlu: "„Zăpada marină”: hrana care cade de sus",
       emoji: "❄️",
-      incearca: {
-        emoji: "📄",
-        titlu: "Fulgi care cad încet",
-        aiNevoie: ["hârtie", "o masă"],
-        pasi: ["Rupe hârtia în 20 de bucățele mici, cât unghia.", "Stai în picioare lângă masă și dă-le drumul din mână.", "Uită-te cum coboară."],
-        ceObservi: "Bucățelele cad încet și se rotesc. Zăpada marină cade la fel, dar mult mai mult timp: unii fulgi cad săptămâni întregi până ajung pe fund.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "ordine", "cerinta": "Drumul zăpezii marine. Pune pașii în ordine.", "elemente": [{"emoji": "🐟", "nume": "Plante și animale mor în apa de sus"}, {"emoji": "❄️", "nume": "Resturile devin fulgi de zăpadă marină"}, {"emoji": "⏳", "nume": "Fulgii cad săptămâni întregi"}, {"emoji": "🦐", "nume": "Animalele din adânc îi prind sau îi adună"}], "bravo": "Gata. Zăpada marină aduce hrană în întunericul de jos."},
       ceCrezi: {
@@ -359,14 +311,6 @@ window.CAIETE.push({
       id: "z3-07",
       titlu: "Guri mari și stomacuri care se întind: anghila-pelican",
       emoji: "🐟",
-      incearca: {
-        emoji: "🧦",
-        titlu: "Stomac care se întinde",
-        aiNevoie: ["un ciorap lung", "o minge de tenis sau o portocală"],
-        pasi: ["Ține ciorapul de margine, cu ambele mâini.", "Bagă încet în ciorap mingea de tenis sau portocala.", "Uită-te cum se întinde ciorapul."],
-        ceObservi: "Ciorapul se întinde ca să încapă mingea. Gâtul și stomacul anghilei-pelican se lărgesc la fel, ca să încapă hrană multă.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals despre anghila-pelican?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🥅", "nume": "Își umflă gura ca o plasă", "cutie": 0}, {"emoji": "👀", "nume": "Are ochi foarte mari", "cutie": 1}, {"emoji": "💡", "nume": "Are o lumină la vârful cozii", "cutie": 0}, {"emoji": "🎈", "nume": "Stomacul i se poate lărgi", "cutie": 0}, {"emoji": "☀️", "nume": "Trăiește lângă suprafață, în soare", "cutie": 1}]},
       ceCrezi: {
@@ -427,14 +371,6 @@ window.CAIETE.push({
       id: "z3-08",
       titlu: "Când o balenă moare și cade pe fund, hrănește animale ani întregi",
       emoji: "🐋",
-      incearca: {
-        emoji: "🦴",
-        titlu: "Balena care dispare, dar nu toată",
-        aiNevoie: ["hârtie", "creioane colorate"],
-        pasi: ["Desenează o balenă mare, întinsă pe fundul mării.", "Desenează încă o dată balena, dar numai oasele ei.", "Desenează animale mici în jurul oaselor."],
-        ceObservi: "Animalele mănâncă mai întâi carnea, în câteva luni. Oasele rămân și hrănesc animale mici ani întregi, chiar zeci de ani.",
-        cuAdult: false
-      },
       adancime: 2891,
       joc: {"tip": "ordine", "cerinta": "Ce se întâmplă cu o balenă moartă? Pune pașii în ordine.", "elemente": [{"emoji": "🐋", "nume": "Balena moare și coboară spre fund"}, {"emoji": "🦀", "nume": "Animalele mănâncă carnea în câteva luni"}, {"emoji": "🦴", "nume": "Rămân doar oasele"}, {"emoji": "🪱", "nume": "Oasele hrănesc animale ani de zile"}], "bravo": "Gata. O balenă hrănește animale din adânc ani întregi."},
       ceCrezi: {
@@ -495,14 +431,6 @@ window.CAIETE.push({
       id: "z3-09",
       titlu: "Peștele-viperă",
       emoji: "🐍",
-      incearca: {
-        emoji: "🖐️",
-        titlu: "Dinți care fac o cușcă",
-        aiNevoie: ["mâinile tale", "o bucățică de hârtie"],
-        pasi: ["Pune bucățica de hârtie pe masă, în fața ta.", "Lasă degetele de la ambele mâini în jos, depărtate, ca niște dinți.", "Apropie mâinile peste hârtie, ca să faci o cușcă."],
-        ceObservi: "Degetele tale fac o cușcă în jurul hârtiei. Dinții peștelui-viperă fac la fel în jurul peștelui prins: nu mai are pe unde să scape.",
-        cuAdult: false
-      },
       adancime: 1000,
       joc: {"tip": "sortare", "cerinta": "Are peștele-viperă așa ceva?", "cutii": ["Are", "Nu are"], "elemente": [{"emoji": "🦷", "nume": "Colți lungi, care trec de ochi", "cutie": 0}, {"emoji": "💡", "nume": "Lumini slabe pe burtă", "cutie": 0}, {"emoji": "👁️", "nume": "Ochi cât o minge de fotbal", "cutie": 1}, {"emoji": "🪡", "nume": "Dinți subțiri, ca niște ace", "cutie": 0}, {"emoji": "🪽", "nume": "Aripi, ca o pasăre", "cutie": 1}]},
       ceCrezi: {
@@ -562,14 +490,6 @@ window.CAIETE.push({
       id: "z3-10",
       titlu: "Cum vânezi pe întuneric",
       emoji: "🔦",
-      incearca: {
-        emoji: "🤚",
-        titlu: "Simte mișcarea fără să vezi",
-        aiNevoie: ["o masă", "o radieră"],
-        pasi: ["Ține o radieră în mâna dreaptă, deasupra capătului mesei, departe de tine.", "Pune palma stângă pe masă și închide ochii.", "Dă drumul radierei pe masă și simte cu palma."],
-        ceObservi: "Poți simți mișcarea chiar și cu ochii închiși. Peștii din zona întunecată simt la fel mișcările apei și află așa că hrana e aproape.",
-        cuAdult: false
-      },
       adancime: 1500,
       joc: {"tip": "sortare", "cerinta": "Cum își găsește hrana?", "cutii": ["Cu lumină", "Simte mișcările apei"], "elemente": [{"emoji": "🎣", "nume": "Peștele-pescar", "cutie": 0}, {"emoji": "🐟", "nume": "Peștele-balenă", "cutie": 1}, {"emoji": "🐟", "nume": "Anghila-pelican", "cutie": 0}, {"emoji": "🦷", "nume": "Peștele-colț", "cutie": 1}]},
       ceCrezi: {

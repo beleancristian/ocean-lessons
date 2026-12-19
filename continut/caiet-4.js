@@ -10,14 +10,6 @@ window.CAIETE.push({
       id: "z4-01",
       titlu: "Fundul oceanului: mâl, frig și întuneric",
       emoji: "🏜️",
-      incearca: {
-        emoji: "🥛",
-        titlu: "Cât de rece e jos",
-        aiNevoie: ["un pahar", "apă rece din frigider"],
-        pasi: ["Toarnă apă rece din frigider într-un pahar.", "Ține paharul în mâini cât numeri până la 10.", "Gândește-te: pe fundul oceanului apa e la fel de rece sau mai rece."],
-        ceObservi: "Apa din frigider îți răcește mâinile. Pe fundul oceanului apa are sub 4 grade, aproape ca gheața. Animalele de acolo trăiesc tot timpul în frig.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Câmpia adâncă: așa e sau nu e așa?", "cutii": ["Așa e", "Nu e așa"], "elemente": [{"emoji": "🛣️", "nume": "Fundul e foarte plat", "cutie": 0}, {"emoji": "🟫", "nume": "E acoperită cu mâl", "cutie": 0}, {"emoji": "🧊", "nume": "Apa e aproape înghețată", "cutie": 0}, {"emoji": "❄️", "nume": "Hrana cade de sus", "cutie": 0}, {"emoji": "☀️", "nume": "Ajunge lumină de la soare", "cutie": 1}, {"emoji": "🌱", "nume": "Hrana crește din plante de pe fund", "cutie": 1}]},
       ceCrezi: {
@@ -70,14 +62,6 @@ window.CAIETE.push({
       id: "z4-02",
       titlu: "Castraveții de mare",
       emoji: "🥒",
-      incearca: {
-        emoji: "📏",
-        titlu: "Un castravete-porc în mărime naturală",
-        aiNevoie: ["o riglă", "hârtie", "un creion"],
-        pasi: ["Cu rigla, desenează pe hârtie o linie de 17 centimetri.", "Desenează în jurul liniei un corp moale, ca un cârnat gros.", "Desenează dedesubt picioare lungi, ca niște catalige, groase și rotunjite la capăt."],
-        ceObservi: "Cel mai mare castravete-porc are 17 centimetri, mai mult de jumătate de riglă. Stă pe picioare lungi, umflate cu apă, deasupra mâlului moale.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre castraveții de mare?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🐛", "nume": "Sunt animale, nu legume", "cutie": 0}, {"emoji": "🦔", "nume": "Au țepi ca ariciul de mare", "cutie": 1}, {"emoji": "🟫", "nume": "Mănâncă mâl", "cutie": 0}, {"emoji": "🥒", "nume": "Castravetele-porc are 1,5 metri", "cutie": 1}, {"emoji": "🌊", "nume": "Unul înoată des", "cutie": 0}]},
       ceCrezi: {
@@ -138,14 +122,6 @@ window.CAIETE.push({
       id: "z4-03",
       titlu: "Peștele-trepied",
       emoji: "🐟",
-      incearca: {
-        emoji: "🔺",
-        titlu: "Desenează un pește-trepied",
-        aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Desenează un pește mic, cu botul ridicat.", "Desenează sub el trei linii lungi: două de sub burtă și una de la coadă.", "Desenează o săgeată care vine spre botul lui: curentul."],
-        ceObservi: "Peștele-trepied stă pe trei fire lungi, ca un aparat foto pe trepied. Stă cu fața spre curent și așteaptă să-i vină hrana.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Ce face peștele-trepied și ce nu face?", "cutii": ["Face", "Nu face"], "elemente": [{"emoji": "🔺", "nume": "Stă pe fire lungi din aripioare", "cutie": 0}, {"emoji": "🌀", "nume": "Stă cu fața spre curent", "cutie": 0}, {"emoji": "⏳", "nume": "Așteaptă hrana pe loc", "cutie": 0}, {"emoji": "🏃", "nume": "Aleargă pe fund după pradă", "cutie": 1}, {"emoji": "💡", "nume": "Face lumină cu picioarele", "cutie": 1}]},
       ceCrezi: {
@@ -205,14 +181,6 @@ window.CAIETE.push({
       id: "z4-04",
       titlu: "Caracatița Dumbo",
       emoji: "🐙",
-      incearca: {
-        emoji: "👂",
-        titlu: "Aripioare ca ale lui Dumbo",
-        aiNevoie: ["mâinile tale"],
-        pasi: ["Stai în picioare și ține mâinile îndoite lângă urechi.", "Mișcă palmele încet în sus și în jos, de 10 ori, ca două aripioare.", "Închide ochii și imaginează-ți că plutești în apă."],
-        ceObservi: "Caracatița Dumbo are aripioare mari deasupra ochilor, ca niște urechi. Ea înoată mai ales bătând din ele, nu aruncând un jet de apă.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Caracatița Dumbo: așa e sau nu e așa?", "cutii": ["Așa e", "Nu e așa"], "elemente": [{"emoji": "👂", "nume": "Are aripioare chiar deasupra ochilor", "cutie": 0}, {"emoji": "🪽", "nume": "Înoată mai ales bătând din aripioare", "cutie": 0}, {"emoji": "📏", "nume": "Cele mai multe au 20-30 de centimetri", "cutie": 0}, {"emoji": "🖋️", "nume": "Aruncă cerneală când e în pericol", "cutie": 1}, {"emoji": "🦷", "nume": "Își taie prada cu un cioc tare", "cutie": 1}]},
       ceCrezi: {
@@ -273,14 +241,6 @@ window.CAIETE.push({
       id: "z4-05",
       titlu: "Păianjenii de mare",
       emoji: "🕷️",
-      incearca: {
-        emoji: "🕸️",
-        titlu: "Picioare mai lungi decât corpul",
-        aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Desenează în mijlocul foii un corp mic, cât o monedă.", "Desenează opt picioare lungi și subțiri, patru de fiecare parte.", "Desenează câteva puncte luminoase pe picioare, nu pe corp."],
-        ceObservi: "Păianjenul de mare uriaș are picioare foarte lungi, mult mai lungi decât corpul. La unele feluri, lumina vine doar din picioare.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Păianjenul de mare uriaș: adevărat sau fals?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🦵", "nume": "Are opt picioare lungi", "cutie": 0}, {"emoji": "🥤", "nume": "Mănâncă cu o trompă, ca un pai", "cutie": 0}, {"emoji": "🕸️", "nume": "Țese o plasă ca să prindă hrana", "cutie": 1}, {"emoji": "✨", "nume": "La unii, lumina vine din picioare", "cutie": 0}, {"emoji": "🫁", "nume": "Respiră cu plămâni, ca noi", "cutie": 1}, {"emoji": "🌬️", "nume": "Ia oxigen prin pielea corpului", "cutie": 0}]},
       ceCrezi: {
@@ -341,14 +301,6 @@ window.CAIETE.push({
       id: "z4-06",
       titlu: "Fum negru pe fundul oceanului",
       emoji: "♨️",
-      incearca: {
-        emoji: "🎨",
-        titlu: "Desenează un izvor cald",
-        aiNevoie: ["hârtie", "un creion albastru", "un creion roșu"],
-        pasi: ["Desenează fundul oceanului, cu o crăpătură în el.", "Cu albastru, desenează săgeți: apa rece care intră în crăpătură.", "Cu roșu, desenează săgeți: apa încălzită care iese afară."],
-        ceObservi: "Desenul tău arată cum se face un izvor cald: apa rece intră, se încălzește lângă piatra topită și iese. Apa lui poate trece de 370 de grade.",
-        cuAdult: false
-      },
       adancime: 5000,
       joc: {"tip": "ordine", "cerinta": "Cum se face un izvor cald de pe fund? Pune pașii în ordine.", "elemente": [{"emoji": "💧", "nume": "Apa rece intră prin crăpăturile de pe fund"}, {"emoji": "🌋", "nume": "Magma încălzește apa"}, {"emoji": "♨️", "nume": "Apa caldă țâșnește înapoi în ocean"}], "bravo": "Gata. Așa se face un izvor cald: apa intră, se încălzește și iese."},
       ceCrezi: {
@@ -401,14 +353,6 @@ window.CAIETE.push({
       id: "z4-07",
       titlu: "Viermii tubulari care trăiesc lângă izvoare",
       emoji: "🪱",
-      incearca: {
-        emoji: "📐",
-        titlu: "Cât de înalt e un vierme tubular",
-        aiNevoie: ["o riglă de 30 de centimetri", "un perete liber"],
-        pasi: ["Pune rigla pe podea, lipită de un perete.", "Mut-o de 6 ori, cap la cap, de-a lungul peretelui.", "Ridică-te lângă capătul rândului: viermele tubular uriaș e mai înalt decât tine."],
-        ceObservi: "Șase rigle una după alta fac cam 1,8 metri. Un vierme tubular uriaș poate fi atât de înalt, mai mult decât tine, stând într-un tub lipit de fund.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Ce are viermele tubular uriaș?", "cutii": ["Are", "Nu are"], "elemente": [{"emoji": "🔴", "nume": "Un smoc roșu în vârf", "cutie": 0}, {"emoji": "🦠", "nume": "Bacterii în corp", "cutie": 0}, {"emoji": "👄", "nume": "Gură", "cutie": 1}, {"emoji": "🫃", "nume": "Stomac", "cutie": 1}, {"emoji": "🏠", "nume": "Un tub în care stă", "cutie": 0}]},
       ceCrezi: {
@@ -461,14 +405,6 @@ window.CAIETE.push({
       id: "z4-08",
       titlu: "Hrană făcută fără soare",
       emoji: "🧪",
-      incearca: {
-        emoji: "🗒️",
-        titlu: "Două feluri de hrană",
-        aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Împarte foaia în două cu o linie. Scrie sus: „din lumină” și „din substanțe”.", "În stânga desenează soarele și o plantă mică.", "În dreapta desenează un izvor cald și o bacterie."],
-        ceObservi: "Plantele mici își fac hrana din lumină. Bacteriile din izvoare și-o fac din substanțe, fără soare.",
-        cuAdult: false
-      },
       adancime: 5000,
       joc: {"tip": "sortare", "cerinta": "Hrană făcută din lumină sau din substanțe?", "cutii": ["Din lumina soarelui", "Din substanțe din apă"], "elemente": [{"emoji": "🌱", "nume": "Plantele mici din plancton", "cutie": 0}, {"emoji": "🦠", "nume": "Bacteriile din izvoarele calde", "cutie": 1}, {"emoji": "🪱", "nume": "Bacteriile din corpul viermelui", "cutie": 1}]},
       ceCrezi: {
@@ -520,14 +456,6 @@ window.CAIETE.push({
       id: "z4-09",
       titlu: "Cum desenăm harta fundului, pe întuneric",
       emoji: "🔊",
-      incearca: {
-        emoji: "👏",
-        titlu: "Cum răsună sunetul",
-        aiNevoie: ["o cameră cu perne sau haine moi", "un hol sau o cameră goală", "palmele tale"],
-        pasi: ["Stai într-o cameră plină de perne și haine moi. Bate o singură dată din palme.", "Mergi pe un hol gol, cu pereți goi. Bate o singură dată din palme.", "Ascultă și compară: unde se aude sunetul mai mult timp?"],
-        ceObservi: "Pe holul gol sunetul se lovește de pereții tari și se întoarce, așa că răsună mai mult. Perdelele, pernele și hainele îl înghit. Sonarul unei nave folosește sunetul care se întoarce.",
-        cuAdult: false
-      },
       adancime: 4000,
       joc: {"tip": "ordine", "cerinta": "Cum află o navă cât de adânc e fundul? Pune pașii în ordine.", "elemente": [{"emoji": "🚢", "nume": "Nava trimite un sunet în apă"}, {"emoji": "🌊", "nume": "Sunetul lovește fundul"}, {"emoji": "👂", "nume": "Ecoul se întoarce la navă"}, {"emoji": "🖥️", "nume": "Calculatorul măsoară cât a durat drumul"}], "bravo": "Gata. Cu cât durează mai mult drumul, cu atât fundul e mai adânc."},
       ceCrezi: {
@@ -580,14 +508,6 @@ window.CAIETE.push({
       id: "z4-10",
       titlu: "Cine pe cine mănâncă, fără soare",
       emoji: "🔗",
-      incearca: {
-        emoji: "🔗",
-        titlu: "Cele două drumuri ale hranei",
-        aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Desenează pe foaie două rânduri, fiecare cu trei căsuțe.", "Primul rând: resturi care cad de sus, mâl, castravete-porc. Leagă-le cu săgeți.", "Al doilea rând: substanțe din izvor, bacterii, vierme tubular. Leagă-le cu săgeți."],
-        ceObservi: "În câmpia adâncă, hrana vine pe două drumuri: de sus și din izvoare. Doar pe al doilea nu apare deloc soarele.",
-        cuAdult: false
-      },
       adancime: 5000,
       joc: {"tip": "lant", "cerinta": "Pune în ordine drumul hranei, de la început până la vierme.", "elemente": [{"emoji": "🌋", "nume": "substanțe din izvor"}, {"emoji": "🦠", "nume": "bacterii"}, {"emoji": "🪱", "nume": "vierme tubular"}], "bravo": "Gata. Substanțele din izvor ajung la bacterii, iar bacteriile îl hrănesc pe vierme."},
       ceCrezi: {

@@ -11,14 +11,6 @@ window.CAIETE.push({
       titlu: "Marea Neagră și ce ascunde jos",
       emoji: "🌊",
       adancime: 150,
-      incearca: {
-        emoji: "🥛",
-        titlu: "Straturi care nu se amestecă",
-        aiNevoie: ["un pahar de plastic transparent", "apă de la robinet", "o lingură de ulei", "un șervețel"],
-        pasi: ["Umple paharul până la jumătate cu apă, împreună cu un adult.", "Toarnă deasupra o lingură de ulei și amestecă cu lingura.", "Lasă paharul pe masă și privește 10 secunde. Adună uleiul cu șervețelul, nu-l vărsa în chiuvetă."],
-        ceObservi: "Uleiul urcă singur deasupra, pentru că e mai ușor decât apa. Și în Marea Neagră apa mai puțin sărată, mai ușoară, stă deasupra apei sărate.",
-        cuAdult: true
-      },
       joc: {"tip": "sortare", "cerinta": "Apă cu oxigen sau fără oxigen?", "cutii": ["Are oxigen", "Fără oxigen"], "elemente": [{"emoji": "🏖️", "nume": "Apa de lângă plajă, unde e mică", "cutie": 0}, {"emoji": "🌊", "nume": "Apa de la 50 de metri adâncime", "cutie": 0}, {"emoji": "🕳️", "nume": "Apa de la 300 de metri adâncime", "cutie": 1}, {"emoji": "🚢", "nume": "Apa unde stă corabia veche, la peste 2 kilometri", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău galben a ieșit din groapă și urcă spre casă, prin Marea Neagră. Ce crezi că au găsit cercetătorii pe fundul ei, la peste 2 kilometri adâncime?",
@@ -71,14 +63,6 @@ window.CAIETE.push({
       titlu: "Pe fundul Mării Negre",
       emoji: "🐟",
       adancime: 30,
-      incearca: {
-        emoji: "🎨",
-        titlu: "Desenează un calcan",
-        aiNevoie: ["hârtie", "creioane colorate"],
-        pasi: ["Desenează un oval mare și plat, ca un pește văzut de sus.", "Desenează amândoi ochii pe partea de sus, aproape unul de altul.", "Colorează-l ca nisipul și adaugă puncte mici, ca să se ascundă."],
-        ceObservi: "Calcanul adult stă pe fund cu amândoi ochii sus. Culoarea lui seamănă cu fundul pe care stă, așa că abia se vede.",
-        cuAdult: false
-      },
       joc: {"tip": "sortare", "cerinta": "Calcan sau pisica de mare?", "cutii": ["Calcanul", "Pisica de mare"], "elemente": [{"emoji": "👀", "nume": "Când e adult, are amândoi ochii pe partea de sus", "cutie": 0}, {"emoji": "🐣", "nume": "Se naște cu un ochi pe fiecare parte", "cutie": 0}, {"emoji": "🏖️", "nume": "Culoarea lui seamănă cu fundul", "cutie": 0}, {"emoji": "🍼", "nume": "Își naște puii vii", "cutie": 1}, {"emoji": "☠️", "nume": "Are pe coadă un spin cu venin", "cutie": 1}]},
       ceCrezi: {
         q: "Am ieșit din apa fără oxigen și trecem pe lângă fundul mării. Care pește crezi că stă culcat pe nisip, ca o clătită?",
@@ -151,14 +135,6 @@ window.CAIETE.push({
       titlu: "Plasticul din ocean",
       emoji: "🧴",
       adancime: 0,
-      incearca: {
-        emoji: "🏠",
-        titlu: "Câte lucruri de plastic sunt în camera ta",
-        aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Alege o cameră, de exemplu camera ta.", "Numără lucrurile de plastic pe care le vezi: jucării, sticle, pungi.", "Scrie pe hârtie câte sunt și încercuiește-le pe cele folosite o singură dată."],
-        ceObservi: "Plasticul e peste tot în casă. Cel care ajunge pe jos poate pleca, cu ploaia și vântul, spre râuri și spre mare.",
-        cuAdult: false
-      },
       joc: {"tip": "ordine", "cerinta": "Cum ajunge un pahar de plastic în mare? Pune pașii în ordine.", "elemente": [{"emoji": "🥤", "nume": "Un pahar de plastic ajunge pe jos"}, {"emoji": "🌧️", "nume": "Ploaia și vântul îl duc în râu"}, {"emoji": "🏞️", "nume": "Râul îl duce în mare"}, {"emoji": "🧩", "nume": "În mare se sparge în bucăți tot mai mici"}], "bravo": "Gata. Ai urmărit drumul plasticului de pe jos până în mare."},
       ceCrezi: {
         q: "Am urcat aproape de suprafață și farul submarinului tău găsește o sticlă de plastic. Ce crezi că se întâmplă cu o sticlă care plutește mult timp în mare?",
@@ -210,14 +186,6 @@ window.CAIETE.push({
       titlu: "Pescuitul și cât pește rămâne",
       emoji: "🎣",
       adancime: 100,
-      incearca: {
-        emoji: "🫘",
-        titlu: "Numără ca un cercetător",
-        aiNevoie: ["un castron", "fasole sau paste mici", "o lingură"],
-        pasi: ["Pune în castron o mână mare de fasole, fără să numeri boabele.", "Ia o lingură plină de fasole și numără boabele din ea.", "Repetă de trei ori și compară cele trei numere."],
-        ceObservi: "Numerele ies apropiate. Din câteva linguri poți ghici cam câtă fasole e în tot castronul. Peștii din mare sunt prea mulți ca să-i numeri pe toți.",
-        cuAdult: false
-      },
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre pești?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🌍", "nume": "Din 100 de grupuri de pești din lume, cam 65 sunt pescuite cu măsură", "cutie": 0}, {"emoji": "🌊", "nume": "În Marea Neagră și în Mediterană, toate grupurile sunt pescuite cu măsură", "cutie": 1}, {"emoji": "📈", "nume": "Din 2013, în Marea Neagră și în Mediterană s-a pescuit mai puțin", "cutie": 0}, {"emoji": "🐟", "nume": "Calcanul nu a fost niciodată pescuit prea mult", "cutie": 1}, {"emoji": "🗓️", "nume": "Pescuitul calcanului se oprește câteva luni, când își depune ouăle", "cutie": 0}]},
       ceCrezi: {
         q: "Submarinul tău galben trece pe sub niște bărci de pescuit. Într-o mare unde s-au prins prea mulți pești, ce crezi că îi ajută să se înmulțească la loc?",
@@ -261,14 +229,6 @@ window.CAIETE.push({
       titlu: "Coralii și apa caldă",
       emoji: "🪸",
       adancime: 10,
-      incearca: {
-        emoji: "🎨",
-        titlu: "Coralul care își pierde culoarea",
-        aiNevoie: ["hârtie", "creioane colorate", "o radieră"],
-        pasi: ["Desenează ușor, fără să apeși, un coral cu creioane în culori vii.", "Adaugă puncte mici verzi pe el. Ele sunt algele din coral.", "Șterge cu radiera punctele verzi și o parte din culoare."],
-        ceObservi: "Coralul tău a rămas aproape alb, ca un coral albit. Algele dau coralului culoarea și hrana. Fără ele, el e palid, dar poate fi încă viu.",
-        cuAdult: false
-      },
       joc: {"tip": "ordine", "cerinta": "Cum se albește un coral? Pune pașii în ordine.", "elemente": [{"emoji": "🪸", "nume": "Coralul trăiește cu alge în el și are culoare"}, {"emoji": "🌡️", "nume": "Apa se încălzește prea mult"}, {"emoji": "💨", "nume": "Coralul își dă afară algele"}, {"emoji": "🤍", "nume": "Pielea devine transparentă și se vede scheletul alb"}], "bravo": "Gata. Ai urmărit cum un coral colorat se albește."},
       ceCrezi: {
         q: "Submarinul tău galben a ajuns la un recif de corali. Vedem un coral alb ca hârtia. Crezi că e mort?",
@@ -328,14 +288,6 @@ window.CAIETE.push({
       titlu: "Locuri din mare cu reguli",
       emoji: "🛟",
       adancime: 20,
-      incearca: {
-        emoji: "🗺️",
-        titlu: "Harta unui loc protejat",
-        aiNevoie: ["hârtie", "creioane colorate"],
-        pasi: ["Desenează o bucată de mare, cu țărm și câțiva pești.", "Trage o linie punctată în jurul unui loc: aici e aria protejată.", "Scrie lângă ea două reguli, de exemplu: fără pescuit, fără ancore."],
-        ceObservi: "O arie protejată e un loc cu reguli. În rezervația din Florida, pescuitul a fost oprit, iar meroul negru s-a înmulțit și a crescut mai mare.",
-        cuAdult: false
-      },
       joc: {"tip": "sortare", "cerinta": "Din ce ai citit, adevărat sau fals?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🐟", "nume": "În Florida, meroul negru a devenit mai numeros", "cutie": 0}, {"emoji": "📏", "nume": "În Florida, meroul negru a devenit mai mare", "cutie": 0}, {"emoji": "💸", "nume": "Pescarii din acea zonă din Florida au pierdut bani", "cutie": 1}, {"emoji": "🎣", "nume": "În rezervația din Florida s-a pescuit mai departe", "cutie": 1}, {"emoji": "🌺", "nume": "La Hawaii, cercetătorii au găsit semne că tonul iese din rezervație", "cutie": 0}]},
       ceCrezi: {
         q: "Submarinul tău galben se apropie de țărm. Cam câtă mare din toată lumea e trecută oficial ca loc protejat?",
@@ -394,14 +346,6 @@ window.CAIETE.push({
       titlu: "Ce face, de fapt, un biolog marin",
       emoji: "🔬",
       adancime: 0,
-      incearca: {
-        emoji: "🔍",
-        titlu: "Fii biolog o zi",
-        aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Alege un animal sau o plantă din casă ori de la fereastră.", "Privește-l 3 minute, fără să-l atingi.", "Scrie 3 lucruri despre el și desenează-l."],
-        ceObservi: "Un biolog marin studiază viața din mare. Tu ai studiat acum o mică parte din natura de lângă tine: ai privit atent, ai notat și ai desenat.",
-        cuAdult: false
-      },
       joc: {"tip": "sortare", "cerinta": "Biolog marin sau altă meserie din explorarea oceanului?", "cutii": ["Biologul marin", "Altă meserie"], "elemente": [{"emoji": "🐙", "nume": "Studiază animalele din adâncuri", "cutie": 0}, {"emoji": "🗣️", "nume": "Vorbește cu cei care hotărăsc regulile pentru mare", "cutie": 0}, {"emoji": "🗺️", "nume": "Face hărți ale fundului", "cutie": 1}, {"emoji": "💻", "nume": "Scrie programe de calculator", "cutie": 1}, {"emoji": "🚢", "nume": "Conduce nava", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău galben a ieșit la suprafață, lângă o barcă de cercetare. Cât crezi că știu oamenii despre ce trăiește în adâncurile oceanului?",
@@ -453,14 +397,6 @@ window.CAIETE.push({
       titlu: "Trebuie să locuiești lângă mare?",
       emoji: "🎓",
       adancime: 0,
-      incearca: {
-        emoji: "📓",
-        titlu: "Întrebările unui explorator",
-        aiNevoie: ["o foaie", "un creion"],
-        pasi: ["Scrie sus pe foaie: Întrebările mele despre mare.", "Scrie 3 întrebări la care nu știi răspunsul.", "Alege una și desenează cum crezi tu că e răspunsul."],
-        ceObservi: "Ai început ca un explorator: curioasă să afli despre natură. NOAA spune că a rămâne curios e un început bun. Păstrează foaia și vezi peste un an cât ai aflat.",
-        cuAdult: false
-      },
       joc: {"tip": "ordine", "cerinta": "Drumul spre meseria de biolog marin. Pune pașii în ordine.", "elemente": [{"emoji": "📚", "nume": "Înveți bine la școală și ești curioasă"}, {"emoji": "🎓", "nume": "Faci o facultate de biologie sau despre mare"}, {"emoji": "🔬", "nume": "Mai înveți câțiva ani, ca să faci cercetare"}], "bravo": "Gata. Ai urmat drumul până la cercetător."},
       ceCrezi: {
         q: "Submarinul tău galben a ajuns în port. Biologa Diva Amon a crescut lângă mare, în Trinidad și Tobago. Ce crezi că făcea ea când era de vârsta ta?",
@@ -511,14 +447,6 @@ window.CAIETE.push({
       titlu: "Mici obiceiuri pentru mare",
       emoji: "🙋",
       adancime: 0,
-      incearca: {
-        emoji: "📝",
-        titlu: "Ce folosesc eu o singură dată azi",
-        aiNevoie: ["o foaie", "un creion"],
-        pasi: ["Scrie sus pe foaie: Ce folosesc o singură dată azi.", "Fă o liniuță pentru fiecare lucru folosit o singură dată, de exemplu un pahar de plastic.", "Seara, numără liniuțele și scrie numărul cu cifre mari pe foaie."],
-        ceObservi: "Elevii din lecție fac la fel, dar timp de o săptămână. Numărul îi ajută să vadă ce folosesc o singură dată.",
-        cuAdult: false
-      },
       joc: {"tip": "sortare", "cerinta": "Singură sau cu clasa?", "cutii": ["Pot face singură", "Fac împreună cu clasa"], "elemente": [{"emoji": "🍴", "nume": "Să spun „nu, mulțumesc” tacâmurilor de plastic", "cutie": 0}, {"emoji": "🚰", "nume": "Să folosesc mereu aceeași sticlă pentru apă", "cutie": 0}, {"emoji": "🍱", "nume": "Să folosesc mereu aceeași cutie pentru mâncare", "cutie": 0}, {"emoji": "🗒️", "nume": "Să notăm o săptămână tot ce aruncă clasa", "cutie": 1}, {"emoji": "🗣️", "nume": "Să-i îndemn pe colegi să spună „nu, mulțumesc”", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău galben a ieșit pe plajă. Cine crezi că poate ajuta marea?",
@@ -569,14 +497,6 @@ window.CAIETE.push({
       titlu: "Toată coborârea, de sus până jos și înapoi",
       emoji: "🔁",
       adancime: 0,
-      incearca: {
-        emoji: "🗺️",
-        titlu: "Harta coborârii tale",
-        aiNevoie: ["o foaie obișnuită", "creioane colorate"],
-        pasi: ["Ține foaia în picioare. Trage 4 linii peste ea, ca să iasă 5 etaje.", "Scrie la fiecare etaj, de sus în jos: luminată, amurgului, întunecată, câmpia adâncă, gropile.", "Desenează în fiecare etaj un animal pe care îl știi."],
-        ceObservi: "Ai făcut harta coborârii. Zona luminată ține până la 200 de metri, iar sub 1.000 de metri nu mai ajunge lumina soarelui.",
-        cuAdult: false
-      },
       joc: {"tip": "ordine", "cerinta": "Pune în ordine, de sus în jos, ce ai întâlnit în coborâre.", "elemente": [{"emoji": "🐬", "nume": "Delfinul, lângă suprafață"}, {"emoji": "🐋", "nume": "Cașalotul, în zona amurgului"}, {"emoji": "🪱", "nume": "Viermele Osedax, în zona întunecată"}, {"emoji": "🕳️", "nume": "Groapa Marianelor, în locul cel mai adânc"}], "bravo": "Gata. Ai refăcut coborârea, de la delfin până în cea mai adâncă groapă."},
       ceCrezi: {
         q: "Submarinul tău galben a urcat înapoi până sus. Cam câți kilometri ai coborât în cea mai adâncă groapă din ocean?",

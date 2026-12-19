@@ -10,14 +10,6 @@ window.CAIETE.push({
       id: "z5-01",
       titlu: "Groapa Marianelor: locul cel mai adânc",
       emoji: "🕳️",
-      incearca: {
-        emoji: "📏",
-        titlu: "O groapă de 11 centimetri",
-        aiNevoie: ["o foaie", "o riglă", "un creion"],
-        pasi: ["Desenează pe foaie o linie dreaptă de 11 centimetri, de sus în jos.", "Scrie sus „suprafața apei” și jos „fundul gropii”.", "Fiecare centimetru e un kilometru. Coboară cu degetul pe linie, câte un centimetru pe rând."],
-        ceObservi: "Ai coborât 11 centimetri, adică aproape 11 kilometri adevărați. Atât de adâncă e Groapa Marianelor. Un kilometru are 1.000 de metri.",
-        cuAdult: false
-      },
       adancime: 10900,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre Groapa Marianelor?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🌊", "nume": "E în Oceanul Pacific", "cutie": 0}, {"emoji": "📏", "nume": "Are doar 2.500 de metri adâncime", "cutie": 1}, {"emoji": "⛵", "nume": "Prima măsurătoare e din anul 1875", "cutie": 0}, {"emoji": "👥", "nume": "Mii de oameni au ajuns în Challenger Deep", "cutie": 1}, {"emoji": "🕳️", "nume": "Măsurătorile de azi dau aproape 11 kilometri", "cutie": 0}], "bravo": "Gata. Acum știi cum e făcută cea mai adâncă groapă."},
       ceCrezi: {
@@ -70,14 +62,6 @@ window.CAIETE.push({
       id: "z5-02",
       titlu: "Apa care apasă",
       emoji: "🫸",
-      incearca: {
-        emoji: "📚",
-        titlu: "Cărțile care apasă",
-        aiNevoie: ["3 cărți ușoare", "o masă"],
-        pasi: ["Pune palma pe masă, cu degetele întinse.", "Pune pe ea o carte ușoară și simte cât apasă.", "Adaugă încă două cărți, una câte una, și simte din nou."],
-        ceObservi: "Cu cât sunt mai multe cărți deasupra, cu atât apasă mai tare. În adânc, deasupra ta e foarte multă apă, și apasă și ea foarte tare.",
-        cuAdult: false
-      },
       adancime: 10900,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre apăsarea din adânc?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "⚖️", "nume": "Jos apasă de peste 1.000 de ori mai tare decât sus", "cutie": 0}, {"emoji": "🌊", "nume": "Apa apasă la fel, și sus, și jos", "cutie": 1}, {"emoji": "🐟", "nume": "Peștele-melc are un balon cu aer în corp", "cutie": 1}, {"emoji": "🫸", "nume": "Presiunea arată cât de tare te apasă apa", "cutie": 0}, {"emoji": "🚗", "nume": "Jos, apa apasă cu peste o tonă pe un pătrățel cât unghia degetului mic", "cutie": 0}], "bravo": "Gata. Acum știi ce simte un submarin la 11 kilometri adâncime."},
       ceCrezi: {
@@ -121,14 +105,6 @@ window.CAIETE.push({
       id: "z5-03",
       titlu: "Un pește din întunericul gropilor",
       emoji: "🐟",
-      incearca: {
-        emoji: "🍼",
-        titlu: "Sticla cu aer și sticla cu apă",
-        aiNevoie: ["două sticle de plastic cu dop", "apă de la robinet"],
-        pasi: ["Închide bine o sticlă goală. Strânge-o ușor cu o mână.", "Umple a doua sticlă cu apă până sus și închide-o bine.", "Strânge-o și pe ea la fel de ușor. Care se strânge mai mult?"],
-        ceObservi: "Sticla cu aer se strânge puțin, cea cu apă aproape deloc. Peștele-melc nu are balon cu aer în corp, și de aceea presiunea îl strânge mai puțin.",
-        cuAdult: false
-      },
       adancime: 8300,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre peștele-melc?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🫧", "nume": "Corpul lui e moale ca jeleul", "cutie": 0}, {"emoji": "🐟", "nume": "Are solzi tari pe piele", "cutie": 1}, {"emoji": "🧲", "nume": "Își trage hrana în gură, ca un aspirator", "cutie": 0}, {"emoji": "📏", "nume": "A fost filmat la 8.336 de metri", "cutie": 0}, {"emoji": "👀", "nume": "Are ochi foarte mari", "cutie": 1}], "bravo": "Gata. Ai recunoscut peștele-melc."},
       ceCrezi: {
@@ -188,14 +164,6 @@ window.CAIETE.push({
       id: "z5-04",
       titlu: "Amfipodele: crustacee mici de pe fundul gropilor",
       emoji: "🦐",
-      incearca: {
-        emoji: "📏",
-        titlu: "Cât e un amfipod din Challenger Deep",
-        aiNevoie: ["o foaie", "o riglă", "un creion"],
-        pasi: ["Desenează pe foaie o linie de 5 centimetri.", "Pune lângă ea degetul tău mic, ca să compari.", "Desenează sub ea o linie de 2 centimetri, cât o boabă mare de fasole."],
-        ceObservi: "Un amfipod din Challenger Deep are până la 5 centimetri. Rudele lui obișnuite, de la mal, nu ajung nici la jumătate din mărimea asta.",
-        cuAdult: false
-      },
       adancime: 10000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre amfipodele din groapă?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🦐", "nume": "Pot mânca lemn căzut în apă", "cutie": 0}, {"emoji": "🌱", "nume": "Mănâncă numai plante vii", "cutie": 1}, {"emoji": "📏", "nume": "Cele din Challenger Deep cresc până la 5 centimetri", "cutie": 0}, {"emoji": "🛡️", "nume": "Au pe corp un strat de gel cu aluminiu", "cutie": 0}, {"emoji": "☀️", "nume": "Trăiesc aproape de suprafață", "cutie": 1}], "bravo": "Gata. Ai aflat cine trăiește pe fundul gropii."},
       ceCrezi: {
@@ -256,14 +224,6 @@ window.CAIETE.push({
       id: "z5-05",
       titlu: "Oamenii care au coborât până acolo",
       emoji: "🧑‍🚀",
-      incearca: {
-        emoji: "📄",
-        titlu: "Cabina lui Cameron, în foi",
-        aiNevoie: ["4 foi A4"],
-        pasi: ["Pune pe podea patru foi A4, pe lung, cap la cap.", "O foaie are cam 30 de centimetri, deci rândul are cam 120.", "Cabina lui Cameron era ceva mai îngustă decât rândul tău."],
-        ceObservi: "Cabina lui Cameron avea 109 centimetri lățime, un pic mai puțin decât rândul tău. Atât loc a avut, singur, la 11 kilometri sub apă.",
-        cuAdult: false
-      },
       adancime: 10900,
       joc: {"tip": "ordine", "cerinta": "Cine a măsurat sau a coborât primul? Pune în ordine, de la cel mai vechi la cel mai nou.", "elemente": [{"emoji": "⛵", "nume": "Nava Challenger măsoară cu o frânghie"}, {"emoji": "🧑‍🚀", "nume": "Piccard și Walsh coboară cu Trieste"}, {"emoji": "🟡", "nume": "Cameron coboară singur"}], "bravo": "Gata. Ai pus în ordine drumul până în fundul gropii."},
       ceCrezi: {
@@ -316,14 +276,6 @@ window.CAIETE.push({
       id: "z5-06",
       titlu: "Roboții care coboară în locul oamenilor",
       emoji: "🤖",
-      incearca: {
-        emoji: "🧵",
-        titlu: "Condu o jucărie de departe",
-        aiNevoie: ["o sfoară lungă", "o jucărie ușoară", "un scaun"],
-        pasi: ["Leagă o sfoară de o jucărie.", "Pune jucăria sub scaun, cu sfoara lăsată lungă.", "Stai în spatele scaunului și trage ușor sfoara, fără să te uiți."],
-        ceObservi: "Ai mutat o jucărie de la distanță, printr-un fir. Piloții robotului Nereus făceau asta de pe o navă, iar un fir subțire ducea imaginile.",
-        cuAdult: false
-      },
       adancime: 10900,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre robotul Nereus?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🤖", "nume": "Avea oameni înăuntru", "cutie": 1}, {"emoji": "🚢", "nume": "Piloții lui stăteau pe o navă", "cutie": 0}, {"emoji": "🧵", "nume": "Un fir subțire ducea imaginile pe navă", "cutie": 0}, {"emoji": "⏱️", "nume": "A stat jos doar 20 de minute", "cutie": 1}, {"emoji": "📅", "nume": "A coborât în anul 2009", "cutie": 0}], "bravo": "Gata. Ai pilotat gândul până la fundul gropii."},
       ceCrezi: {
@@ -376,14 +328,6 @@ window.CAIETE.push({
       id: "z5-07",
       titlu: "Cât din fundul oceanului nu am văzut încă",
       emoji: "🗺️",
-      incearca: {
-        emoji: "🟦",
-        titlu: "29 de pătrate din 100",
-        aiNevoie: ["un caiet cu pătrățele", "un creion albastru"],
-        pasi: ["Ia o foaie cu pătrățele și încadrează un pătrat de 10 pătrățele pe lățime și 10 pe înălțime.", "Colorează cu albastru 29 de pătrățele, în rânduri.", "Uită-te la pătrățelele rămase albe."],
-        ceObservi: "Cele 29 de pătrățele albastre sunt partea de fund care e pe hartă, cam 3 din 10. Pătrățelele albe sunt partea care nu e încă pe hartă.",
-        cuAdult: false
-      },
       adancime: 8000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre harta fundului oceanului?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🗺️", "nume": "Harta arată dealurile și văile de sub apă", "cutie": 0}, {"emoji": "🚢", "nume": "Navele fac harta cu un aparat numit sonar", "cutie": 0}, {"emoji": "🔢", "nume": "Pe hartă sunt cam 3 părți din 10 din fundul oceanului", "cutie": 0}, {"emoji": "👀", "nume": "Oamenii au văzut aproape tot fundul adânc", "cutie": 1}, {"emoji": "🌏", "nume": "Seabed 2030 vrea harta doar pentru Pacific", "cutie": 1}], "bravo": "Gata. Încă ne rămâne mult de descoperit."},
       ceCrezi: {
@@ -435,14 +379,6 @@ window.CAIETE.push({
       id: "z5-08",
       titlu: "Animale descoperite de curând",
       emoji: "🔦",
-      incearca: {
-        emoji: "🎨",
-        titlu: "Pune o poreclă unui animal nou",
-        aiNevoie: ["o foaie", "creioane colorate"],
-        pasi: ["Desenează un pește cu corp moale și transparent.", "Colorează-i doar aripioarele, într-o singură culoare.", "Scrie sub el o poreclă după culoare, ca oamenii de știință."],
-        ceObservi: "Oamenii de știință au poreclit trei pești-melc după culori: mov, roz și albastru. Doar cel mov a fost prins, ceilalți au fost filmați.",
-        cuAdult: false
-      },
       adancime: 7500,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre animalele găsite de curând?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🟣", "nume": "Peștele-melc mov are cam 9 centimetri", "cutie": 0}, {"emoji": "🎣", "nume": "Toți cei trei pești au fost prinși", "cutie": 1}, {"emoji": "🦐", "nume": "Numele plasticus vine de la plasticul din corpul lui", "cutie": 0}, {"emoji": "🌎", "nume": "Groapa Atacama e lângă America de Sud", "cutie": 0}, {"emoji": "🪨", "nume": "Peștii noi au solzi tari, ca de armură", "cutie": 1}], "bravo": "Gata. Ai ținut minte ce s-a găsit de curând."},
       ceCrezi: {
@@ -503,14 +439,6 @@ window.CAIETE.push({
       id: "z5-09",
       titlu: "O zi pe navă, cu cei care cercetează adâncul",
       emoji: "🚢",
-      incearca: {
-        emoji: "👁️",
-        titlu: "Cercetătoarea de la fereastră",
-        aiNevoie: ["o hârtie", "un creion", "un ceas sau un cronometru"],
-        pasi: ["Stai lângă o fereastră închisă, cu hârtia și creionul.", "Uită-te afară timp de 2 minute și notează tot ce se mișcă.", "Citește-ți lista și numără câte lucruri ai văzut."],
-        ceObservi: "Așa lucrează și cei de pe navă: privesc imaginile care vin și notează ce văd. Echipa din Atacama a strâns peste patru zile și patru nopți de filmări.",
-        cuAdult: false
-      },
       adancime: 8000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre munca de pe navă?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🌙", "nume": "Cercetătoarea a lucrat dimineața devreme și noaptea", "cutie": 0}, {"emoji": "📷", "nume": "Camerele au coborât pe fund de 27 de ori", "cutie": 0}, {"emoji": "🎈", "nume": "O cameră lasă jos greutăți și urcă singură", "cutie": 0}, {"emoji": "🖼️", "nume": "Echipa a strâns doar 11 poze", "cutie": 1}, {"emoji": "😴", "nume": "Nava se oprește noaptea, cât dorm toți", "cutie": 1}], "bravo": "Gata. Ai văzut cum se lucrează pe o navă de cercetare."},
       ceCrezi: {
@@ -563,14 +491,6 @@ window.CAIETE.push({
       id: "z5-10",
       titlu: "Întrebările la care încă nu știm răspunsul",
       emoji: "❓",
-      incearca: {
-        emoji: "📝",
-        titlu: "Întrebarea ta pentru ocean",
-        aiNevoie: ["o foaie", "un creion"],
-        pasi: ["Scrie sus pe foaie: „Ce nu știe nimeni încă despre ocean?”.", "Scrie trei întrebări ale tale despre adâncul oceanului.", "Încercuiește întrebarea la care ai vrea cel mai mult să afli răspunsul."],
-        ceObservi: "Așa pornesc și cercetătorii: de la o întrebare la care nu are încă nimeni răspuns. Cercetătorii oceanului caută lucruri neobișnuite și neașteptate.",
-        cuAdult: false
-      },
       adancime: 8300,
       joc: {"tip": "sortare", "cerinta": "Recapitulare din tot caietul. Știm sau nu știm încă?", "cutii": ["Știm", "Nu știm încă"], "elemente": [{"emoji": "🐟", "nume": "Dacă trăiesc pești mai adânc de 8.400 de metri", "cutie": 1}, {"emoji": "🧑", "nume": "Cine a ajuns primul în Challenger Deep, în 1960", "cutie": 0}, {"emoji": "📏", "nume": "Cât de adâncă e groapa, la metru", "cutie": 1}, {"emoji": "🌊", "nume": "Cum arată cea mai mare parte a fundului adânc", "cutie": 1}, {"emoji": "🎥", "nume": "Un pește-melc a fost filmat la 8.336 de metri", "cutie": 0}], "bravo": "Gata. Acum știi ce știm și ce rămâne de aflat."},
       ceCrezi: {

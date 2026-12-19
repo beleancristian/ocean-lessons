@@ -11,14 +11,6 @@ window.CAIETE.push({
       id: "z1-01",
       titlu: "Oceanul are etaje",
       emoji: "🌊",
-      incearca: {
-        emoji: "🏢",
-        titlu: "Cât de adânc ajunge lumina",
-        aiNevoie: ["hârtie și creion"],
-        pasi: ["Gândește-te la cel mai înalt bloc pe care îl știi și la câte etaje are.", "Un bloc cu 10 etaje are cam 30 de metri. Desenează 7 blocuri la fel, unul peste altul.", "Numără: 7 blocuri a câte 30 de metri fac cam 200 de metri."],
-        ceObservi: "Atât de adânc ajunge zona luminată, primul etaj al oceanului: 7 blocuri cu 10 etaje, puse unul peste altul.",
-        cuAdult: false
-      },
       adancime: 0,
       joc: {"tip": "ordine", "cerinta": "Pune etajele oceanului în ordine, de sus în jos.", "elemente": [{"emoji": "☀️", "nume": "Zona luminată"}, {"emoji": "🌆", "nume": "Zona amurgului"}, {"emoji": "🌑", "nume": "Zona întunecată"}, {"emoji": "🏜️", "nume": "Câmpia adâncă"}, {"emoji": "🕳️", "nume": "Gropile oceanului"}], "bravo": "Gata. Ai coborât tot oceanul, etaj cu etaj."},
       ceCrezi: {
@@ -70,14 +62,6 @@ window.CAIETE.push({
       id: "z1-02",
       titlu: "Picătura în care nu vezi nimic",
       emoji: "🦠",
-      incearca: {
-        emoji: "🌬️",
-        titlu: "Cât oxigen vine din ocean",
-        aiNevoie: ["10 bucăți de hârtie ruptă", "ceva albastru: o foaie, o carte sau un tricou"],
-        pasi: ["Respiră liniștit, ca de obicei, și numără 10 respirații.", "Pune pe masă câte o bucată de hârtie pentru fiecare respirație.", "Mută 5 bucăți pe ceva albastru: asta e oceanul."],
-        ceObservi: "Pe albastru sunt 5 bucăți din 10. Așa e și cu oxigenul: cam jumătate vine din ocean, mai ales de la plancton.",
-        cuAdult: false
-      },
       adancime: 0,
       ceCrezi: {
         q: "Ceasul arată 20 de metri. Apeși butonul de lupă al submarinului și apa pare plină de puncte care se mișcă. Ce crezi că sunt?",
@@ -136,14 +120,6 @@ window.CAIETE.push({
       id: "z1-03",
       titlu: "Cum respiră peștii",
       emoji: "🐟",
-      incearca: {
-        emoji: "🫁",
-        titlu: "Tu ai nevoie de aer, peștele de apă",
-        aiNevoie: ["tu"],
-        pasi: ["Trage aer pe nas și ține-l cât numeri până la 5.", "Dă aerul afară și respiră liniștit.", "Gândește-te: peștele nu poate lua aer din jur, ca tine."],
-        ceObservi: "Tu iei aerul de care ai nevoie cu plămânii. Peștele ia oxigenul din apă, cu branhiile, și peste ele trebuie să treacă multă apă.",
-        cuAdult: false
-      },
       adancime: 20,
       joc: {"tip": "sortare", "cerinta": "Cine face asta: tu sau peștele?", "cutii": ["Tu", "Peștele"], "elemente": [{"emoji": "💨", "nume": "Iau oxigenul din aer", "cutie": 0}, {"emoji": "💧", "nume": "Iau oxigenul din apă", "cutie": 1}, {"emoji": "🫁", "nume": "Folosesc plămânii", "cutie": 0}, {"emoji": "🪭", "nume": "Folosesc branhiile", "cutie": 1}, {"emoji": "🐟", "nume": "Am branhii de o parte și de alta a capului", "cutie": 1}]},
       ceCrezi: {
@@ -195,14 +171,6 @@ window.CAIETE.push({
       id: "z1-04",
       titlu: "Nasul de pe creștetul capului",
       emoji: "🐬",
-      incearca: {
-        emoji: "🐬",
-        titlu: "Nasul pe creștetul capului",
-        aiNevoie: ["mâinile tale"],
-        pasi: ["Pune mâna pe piept și respiră adânc de 3 ori.", "Acum pune degetul pe creștetul capului, ca și cum acolo ți-ar fi nasul.", "Așa respiră delfinul: scoate capul din apă și ia aer."],
-        ceObservi: "Tu respiri pe nas, delfinul respiră prin gaura de pe cap. El nu are branhii: respiră aer cu plămânii, ca tine.",
-        cuAdult: false
-      },
       adancime: 10,
       joc: {"tip": "sortare", "cerinta": "Ca peștele sau ca delfinul?", "cutii": ["Ca peștele", "Ca delfinul"], "elemente": [{"emoji": "🫁", "nume": "Respiră aer cu plămânii", "cutie": 1}, {"emoji": "🪭", "nume": "Respiră cu branhii", "cutie": 0}, {"emoji": "🍼", "nume": "Își hrănește puii cu lapte", "cutie": 1}, {"emoji": "👃", "nume": "Are nasul pe creștetul capului", "cutie": 1}, {"emoji": "💧", "nume": "Ia oxigenul din apă", "cutie": 0}]},
       ceCrezi: {
@@ -270,14 +238,6 @@ window.CAIETE.push({
       id: "z1-05",
       titlu: "Căluțul de mare, un tată neobișnuit",
       emoji: "🐠",
-      incearca: {
-        emoji: "📅",
-        titlu: "Cât poartă tatăl ouăle",
-        aiNevoie: ["hârtie și creioane colorate"],
-        pasi: ["Desenează pe o foaie 4 rânduri, fiecare cu 7 pătrățele. Un rând înseamnă o săptămână.", "Colorează cu albastru primele 2 rânduri: două săptămâni.", "Colorează cu galben și celelalte 2 rânduri: patru săptămâni."],
-        ceObservi: "Atât poartă de obicei tatăl căluț de mare ouăle în pungă, între două și patru săptămâni, până ies puii. E cam cât o lună.",
-        cuAdult: false
-      },
       adancime: 10,
       joc: {"tip": "ordine", "cerinta": "Cum se nasc puii de căluț de mare? Pune pașii în ordine.", "elemente": [{"emoji": "💃", "nume": "Mama și tatăl dansează"}, {"emoji": "🥚", "nume": "Mama pune ouăle în punga tatălui"}, {"emoji": "🐠", "nume": "Tatăl poartă ouăle în pungă"}, {"emoji": "🐣", "nume": "Tatăl împinge puii afară din pungă"}], "bravo": "Gata. Din pungă au ieșit puii, ca la un căluț de mare adevărat."},
       ceCrezi: {
@@ -337,14 +297,6 @@ window.CAIETE.push({
       id: "z1-06",
       titlu: "Caracatița, artista deghizărilor",
       emoji: "🐙",
-      incearca: {
-        emoji: "❤️",
-        titlu: "Una, două, trei inimi",
-        aiNevoie: ["mâinile tale"],
-        pasi: ["Pune mâna pe piept, în partea stângă, și simte cum bate inima ta.", "Nu o simți? Sari de 10 ori pe loc și pune mâna din nou.", "Ridică un deget pentru inima ta, apoi trei degete: atâtea inimi are caracatița."],
-        ceObservi: "Caracatița are trei inimi. Două trimit sângele la branhii, a treia în tot corpul. Sângele ei e albastru, pentru că are cupru.",
-        cuAdult: false
-      },
       adancime: 50,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre caracatiță?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "❤️", "nume": "Două inimi trimit sângele la branhii", "cutie": 0}, {"emoji": "🩸", "nume": "Sângele ei e roșu, ca al nostru", "cutie": 1}, {"emoji": "🎨", "nume": "Își schimbă culoarea cu punguțe cu vopsea din piele", "cutie": 0}, {"emoji": "🔩", "nume": "Sângele ei are cupru în el", "cutie": 0}, {"emoji": "🫀", "nume": "Toate trei inimile trimit sângele la branhii", "cutie": 1}]},
       ceCrezi: {
@@ -396,14 +348,6 @@ window.CAIETE.push({
       id: "z1-07",
       titlu: "Orașul de sub apă, făcut de mii de locuitori",
       emoji: "🪸",
-      incearca: {
-        emoji: "🪸",
-        titlu: "Desenează un coral",
-        aiNevoie: ["hârtie", "creioane colorate"],
-        pasi: ["Desenează pe hârtie o cană mică. Așa e scheletul unui polip.", "Adaugă 6 brațe subțiri care ies din cană.", "Desenează lângă ea încă 10 căni la fel, ca să ai un coral."],
-        ceObservi: "Un coral adevărat e făcut din sute sau mii de polipi mici, ca cei desenați de tine. Cu brațele își înțeapă hrana, ca o meduză.",
-        cuAdult: false
-      },
       adancime: 10,
       joc: {"tip": "sortare", "cerinta": "Un polip sau un coral întreg?", "cutii": ["Un polip", "Un coral sau un recif"], "elemente": [{"emoji": "🫳", "nume": "Își prinde hrana cu brațele", "cutie": 0}, {"emoji": "🥤", "nume": "Își face o cană tare, ca de piatră", "cutie": 0}, {"emoji": "🔬", "nume": "E un singur animal mic", "cutie": 0}, {"emoji": "🪸", "nume": "E făcut din sute sau mii de animale", "cutie": 1}, {"emoji": "🛰️", "nume": "Marele Recif se vede din spațiu", "cutie": 1}]},
       ceCrezi: {
@@ -462,14 +406,6 @@ window.CAIETE.push({
       id: "z1-08",
       titlu: "Broasca țestoasă de mare",
       emoji: "🐢",
-      incearca: {
-        emoji: "🥚",
-        titlu: "Cât de multe sunt 110 ouă",
-        aiNevoie: ["hârtie", "creion"],
-        pasi: ["Desenează pe o foaie un rând de 10 cerculețe mici. Fiecare cerculeț e un ou.", "Desenează sub el încă 10 rânduri la fel, ca să ai 11 rânduri.", "Numără pe zeci: 11 rânduri a câte 10 fac 110."],
-        ceObservi: "Sunt 110 ouă, cam câte pune o broască țestoasă verde într-un cuib. Fiecare ou e cât o minge de ping-pong, deci toate ar umple cam o găleată mică.",
-        cuAdult: false
-      },
       adancime: 10,
       joc: {"tip": "ordine", "cerinta": "Ce se întâmplă cu ouăle broaștei țestoase? Pune pașii în ordine.", "elemente": [{"emoji": "🐢", "nume": "Mama iese din mare pe plajă"}, {"emoji": "🥚", "nume": "Pune ouăle în nisip"}, {"emoji": "🐣", "nume": "Puii ies din cuib"}, {"emoji": "🌊", "nume": "Puii înoată departe de țărm"}], "bravo": "Gata. Ouăle din nisip au ajuns pui care înoată în mare."},
       ceCrezi: {
@@ -528,14 +464,6 @@ window.CAIETE.push({
       id: "z1-09",
       titlu: "Rechinul din Marea Neagră",
       emoji: "🦈",
-      incearca: {
-        emoji: "👃",
-        titlu: "Cartilajul din nasul tău",
-        aiNevoie: ["mâinile tale"],
-        pasi: ["Apasă ușor pe vârful nasului, apoi pe ureche.", "Apoi apasă pe osul de la încheietura mâinii.", "Care se îndoaie și care nu?"],
-        ceObservi: "Vârful nasului și urechea se îndoaie, pentru că sunt din cartilaj. Osul de la încheietură nu se îndoaie. Rechinul are tot scheletul ca vârful nasului tău.",
-        cuAdult: false
-      },
       adancime: 100,
       joc: {"tip": "sortare", "cerinta": "Os sau cartilaj?", "cutii": ["Os", "Cartilaj"], "elemente": [{"emoji": "🦈", "nume": "Scheletul rechinului", "cutie": 1}, {"emoji": "👃", "nume": "Vârful nasului tău", "cutie": 1}, {"emoji": "👂", "nume": "Urechea ta", "cutie": 1}, {"emoji": "🦴", "nume": "Osul de la încheietura mâinii", "cutie": 0}, {"emoji": "🏋️", "nume": "Scheletul mai greu, care nu se îndoaie", "cutie": 0}]},
       ceCrezi: {
@@ -595,14 +523,6 @@ window.CAIETE.push({
       id: "z1-10",
       titlu: "Cine pe cine mănâncă",
       emoji: "🔗",
-      incearca: {
-        emoji: "🔗",
-        titlu: "Șirul tău de jucării",
-        aiNevoie: ["4 jucării sau 4 desene mici"],
-        pasi: ["Alege 4 jucării sau desenează 4 cercuri pe hârtie.", "Pune-le în rând: ființe mici ca plantele, animale mici, pești mici, câinele de mare.", "Treci cu degetul de la fiecare la cel care îl mănâncă."],
-        ceObservi: "Șirul pornește din stânga, de la ființele mici ca plantele. Fiecare e mâncat de cel de după el, iar la capăt e câinele de mare.",
-        cuAdult: false
-      },
       adancime: 0,
       joc: {"tip": "lant", "cerinta": "Construiește șirul cine pe cine mănâncă. Începe cu cel care e mâncat primul.", "elemente": [{"emoji": "🌱", "nume": "ființe mici ca plantele"}, {"emoji": "🦐", "nume": "animale mici"}, {"emoji": "🐟", "nume": "pești mici"}, {"emoji": "🦈", "nume": "câinele de mare"}], "bravo": "Gata. Ființele mici ca plantele sunt mâncate de animale mici, iar la capăt e câinele de mare."},
       ceCrezi: {
