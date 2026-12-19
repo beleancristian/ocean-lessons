@@ -43,6 +43,23 @@ ANIMALE = {
 }
 
 
+# lecțiile al căror desen dă o siluetă recunoscută (verificat pe _teste/video-foi/siluete.png); umbra din hubloul de pe prima pagină
+SILUETE = ["z1-05", "z2-05", "z2-07", "z2-08", "z3-04", "z3-09", "z4-02", "z4-03", "z4-04", "z4-05", "z5-02", "z5-08", "z5-10"]
+
+
+def silueta(im, fx, fy, lat):
+    import statistics
+    from PIL import ImageFilter, ImageChops
+    c = taie(im, fx, min(max(fy, .4), .6), min(.95, lat * 1.25), 1.3).resize((240, 312))
+    px = c.load(); w, h = c.size
+    edge = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)] + [px[0, y] for y in range(h)] + [px[w - 1, y] for y in range(h)]
+    bg = tuple(int(statistics.median(e[i] for e in edge)) for i in range(3))
+    m = ImageChops.difference(c, Image.new("RGB", c.size, bg)).convert("L")
+    m = m.point(lambda x: 255 if x > 50 else 0).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(2))
+    o = Image.new("RGBA", c.size, (4, 26, 46, 0)); o.putalpha(m)
+    return o
+
+
 def deschide(cheie):
     proiect, s = cheie.split("/")
     p = f"{SURSA}/ocean-{proiect}/assets/img/{s}.jpg"
@@ -88,6 +105,8 @@ def main():
             continue
         im = taie(im, fx, fy, lat, 1).resize((224, 224))
         f = f"l-{idl}.webp"; im.save(os.path.join(OUT, f), quality=74); lista["lectii"][idl] = f; control.append(im)
+        if idl in SILUETE:
+            silueta(deschide(k), fx, fy, lat).save(os.path.join(OUT, f"s-{idl}.webp"), quality=80); lista.setdefault("siluete", {})[idl] = f"s-{idl}.webp"
         # varianta mare, 4:3, pentru primul ecran de citit al lecțiilor fără film
         mare = taie(deschide(k), fx, min(max(fy, .35), .6), .9, .75).resize((540, 405))
         mare.save(os.path.join(OUT, f"m-{idl}.webp"), quality=68); lista.setdefault("mari", {})[idl] = f"m-{idl}.webp"

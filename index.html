@@ -237,6 +237,45 @@
   .salut span{display:block;font-size:15px;font-weight:600;margin-top:3px}
   .salut.pleaca{transition:opacity .5s,transform .5s;opacity:0;transform:translate(-50%,-14px)}
   @keyframes salut-vine{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+  /* Acasă: fereastra submarinului */
+  .acasa{min-height:100%;padding:16px 16px 24px;position:relative;overflow:hidden}
+  .acasa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 18px,transparent 18px 60px);-webkit-mask:linear-gradient(#000,transparent 55%);mask:linear-gradient(#000,transparent 55%);pointer-events:none}
+  .a-sus{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .a-sus h1{font-size:23px;font-weight:800;line-height:1.15}
+  .a-sus h1 small{display:block;font-size:14px;font-weight:600;color:#a9dcef;margin-top:4px}
+  .a-hub-zona{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+  .a-hub{position:relative;width:min(64vw,250px);aspect-ratio:1;border-radius:50%;background:#0b4f86 50% 6%/cover;border:15px solid #d9a441;
+    box-shadow:inset 0 0 0 4px #7a4e12,inset 0 0 40px rgba(0,30,60,.6),0 0 0 4px #7a4e12,0 0 0 9px rgba(0,0,0,.25),0 16px 30px rgba(0,0,0,.5)}
+  .a-geam{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+  .a-umbra{position:absolute;left:30%;top:12%;width:44%;filter:blur(1.8px);opacity:.75;animation:a-inoata 7s ease-in-out infinite}
+  @keyframes a-inoata{0%,100%{transform:translate(0,0)}50%{transform:translate(-18%,4%)}}
+  .a-sonar{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;margin:-15% 0 0 -15%;border-radius:50%;border:3px solid rgba(160,240,255,.7);animation:a-ping 2.6s ease-out infinite}
+  @keyframes a-ping{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
+  .a-luciu{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.35),transparent 38%);pointer-events:none}
+  .a-nit{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbe3a3,#8a5a14);box-shadow:0 1px 1px rgba(0,0,0,.4)}
+  .a-rigla{position:relative;width:34px;align-self:stretch;margin:6px 0}
+  .a-ax{position:absolute;left:14px;top:20px;bottom:20px;width:6px;border-radius:3px;background:linear-gradient(#7fe3ef,#1690ba 20%,#0b4f86 45%,#06265a 70%,#000308)}
+  .a-tu{position:absolute;left:0;width:34px;height:34px;margin-top:3px;border-radius:50%;background:#ffd24a;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.5);font-size:15px;text-align:center;line-height:28px;transform:translateY(-50%)}
+  .a-r0,.a-r1{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#a9dcef;white-space:nowrap}.a-r0{top:0}.a-r1{bottom:0}
+  .a-unde{text-align:center;margin-top:12px}
+  .a-unde b{display:block;font-size:24px;font-weight:800}
+  .a-unde span{font-size:15px;color:#a9dcef;font-weight:600}
+  .a-coboara{display:block;width:100%;margin-top:14px;border:0;border-radius:18px;padding:14px;background:#ffd24a;color:#0b3a66;font-family:inherit;font-size:22px;font-weight:800;box-shadow:0 6px 0 #c99a12}
+  .a-coboara:active{transform:translateY(3px);box-shadow:0 3px 0 #c99a12}
+  .a-coboara small{display:block;font-size:13px;font-weight:700;opacity:.75;margin-top:2px}
+  .a-trei{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+  .a-mic{background:rgba(246,239,223,.96);color:#173a55;border:0;border-radius:14px;padding:6px 6px 8px;text-align:center;font-family:inherit}
+  .a-mic img,.a-mic .a-em{width:100%;height:58px;object-fit:cover;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#d8e9ef}
+  .a-mic .a-em.foc{background:#ffe9b8}
+  .a-mic b{display:block;font-size:12px;font-weight:800;margin-top:5px;line-height:1.15}
+  .a-mic small{font-size:10px;font-weight:700;color:#3d7a99}
+  .a-stiai{margin-top:12px;background:rgba(11,61,95,.7);border:2px dashed rgba(169,220,239,.4);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+  .a-stiai img,.a-stiai .a-em{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #d9a441;flex:none;font-size:24px;display:flex;align-items:center;justify-content:center}
+  .a-stiai p{font-size:14px;line-height:1.35}
+  .a-stiai p b{color:#ffd36a}
+  .a-stiai p small{font-size:12px;font-weight:800;color:#a9dcef}
+  .a-sus .pill{white-space:nowrap;flex:none}
+  @media (min-width:600px){.a-hub{width:330px}.a-mic img,.a-mic .a-em{height:96px}.acasa{padding:22px 28px 28px}.a-coboara{max-width:520px;margin-left:auto;margin-right:auto}}
   /* poarta: ecranul cu codul */
   #poarta{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:#03162a center/cover}
   .poarta-foaie{width:100%;max-width:400px;background:#f6efdf;color:#173a55;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55)}
@@ -341,7 +380,8 @@
 <div id="app">
   <main class="ecran" id="ecran"></main>
   <nav class="menu" id="menu">
-    <button data-tab="drum" class="on"><b>🌊</b>Drumul</button>
+    <button data-tab="acasa" class="on"><b>🏠</b>Acasă</button>
+    <button data-tab="drum"><b>🌊</b>Drumul</button>
     <button data-tab="catalog"><b>📷</b>Catalogul</button>
     <button data-tab="eu"><b>🐙</b>Eu</button>
   </nav>

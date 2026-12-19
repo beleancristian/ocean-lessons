@@ -149,5 +149,20 @@ window.DESENE = {
   "z6-07": "m-z6-07.webp",
   "z6-08": "m-z6-08.webp",
   "z6-10": "m-z6-10.webp"
+ },
+ "siluete": {
+  "z1-05": "s-z1-05.webp",
+  "z2-05": "s-z2-05.webp",
+  "z2-07": "s-z2-07.webp",
+  "z2-08": "s-z2-08.webp",
+  "z3-04": "s-z3-04.webp",
+  "z3-09": "s-z3-09.webp",
+  "z4-02": "s-z4-02.webp",
+  "z4-03": "s-z4-03.webp",
+  "z4-04": "s-z4-04.webp",
+  "z4-05": "s-z4-05.webp",
+  "z5-02": "s-z5-02.webp",
+  "z5-08": "s-z5-08.webp",
+  "z5-10": "s-z5-10.webp"
  }
 };
