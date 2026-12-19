@@ -496,9 +496,9 @@
       })),
       s.cele["proba-z6"] ? h("button", { class: "mare", style: "margin-top:18px", text: "🎓 Diploma mea", onclick: diploma }) : null,
       sectiuneIntrebari(),
-      h("button", { class: "mare gri", style: "margin-top:22px", text: localStorage.getItem("bm-sunet") === "nu" ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le",
+      h("button", { class: "mare gri", style: "margin-top:22px", text: localStorage.getItem("bm-sunet") === "nu" ? "🔇 Sunet: oprit (apasă să-l pornești)" : "🔊 Sunet: pornit (apasă să-l oprești)",
         onclick: function (e) { var nu = localStorage.getItem("bm-sunet") !== "nu"; localStorage.setItem("bm-sunet", nu ? "nu" : "da");
-          e.target.textContent = nu ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le"; if (!nu) sunet("bun"); } }),
+          e.target.textContent = nu ? "🔇 Sunet: oprit (apasă să-l pornești)" : "🔊 Sunet: pornit (apasă să-l oprești)"; if (!nu) sunet("bun"); } }),
       localStorage.getItem("bm-cod") ? h("p", { class: "eu-cod", text: "Codul tău: " + localStorage.getItem("bm-cod") }) : null));
   }
 
