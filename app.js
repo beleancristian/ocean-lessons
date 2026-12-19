@@ -213,6 +213,8 @@
     document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); b.classList.toggle("semn-nou", b.dataset.tab === "eu" && raspunsuriNoi().length > 0); });
     gol(ecran); ecran.scrollTop = 0;
     if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else if (tab === "acasa") acasa(); else drum();
+    // semnul de răspuns nou dispare după ce l-a văzut în „Eu”
+    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("semn-nou", b.dataset.tab === "eu" && raspunsuriNoi().length > 0); });
   }
 
   var XS = [0.42, 0.66, 0.46, 0.7, 0.5, 0.36, 0.62, 0.44, 0.68, 0.48, 0.55];
