@@ -210,6 +210,25 @@
   .final h2{font-size:40px}
   .final .hub.hmare{animation:sare .6s both}
 
+  /* oprirea de film pe drum: un ecran dreptunghiular, cu imaginea filmului și butonul de pornire */
+  .st.film{width:92px;height:70px;border-radius:14px;margin-top:-2px;border-color:#f6efdf;box-shadow:inset 0 0 0 2px #c9b98f,0 0 0 2px #2a3d4a,0 8px 16px rgba(0,0,0,.45);background:#000}
+  .st.film img{border-radius:9px}
+  .st.film::after{border-radius:9px}
+  .st.film .play{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#ffd24a;color:#0b3a66;font-size:15px;line-height:34px;text-align:center;padding-left:3px;box-shadow:0 3px 0 #c99a12}
+  .st.film.lacat{border-color:#5c6b75}
+  .st.film.lacat img{filter:grayscale(.85) brightness(.45) blur(1.2px)}
+  .st.film.lacat .play{background:#2b3a44;color:#a9bcc8;box-shadow:none;padding-left:0;font-family:Titluri,sans-serif;font-size:18px}
+  .st.film.cur{border-color:#ffd24a}
+  .eticheta-film{position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:2;background:#e4572e;color:#fff;font-size:10px;font-weight:900;letter-spacing:.08em;border-radius:8px;padding:2px 7px}
+  .st.film.azi{animation:puls 1.6s ease-in-out infinite}
+  /* catalogul în două părți */
+  .cat-parti{display:flex;gap:8px;margin:8px 0 14px}
+  .cat-parti button{flex:1;border:0;border-radius:14px;padding:11px 6px;font-size:15px;font-weight:800;background:rgba(255,255,255,.1);color:#9fd6c0}
+  .cat-parti button.on{background:#ffd24a;color:#0b3a66;box-shadow:0 4px 0 #c99a12}
+  .film-fisa{position:relative}
+  .film-fisa .chip{aspect-ratio:3/4}
+  .film-fisa .play{position:absolute;left:50%;top:38%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#ffd24a;color:#0b3a66;font-size:20px;line-height:46px;text-align:center;padding-left:4px;box-shadow:0 4px 0 #c99a12}
+
   /* tabletă și calculator: pagina rămâne o coloană de 760 px; pe laterale se vede oceanul pictat, estompat */
   .grila{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
   .tablou,.video-coperta,.foto.cupoza{max-width:520px;margin-left:auto;margin-right:auto}

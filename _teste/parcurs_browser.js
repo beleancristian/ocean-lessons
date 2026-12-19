@@ -39,7 +39,7 @@ const OUT = path.join(__dirname, "capturi");
     }));
     const btn = t => [...document.querySelectorAll("#lec button")].find(b => b.textContent === t);
     const odata = async (cheie, nume) => { if (!vazut[cheie]) { vazut[cheie] = 1; await window.poza(nume); } };
-    for (let k = 0; k < 80; k++) {
+    for (let k = 0; k < 140; k++) {
       document.querySelector('[data-tab=drum]').click(); await wait(150);
       const balon = document.querySelector(".balon");
       const start = balon && balon.querySelector("button");
@@ -47,6 +47,13 @@ const OUT = path.join(__dirname, "capturi");
       const titlu = balon.firstChild.textContent;
       const zona = (document.querySelector(".sus .pill") || {}).textContent || "";
       start.click(); await wait(120);
+      // oprirea de film: se deschide pe tot ecranul; o închidem și mergem mai departe
+      if (/^Film/.test(titlu)) {
+        const x = document.querySelector(".film-tot .film-x");
+        if (!x) { out.push({ eroare: "filmul nu s-a deschis", lectie: titlu }); break; }
+        await odata("film", "film"); x.click(); await wait(150);
+        out.push({ film: titlu }); continue;
+      }
       let pasi = 0, gres = 0;
       for (let g = 0; g < 120; g++) {
         pasi++;
@@ -95,7 +102,7 @@ const OUT = path.join(__dirname, "capturi");
       }
     }
     const rez = JSON.parse(localStorage.getItem("bm-rez-v1") || "[]");
-    return { pasi: out, randuri: rez.length, lectii: rez.filter(r => !r.t.startsWith("r-") && !r.t.startsWith("i-") && !r.t.startsWith("proba")).length, probe: rez.filter(r => r.t.startsWith("proba")).length };
+    return { pasi: out, randuri: rez.length, lectii: rez.filter(r => !r.t.startsWith("r-") && !r.t.startsWith("i-") && !r.t.startsWith("proba") && !r.t.startsWith("f-")).length, filme: rez.filter(r => r.t.startsWith("f-")).length, probe: rez.filter(r => r.t.startsWith("proba")).length };
   });
   // capturi de la final: drumul, catalogul, eu
   for (const tab of ["drum", "catalog", "eu"]) {
@@ -104,6 +111,6 @@ const OUT = path.join(__dirname, "capturi");
   }
   raport.erori = erori;
   fs.writeFileSync(path.join(OUT, "raport.json"), JSON.stringify(raport, null, 1));
-  console.log(JSON.stringify({ lectii: raport.lectii, probe: raport.probe, randuri: raport.randuri, erori: erori.length, probleme: raport.pasi.filter(p => p.eroare).length, ultimul: raport.pasi[raport.pasi.length - 1] }));
+  console.log(JSON.stringify({ lectii: raport.lectii, filme: raport.filme, probe: raport.probe, randuri: raport.randuri, erori: erori.length, probleme: raport.pasi.filter(p => p.eroare).length, ultimul: raport.pasi[raport.pasi.length - 1] }));
   await browser.close();
 })();
