@@ -259,14 +259,14 @@
           : des ? [poza(des), deschis ? null : h("span", { class: "semn", text: "?" })]
           : h("span", { class: "em", text: deschis ? (o.lec && o.lec.emoji || "🐟") : "?" });
         cls += des ? " cupoza" : "";
-        var btn = h("button", { class: cls, style: "top:" + top + "px;left:" + left + "px;" + (deschis && !des ? "background:" + z.stea : ""), "aria-label": o.tip === "proba" ? "Proba caietului" : (o.lec ? o.lec.titlu : "Lecție în curând") }, semn,
+        var btn = h("button", { class: cls, style: "top:" + top + "px;left:" + left + "px;" + (deschis && !des ? "background:" + z.stea : ""), "aria-label": o.tip === "proba" ? "Proba caietului" : (o.lec ? o.lec.titlu : "Lecția apare în curând") }, semn,
           facut ? h("span", { class: "stele", text: "⭐".repeat(facut) }) : null);
         if (deschis) btn.addEventListener("click", function () { porneste(o); });
         b.appendChild(btn);
         if (!azi && o.tip === "curand" && tinta === null) {
           tinta = top + offset;
           b.appendChild(h("div", { class: "balon", style: "top:" + (top - 4) + "px;left:" + (left > latime / 2 ? Math.max(8, left - 240) : Math.min(latime - 196, left + 58)) + "px" },
-            "Ai terminat tot ce e gata. Caietul " + (zi_ + 1) + " vine în curând."));
+            "Ai terminat toate lecțiile de până acum. Caietul " + (zi_ + 1) + " apare în curând."));
         }
         if (eAzi) {
           tinta = top + offset;
@@ -285,7 +285,7 @@
       var benzi = d.querySelectorAll(".banda"), ultima = benzi[benzi.length - 1];
       var z6 = ZONE[ZONE.length - 1], sus = CAP + (z6.opriri - 1) * PAS;
       ultima.appendChild(h("div", { class: "balon", style: "top:" + (sus + 86) + "px;left:8px" },
-        "Ai terminat toată coborârea, de la suprafață până în groapă și înapoi.",
+        "Ai terminat toată coborârea, de la suprafață până în groapa oceanului și înapoi.",
         h("button", { text: "🎓 Diploma ta", onclick: diploma })));
       tinta = sus + sus0 - (CAP + z6.opriri * PAS + 30);
     }
@@ -303,13 +303,13 @@
     var s = stare(), f = toateFoto(), gasite = f.filter(function (x) { return s.cele[x.lec.id]; });
     var lista = opriri(), trec = trecute(lista, s.cele), filme = lista.filter(function (o) { return o.tip === "film"; });
     var vazute = filme.filter(function (o) { return trec[o.id]; });
-    var p = h("div", { class: "pagina" }, h("h1", { text: "Catalogul meu" }),
+    var p = h("div", { class: "pagina", style: fundal() }, h("h1", { text: "Catalogul meu" }),
       h("div", { class: "cat-parti" }, [["animale", "📷 Animalele mele"], ["filme", "🎬 Filmele mele"]].map(function (x) {
         return h("button", { class: catParte === x[0] ? "on" : "", text: x[1], onclick: function () { catParte = x[0]; sessionStorage.setItem("bm-cat", catParte); arata(); } });
       })));
     var g = h("div", { class: "grila" });
     if (catParte === "filme") {
-      p.appendChild(h("div", { class: "sub", text: cate(vazute.length, "film deschis", "filme deschise") + " din " + filme.length }));
+      p.appendChild(h("div", { class: "sub", text: cate(vazute.length, "film descoperit", "filme descoperite") + " din " + filme.length }));
       p.appendChild(h("div", { class: "cat-bara" }, h("i", { style: "width:" + Math.round(100 * vazute.length / Math.max(1, filme.length)) + "%" })));
       filme.forEach(function (o, k) {
         var r = ((o.titlu.length + k) % 5 - 2) * 0.6, are = trec[o.id];
@@ -334,6 +334,17 @@
     if (!f.length) p.appendChild(h("div", { class: "sub", text: "Primele fotografii le faci în lecțiile cu animale." }));
     p.appendChild(g); ecran.appendChild(p);
   }
+  // fundalul tuturor paginilor: oceanul pictat al zonei în care e acum, întunecat (aceeași regulă ca în lecții)
+  function zonaAcum() {
+    var s = stare(), lista = opriri(), azi = urmatoarea(lista, s.cele);
+    if (azi) return azi.zona;
+    var f = lista.filter(function (o) { return o.tip !== "film" && s.cele[o.id]; });
+    return f.length ? f[f.length - 1].zona : ZONE[0];
+  }
+  function fundal(z, cat) {
+    z = z || zonaAcum(); cat = cat == null ? .82 : cat;
+    return "background:linear-gradient(rgba(3,22,42," + cat + "),rgba(2,11,34," + Math.min(.97, cat + .1) + "))," + (DES.zone[z.id] ? "url(desene/" + DES.zone[z.id] + ") center top/100% auto no-repeat," : "") + "linear-gradient(" + z.sus + "," + z.jos + ")";
+  }
   // ---------- Acasă: fereastra submarinului (Cristian, 19 dec 2026) ----------
   // Hubloul arată zona în care a ajuns; prin geam trece umbra animalului din lecția următoare (sau un puls de sonar).
   // „Coboară” duce direct la oprirea de azi. Dedesubt: ultima fotografie, ultimul film, seria, „Știai că?”.
@@ -352,7 +363,7 @@
     var max = 10994, poz = Math.min(100, Math.max(2, Math.sqrt(adanc / max) * 100));
     var rigla = h("div", { class: "a-rigla" }, h("span", { class: "a-r0", text: "0 m" }), h("div", { class: "a-ax" }), h("div", { class: "a-tu", style: "top:" + poz + "%", text: "🤿" }), h("span", { class: "a-r1", text: "11 km" }));
     // ce scrie pe butonul mare
-    var sub = !azi ? "Ai terminat tot drumul. Revezi filmele din catalog." : azi.tip === "film" ? (azi.cur ? "Film bonus: " : "Film: ") + azi.titlu
+    var sub = !azi ? "Ai ajuns la capătul drumului. Uită-te din nou la filmele din catalog." : azi.tip === "film" ? (azi.cur ? "Film bonus: " : "Film: ") + azi.titlu
       : azi.tip === "proba" ? "Proba zonei: 10 întrebări" : "Lecția de azi: " + (azi.lec.titlu.indexOf(", ") > 0 ? azi.lec.titlu.split(", ").slice(1).join(", ") : azi.lec.titlu);
     var cob = h("button", { class: "a-coboara", onclick: function () { if (azi) porneste(azi); else { tab = "drum"; sessionStorage.setItem("bm-tab", tab); arata(); } } },
       azi && azi.tip === "film" ? "▶ Pornește filmul" : "Coboară", h("small", { text: sub }));
@@ -366,14 +377,14 @@
         : mic(h("div", { class: "a-em", text: "📷" }), "Catalogul", "e încă gol", null),
       film ? mic(h("img", { src: film.src.replace(/\.mp4$/, ".jpg"), alt: "" }), film.cur ? "Film bonus" : "Ultimul film", "revezi-l", function () { ecranFilm(film.src); })
         : mic(h("div", { class: "a-em", text: "🎬" }), "Filme", "pe drum", null),
-      mic(h("div", { class: "a-em foc", text: serie ? "🔥" : "🌱" }), serie ? cate(serie, "zi la rând", "zile la rând") : "Prima zi", serie ? "mai vino mâine" : "începe azi", null));
+      mic(h("div", { class: "a-em foc", text: serie ? "🔥" : "🌱" }), serie ? cate(serie, "zi la rând", "zile la rând") : "Prima zi", serie ? "vino și mâine" : "începe azi", null));
     // „Știai că?”: un fapt pe zi, din animalele găsite (sau din cele ale zonei, la început)
     var C = window.CATALOG || [], gasite = toateFoto().filter(function (x) { return s.cele[x.lec.id]; }).map(function (x) { return x.p.nume; });
     var din = C.filter(function (c) { return gasite.indexOf(c.nume) >= 0; });
     if (din.length < 3) din = C.slice(0, 8);
     var d0 = new Date(), k = Math.floor((d0 - new Date(d0.getFullYear(), 0, 0)) / 864e5);
     var f = din.length ? din[k % din.length] : null;
-    ecran.appendChild(h("div", { class: "acasa", style: "background:radial-gradient(ellipse at 50% 30%," + z.sus + " 0," + z.jos + " 70%,#020b22 100%)" },
+    ecran.appendChild(h("div", { class: "acasa", style: fundal(z, .55) },
       h("div", { class: "a-sus" }, h("h1", null, t[0], h("small", { text: azi ? (sil ? "Ce animal e afară? Afli în lecția de azi." : t[1]) : t[1] })),
         h("span", { class: "pill", text: "⭐ " + s.stele + " · 🔥 " + serie })),
       h("div", { class: "a-hub-zona" }, hub, rigla),
@@ -431,9 +442,9 @@
       zileR.appendChild(h("div", { class: "eu-zi" + (are ? " da" : "") }, h("div", { class: "hub" }, h("span", { text: are ? "👣" : "" })), numeZile[new Date(t - ZI_INCEPE_LA * 3600000).getDay()]));
     }
     var cifra = function (em, val, nume) { return h("div", { class: "eu-cifra" }, h("i", { text: em }), h("b", { text: String(val) }), h("span", { text: nume })); };
-    ecran.appendChild(h("div", { class: "pagina eu" },
+    ecran.appendChild(h("div", { class: "pagina eu", style: fundal() },
       h("h1", { text: "Jurnalul meu de scufundare" }),
-      h("div", { class: "sub", text: adanc ? cuNume("{N}, cel mai adânc ai ajuns la ", "Cel mai adânc ai ajuns la ") + metri(adanc) + "." : cuNume("{N}, încă n-ai coborât. ", "Încă n-ai coborât. ") + "Prima lecție te așteaptă pe drum." }),
+      h("div", { class: "sub", text: adanc ? cuNume("{N}, cel mai adânc ai ajuns la ", "Cel mai adânc ai ajuns la ") + metri(adanc) + "." : cuNume("{N}, încă n-ai coborât. ", "Încă n-ai coborât. ") + "Prima lecție te așteaptă la începutul drumului." }),
       coloana,
       h("div", { class: "eu-cifre" }, cifra("⭐", s.stele, "stele"), cifra("🪙", s.puncte, "puncte"), cifra("🔥", zileLaRand(s.zile), "zile la rând"), cifra("📖", lectii.length, "lecții terminate")),
       h("h2", { class: "eu-t", text: "Ultimele 7 zile" }), zileR,
@@ -797,7 +808,7 @@
       if (ultima) lec.querySelector(".lpic").appendChild(h("button", { class: "mare gri", style: "margin-top:10px", text: "Vezi diploma", onclick: function () { inchide(); diploma(); } }));
     } else {
       cadru([h("div", { class: "final" }, h("div", { style: "font-size:60px", text: "🤿" }),
-        h("h2", { text: bune + " din 10" }), h("p", { text: cuNume("{N}, ca să treci, îți trebuie 8.", "Ca să treci, îți trebuie 8.") + " Mai citește lecțiile caietului și încearcă din nou." }))],
+        h("h2", { text: bune + " din 10" }), h("p", { text: cuNume("{N}, ca să treci, îți trebuie 8.", "Ca să treci, îți trebuie 8.") + " Mai citește lecțiile din caiet și încearcă din nou." }))],
         h("button", { class: "mare", text: "Înapoi pe drum", onclick: inchide }));
     }
   }
@@ -870,8 +881,8 @@
             .catch(function () {}).then(function () { localStorage.setItem("bm-cod", cod); localStorage.setItem("bm-cod-ok", "1"); d.remove(); arata(); sincronizeaza(); });
           return;
         }
-        msg.textContent = r.status === 429 ? "Prea multe încercări. Mai încearcă peste 15 minute." : "Codul nu e bun. Uită-te încă o dată la litere sau cere-l de la profesoara ta.";
-      }).catch(function () { btn.disabled = false; msg.textContent = "Nu am internet acum. Mai încearcă puțin mai târziu."; });
+        msg.textContent = r.status === 429 ? "Prea multe încercări. Mai încearcă peste 15 minute." : "Codul nu e bun. Mai uită-te o dată la el sau cere-l de la profesoara ta.";
+      }).catch(function () { btn.disabled = false; msg.textContent = "Nu e internet acum. Mai încearcă puțin mai târziu."; });
     };
     btn.addEventListener("click", incearca);
     camp.addEventListener("keydown", function (e) { if (e.key === "Enter") incearca(); });
