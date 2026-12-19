@@ -233,7 +233,8 @@
       var rigla = h("div", { class: "rigla" });
       if (z.de !== null) {
         rigla.appendChild(h("span", { style: "top:58px", text: metri(z.de) }));
-        rigla.appendChild(h("span", { style: "top:" + (inaltime - 24) + "px", text: metri(z.pana) }));
+        // adâncimea de jos o scrie zona următoare, sus; doar ultima zonă de coborâre își scrie și capătul
+        if (z.id === "z5") rigla.appendChild(h("span", { style: "top:" + (inaltime - 24) + "px", text: metri(z.pana) }));
       } else rigla.appendChild(h("span", { style: "top:58px", text: "↑" }));
       b.appendChild(rigla);
       b.appendChild(h("div", { class: "cap" }, "Caietul " + (zi_ + 1) + " · " + z.nume,
