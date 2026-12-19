@@ -1,3 +1,8 @@
-// Video-urile gata (le face Neon; Neo le trece aici după verificare). Cheie -> fișier.
+// Video-urile gata (le face Neon; Neo le trece aici după verificare: foaie de cadre, durată, mărime). Cheie -> fișier.
 window.VIDEO = {
+  "z1-01": "video/z1-01.mp4",
+  "z1-03": "video/z1-03.mp4",
+  "z1-10": "video/z1-10.mp4",
+  "z3-02": "video/z3-02.mp4",
+  "z3-06": "video/z3-06.mp4"
 };

@@ -186,6 +186,15 @@
       d.appendChild(b);
     });
     ecran.appendChild(d);
+    // tot drumul terminat: balon la ultima oprire, cu drumul spre diplomă
+    if (tinta === null && s.cele["proba-z6"]) {
+      var benzi = d.querySelectorAll(".banda"), ultima = benzi[benzi.length - 1];
+      var sus = CAP + LECTII_PE_ZONA * PAS;
+      ultima.appendChild(h("div", { class: "balon", style: "top:" + (sus - 10) + "px;left:" + Math.max(8, Math.round(XS[LECTII_PE_ZONA] * latime) - 240) + "px" },
+        "Ai terminat toată coborârea, de la suprafață până în groapă și înapoi.",
+        h("button", { text: "🎓 Diploma ta", onclick: diploma })));
+      tinta = sus + (ZONE.length - 1) * (CAP + (LECTII_PE_ZONA + 1) * PAS + 30);
+    }
     if (tinta !== null) setTimeout(function () { ecran.scrollTop = Math.max(0, tinta - 200); }, 30);
   }
 
@@ -582,7 +591,7 @@
           h("div", { class: "dip-sus", text: "🌊 🐙 🐋 🦑 🐠" }),
           h("div", { class: "dip-titlu", text: "Diplomă de exploratoare a oceanului" }),
           h("div", { class: "dip-mic", text: "pentru" }), numeAfis,
-          h("p", { text: "care a coborât de la suprafață până în cea mai adâncă groapă a oceanului, la aproape 11.000 de metri, și s-a întors înapoi." }),
+          h("p", { text: "care a coborât de la suprafață până în cea mai adâncă groapă a oceanului, la aproape 11.000 de metri, și s-a întors la suprafață." }),
           h("div", { class: "dip-cifre" },
             h("div", null, h("b", { text: "⭐ " + s.stele }), "stele"),
             h("div", null, h("b", { text: "📷 " + f }), "animale în catalog"),
