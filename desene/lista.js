@@ -57,10 +57,17 @@ window.DESENE = {
   "z5-07": "l-z5-07.webp",
   "z5-08": "l-z5-08.webp",
   "z5-09": "l-z5-09.webp",
-  "z5-10": "l-z5-10.webp"
+  "z5-10": "l-z5-10.webp",
+  "z1-08": "l-z1-08.webp",
+  "z6-01": "l-z6-01.webp",
+  "z6-03": "l-z6-03.webp",
+  "z6-07": "l-z6-07.webp",
+  "z6-08": "l-z6-08.webp",
+  "z6-10": "l-z6-10.webp"
  },
  "animale": {
   "Afalin": "a-afalin.webp",
+  "Broasca țestoasă verde": "a-broasca-testoasa-verde.webp",
   "Căluț de mare": "a-calut-de-mare.webp",
   "Caracatiță": "a-caracatita.webp",
   "Polip de coral": "a-polip-de-coral.webp",
@@ -135,6 +142,12 @@ window.DESENE = {
   "z5-07": "m-z5-07.webp",
   "z5-08": "m-z5-08.webp",
   "z5-09": "m-z5-09.webp",
-  "z5-10": "m-z5-10.webp"
+  "z5-10": "m-z5-10.webp",
+  "z1-08": "m-z1-08.webp",
+  "z6-01": "m-z6-01.webp",
+  "z6-03": "m-z6-03.webp",
+  "z6-07": "m-z6-07.webp",
+  "z6-08": "m-z6-08.webp",
+  "z6-10": "m-z6-10.webp"
  }
 };

@@ -11,7 +11,7 @@ OUT = os.path.join(AICI, "desene")
 
 # fundalul fiecărei zone: două desene puse unul sub altul, topite la mijloc (sus, jos)
 ZONE = {"z1": ("z1-10/s1", "z1-10/s4"), "z2": ("z2-04/s2", "z2-04/s4"), "z3": ("z3-02/s1", "z3-02/s3"),
-        "z4": ("z3-06/s5", "z4-06/s5"), "z5": ("z5-01/s5", "z5-01/s1"), "z6": ("z4-09/s1", "z1-10/s1")}
+        "z4": ("z3-06/s5", "z4-06/s5"), "z5": ("z5-01/s5", "z5-01/s1"), "z6": ("z6-01/s1", "z1-10/s1")}
 
 LECTII = {
     "z1-01": "z1-01/s1", "z1-02": "z1-10/s2", "z1-03": ("z1-03/s4", .45, .45, .7), "z1-04": ("cur-z1/s2", .45, .45, .7),
@@ -26,11 +26,12 @@ LECTII = {
     "z4-01": "cur-z4/s1", "z4-02": "cur-z4/s2", "z4-03": "cur-z4/s3", "z4-04": "cur-z4/s4", "z4-05": "cur-z4/s5",
     "z4-06": "z4-06/s3", "z4-07": "z4-08/s5", "z4-08": "z4-08/s3", "z4-09": "z4-09/s4", "z4-10": "z4-06/s4",
     "z5-01": "z5-01/s1", "z5-02": "z5-02/s3", "z5-03": "cur-z5/s1", "z5-04": ("cur-z5/s2", .55, .72, .7), "z5-05": "z5-01/s4",
-    "z5-06": "z5-06/s4", "z5-07": "z4-09/s5", "z5-08": "z5-02/s4", "z5-09": "z5-06/s3", "z5-10": "cur-z5/s4",
+    "z5-06": "z5-06/s4", "z5-07": "z4-09/s5", "z5-08": "z5-02/s4", "z5-09": "z5-06/s3", "z5-10": "cur-z5/s4", "z1-08": ("z6-03/s3", .32, .72, .62),
+    "z6-01": "z6-01/s1", "z6-03": "z6-03/s3", "z6-07": ("z6-07/s1", .5, .55, .72), "z6-08": ("z6-07/s5", .5, .55, .72), "z6-10": "z1-01/s1",
 }
 
 ANIMALE = {
-    "Afalin": "cur-z1/s2", "Căluț de mare": "cur-z1/s3", "Caracatiță": "cur-z1/s4",
+    "Afalin": "cur-z1/s2", "Broasca țestoasă verde": ("z6-03/s3", .34, .7, .66), "Căluț de mare": "cur-z1/s3", "Caracatiță": "cur-z1/s4",
     "Polip de coral": "cur-z1/s5", "Câinele de mare": "cur-z1/s6", "Crab roșu": "z2-01/s4",
     "Peștele cu cap transparent": "cur-z2/s1", "Calmar uriaș": "cur-z2/s2", "Pește-sabie": "z2-04/s3",
     "Pește-lanternă": "cur-z2/s3", "Meduza-cască": "cur-z2/s5", "Cașalot": "cur-z2/s6",
