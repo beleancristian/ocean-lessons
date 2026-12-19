@@ -12,10 +12,13 @@
 <meta property="og:image" content="https://startcurs.ro/ocean/poza.jpg">
 <meta property="og:url" content="https://startcurs.ro/ocean/">
 <style>
+  /* Lexend: fontul pentru tot ce se citește (făcut ca să ușureze cititul; Cristian, 19 dec 2026: fontul gros „prea greu de citit cursiv”). Găzduit la noi, nu la Google. */
+  @font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(desene/lexend-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Lexend;font-style:normal;font-weight:400 800;font-display:swap;src:url(desene/lexend-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:Titluri;src:url(desene/titluri.woff2) format("woff2");font-display:swap}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
-  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#020b22;color:#fff;overscroll-behavior:none}
+  body{font-family:Lexend,"Segoe UI",system-ui,-apple-system,sans-serif;background:#020b22;color:#fff;overscroll-behavior:none}
   button{font-family:inherit;cursor:pointer}
   #app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
   .ecran{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
@@ -240,8 +243,17 @@
     #app{background:#020b22}
   }
 
+  /* tot ce e mai lung de două-trei cuvinte: Lexend, nu fontul gros */
+  body .lcorp h2,body .fisa b,body .foto b,body .fm-foaie h3,body .balon button,body .j-carte span,body .dip-titlu,body .eu-t{font-family:Lexend,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.01em}
+  body .lcorp h2{font-size:24px;line-height:1.2}
+  body .fisa b{font-size:15px;line-height:1.15}
+  body .foto b{font-size:20px}
+  body .fm-foaie h3{font-size:26px;line-height:1.15}
+  body .eu-t{font-size:20px}
+  .text,.intreb,.opt{letter-spacing:.005em}
+
   /* catalog și eu */
-  .pagina{padding:18px 16px 30px;min-height:100%;background:#04161d;font-family:"Segoe UI",system-ui,sans-serif}
+  .pagina{padding:18px 16px 30px;min-height:100%;background:#04161d}
   .pagina h1{font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin-bottom:4px}
   .pagina .sub{color:#9fd6c0;font-size:15px;margin-bottom:16px}
   .cat-bara{height:10px;border-radius:6px;background:rgba(255,255,255,.14);margin:-6px 0 18px;overflow:hidden}
