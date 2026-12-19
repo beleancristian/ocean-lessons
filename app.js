@@ -35,6 +35,9 @@
     })([].slice.call(arguments, 2));
     return e;
   }
+  // desenele din video-uri (desene/lista.js); fără desen rămâne emoji-ul din caiet
+  var DES = window.DESENE || { zone: {}, lectii: {}, animale: {} };
+  function poza(f, cls) { return f ? h("img", { src: "desene/" + f, alt: "", loading: "lazy", class: cls || "" }) : null; }
   function gol(e) { while (e.firstChild) e.removeChild(e.firstChild); }
   function amesteca(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function metri(m) { return m.toLocaleString("ro-RO") + " m"; }
@@ -150,7 +153,8 @@
     var d = h("div", { class: "drum" }), tinta = null;
     ZONE.forEach(function (z, zi_) {
       var inaltime = CAP + (LECTII_PE_ZONA + 1) * PAS + 30;
-      var b = h("div", { class: "banda", style: "height:" + inaltime + "px;background:linear-gradient(" + z.sus + "," + z.jos + ")" });
+      var fundal = DES.zone[z.id] ? "linear-gradient(" + z.sus + " 0," + z.sus + "00 9%," + z.jos + "00 88%," + z.jos + " 100%),linear-gradient(rgba(0,18,40,.22),rgba(0,18,40,.22)),url(desene/" + DES.zone[z.id] + ") center/cover," : "";
+      var b = h("div", { class: "banda", style: "height:" + inaltime + "px;background:" + fundal + "linear-gradient(" + z.sus + "," + z.jos + ")" });
       var rigla = h("div", { class: "rigla" });
       if (z.de !== null) {
         rigla.appendChild(h("span", { style: "top:58px", text: metri(z.de) }));
@@ -165,8 +169,12 @@
         var facut = s.cele[o.id], eAzi = azi && azi.id === o.id;
         var deschis = facut || eAzi;
         var cls = "st" + (o.tip === "proba" ? " proba" : "") + (facut ? " facut" : eAzi ? " azi" : " lacat");
-        var semn = !deschis ? "🔒" : o.tip === "proba" ? "🏅" : (o.lec.emoji || "🐟");
-        var btn = h("button", { class: cls, style: "top:" + top + "px;left:" + left + "px;" + (deschis ? "background:" + z.stea : ""), "aria-label": o.tip === "proba" ? "Proba caietului" : (o.lec ? o.lec.titlu : "Lecție în curând") }, semn,
+        var des = o.lec && DES.lectii[o.id];
+        var semn = o.tip === "proba" ? h("span", { class: "em", text: deschis ? "🏅" : "🔒" })
+          : des ? [poza(des), deschis ? null : h("span", { class: "semn", text: "?" })]
+          : h("span", { class: "em", text: deschis ? (o.lec && o.lec.emoji || "🐟") : "?" });
+        cls += des ? " cupoza" : "";
+        var btn = h("button", { class: cls, style: "top:" + top + "px;left:" + left + "px;" + (deschis && !des ? "background:" + z.stea : ""), "aria-label": o.tip === "proba" ? "Proba caietului" : (o.lec ? o.lec.titlu : "Lecție în curând") }, semn,
           facut ? h("span", { class: "stele", text: "⭐".repeat(facut) }) : null);
         if (deschis) btn.addEventListener("click", function () { porneste(o); });
         b.appendChild(btn);
@@ -177,8 +185,9 @@
         }
         if (eAzi) {
           tinta = top + zi_ * inaltime;
-          var stanga = left > latime / 2 ? Math.max(8, left - 240) : Math.min(latime - 196, left + 58);
-          b.appendChild(h("div", { class: "balon", style: "top:" + (top - 4) + "px;left:" + stanga + "px" },
+          // balonul stă sub hublou, ca să nu-l acopere
+          var stanga = Math.min(Math.max(8, left - 105), latime - 218);
+          b.appendChild(h("div", { class: "balon jos", style: "top:" + (top + 86) + "px;left:" + stanga + "px;--sag:" + (left - stanga - 9) + "px" },
             o.tip === "proba" ? "Proba caietului: 10 întrebări." : "Azi: " + o.lec.titlu,
             h("button", { text: "Începe", onclick: function () { porneste(o); } })));
         }
@@ -206,11 +215,16 @@
   function catalog() {
     var s = stare(), f = toateFoto(), gasite = f.filter(function (x) { return s.cele[x.lec.id]; });
     var p = h("div", { class: "pagina" }, h("h1", { text: "Catalogul meu" }),
-      h("div", { class: "sub", text: gasite.length + " animale fotografiate din " + f.length }));
+      h("div", { class: "sub", text: gasite.length + " animale fotografiate din " + f.length }),
+      h("div", { class: "cat-bara" }, h("i", { style: "width:" + Math.round(100 * gasite.length / Math.max(1, f.length)) + "%" })));
     var g = h("div", { class: "grila" });
     f.forEach(function (x) {
-      if (s.cele[x.lec.id]) g.appendChild(h("button", { class: "poza", onclick: function () { fisa(x.p); } }, x.p.emoji, h("small", { text: x.p.nume + " · " + metri(x.p.adancime) })));
-      else g.appendChild(h("div", { class: "poza lipsa" }, h("span", { text: x.p.emoji })));
+      var des = DES.animale[x.p.nume], r = (x.p.nume.length % 5 - 2) * 0.6;
+      var chip = des ? poza(des, "chip") : h("span", { class: "chip em", text: x.p.emoji });
+      if (s.cele[x.lec.id]) g.appendChild(h("button", { class: "fisa", style: "transform:rotate(" + r + "deg)", onclick: function () { fisa(x.p); } }, chip,
+        h("b", { text: x.p.nume }), h("small", { text: "📷 " + metri(x.p.adancime) })));
+      else g.appendChild(h("div", { class: "fisa lipsa", style: "transform:rotate(" + r + "deg)" }, chip, h("span", { class: "semn", text: "?" }),
+        h("b", { text: "???" }), h("small", { text: x.lec.id.charAt(1) ? ZONE[+x.lec.id.charAt(1) - 1].nume : "" })));
     });
     if (!f.length) p.appendChild(h("div", { class: "sub", text: "Primele fotografii le faci în lecțiile cu animale." }));
     p.appendChild(g); ecran.appendChild(p);
@@ -218,7 +232,7 @@
   function fisa(p) {
     var d = h("div", { class: "dialog", onclick: function (e) { if (e.target === d) d.remove(); } },
       h("div", { class: "cutie" },
-        h("div", { style: "font-size:64px;text-align:center", text: p.emoji }),
+        DES.animale[p.nume] ? poza(DES.animale[p.nume], "fisa-mare") : h("div", { style: "font-size:64px;text-align:center", text: p.emoji }),
         h("h3", { text: p.nume }), h("p", { text: "Fotografiat la " + metri(p.adancime) + ". " + p.fapt }),
         h("button", { class: "mare", text: "Închide", onclick: function () { d.remove(); } })));
     document.body.appendChild(d);
@@ -548,7 +562,7 @@
     L.fotoArata = true;
     cadru([h("div", { class: "eticheta", text: "Fotografie nouă în catalog" }),
       f.map(function (p) {
-        return h("div", { class: "foto" }, h("div", { class: "em", text: p.emoji }),
+        return h("div", { class: "foto" }, DES.animale[p.nume] ? poza(DES.animale[p.nume], "em-poza") : h("div", { class: "em", text: p.emoji }),
           h("div", null, h("b", { text: p.nume }), h("small", { text: "📷 " + metri(p.adancime) }), h("p", { text: p.fapt })));
       })], h("button", { class: "mare", text: "Mai departe", onclick: final }));
   }

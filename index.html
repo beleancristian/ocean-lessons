@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://startcurs.ro/ocean/poza.jpg">
 <meta property="og:url" content="https://startcurs.ro/ocean/">
 <style>
+  @font-face{font-family:Titluri;src:url(desene/titluri.woff2) format("woff2");font-display:swap}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#020b22;color:#fff;overscroll-behavior:none}
@@ -28,19 +29,30 @@
   .pill{pointer-events:auto;background:rgba(0,25,45,.45);backdrop-filter:blur(4px);border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700}
   .drum{position:relative;margin-top:-56px}
   .banda{position:relative}
-  .banda .cap{position:absolute;left:58px;right:14px;top:58px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
-  .banda .cap small{display:block;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;opacity:.8;margin-top:2px}
+  .banda .cap{position:absolute;left:58px;right:14px;top:56px;font-family:Titluri,"Segoe UI",sans-serif;font-size:24px;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.5)}
+  .banda .cap small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:700;margin-top:4px}
   .rigla{position:absolute;left:0;top:0;bottom:0;width:48px;border-right:1px dashed rgba(255,255,255,.3)}
   .rigla span{position:absolute;left:5px;font-size:11px;font-weight:700;opacity:.85}
-  .st{position:absolute;width:66px;height:66px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3);transform:translateX(-50%)}
-  .st.facut{border:4px solid #fff}
-  .st.azi{border:5px solid #fff;outline:7px solid rgba(255,255,255,.35);animation:puls 1.6s ease-in-out infinite}
-  .st.lacat{background:rgba(255,255,255,.07)!important;border:2px dashed rgba(255,255,255,.28);font-size:20px;box-shadow:none;cursor:default}
-  .st.proba{border-radius:18px}
-  .st .stele{position:absolute;bottom:-20px;font-size:12px;letter-spacing:-1px;white-space:nowrap}
-  @keyframes puls{50%{outline-color:rgba(255,255,255,.08)}}
-  .balon{position:absolute;background:#fff;color:#0b4f86;font-weight:700;font-size:15px;border-radius:14px;padding:9px 12px;width:180px;line-height:1.3;z-index:3}
-  .balon button{margin-top:8px;width:100%;border:0;border-radius:10px;background:#ffd24a;color:#0b3a66;font-weight:800;font-size:16px;padding:9px}
+  /* hublouri: fiecare lecție e o fereastră de submarin prin care se vede animalul ei */
+  .st{position:absolute;width:78px;height:78px;margin-top:-6px;border-radius:50%;border:6px solid #e8b44c;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;background:#0b4f86;
+      box-shadow:inset 0 0 0 2px #8a5a14,0 0 0 2px #8a5a14,0 8px 16px rgba(0,0,0,.45);transform:translateX(-50%);overflow:visible;padding:0}
+  .st img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .st::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.4),rgba(255,255,255,0) 42%);pointer-events:none}
+  .st .em{position:relative;z-index:1}
+  .st .semn{position:relative;z-index:1;font-family:Titluri,sans-serif;font-size:32px;color:#a9bcc8}
+  .st.azi{animation:puls 1.6s ease-in-out infinite}
+  .st.lacat{border-color:#5c6b75;box-shadow:inset 0 0 0 2px #26313a,0 0 0 2px #26313a,0 6px 12px rgba(0,0,0,.35);background:#0d2233!important;cursor:default}
+  .st.lacat .em{font-family:Titluri,sans-serif;font-size:30px;color:#a9bcc8}
+  .st.lacat img{filter:grayscale(.85) brightness(.5) blur(1.2px)}
+  .st.proba{border-radius:22px;background:#6b3fa0}
+  .st.proba.lacat{background:#0d2233!important}
+  .st.proba img{border-radius:16px}
+  .st .stele{position:absolute;bottom:-21px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;letter-spacing:-1px;white-space:nowrap;text-shadow:0 1px 3px #000}
+  @keyframes puls{0%,100%{box-shadow:inset 0 0 0 2px #8a5a14,0 0 0 2px #8a5a14,0 0 0 8px rgba(255,211,106,.55)}50%{box-shadow:inset 0 0 0 2px #8a5a14,0 0 0 2px #8a5a14,0 0 0 20px rgba(255,211,106,0)}}
+  .balon{position:absolute;background:#fff;color:#0b4f86;font-weight:800;font-size:15px;border-radius:16px;padding:11px 13px;width:180px;line-height:1.3;z-index:3;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+  .balon.jos{width:210px;z-index:5}
+  .balon.jos::before{content:"";position:absolute;top:-9px;left:var(--sag,50%);width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px}
+  .balon button{margin-top:9px;width:100%;border:0;border-radius:12px;background:#ffd24a;color:#0b3a66;font-family:Titluri,"Segoe UI",sans-serif;font-size:19px;padding:9px;box-shadow:0 4px 0 #c99a12}
   .lumina{position:absolute;width:4px;height:4px;border-radius:50%;background:#9ff6ff;box-shadow:0 0 9px 3px #4fe3ff;opacity:.8}
 
   /* lecția */
@@ -67,6 +79,7 @@
   .video video{display:block;max-height:46vh;max-width:100%;width:auto;margin:0 auto;background:#000}
   .foto{background:#04161d;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;border:2px solid #7dffb7}
   .foto .em{font-size:54px;line-height:1}
+  .foto .em-poza{width:96px;height:110px;object-fit:cover;border-radius:12px;flex:none}
   .foto b{display:block;font-size:19px}
   .foto small{display:block;font-family:Consolas,monospace;color:#7dffb7;font-size:13px;margin:3px 0 6px}
   .foto p{font-size:15px;line-height:1.4;color:#d8fbe9}
@@ -154,9 +167,22 @@
 
   /* catalog și eu */
   .pagina{padding:18px 16px 30px;min-height:100%;background:#04161d;font-family:"Segoe UI",system-ui,sans-serif}
-  .pagina h1{font-size:24px;margin-bottom:4px}
+  .pagina h1{font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin-bottom:4px}
   .pagina .sub{color:#9fd6c0;font-size:15px;margin-bottom:16px}
-  .grila{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .cat-bara{height:10px;border-radius:6px;background:rgba(255,255,255,.14);margin:-6px 0 18px;overflow:hidden}
+  .cat-bara i{display:block;height:100%;background:#ffd24a;border-radius:6px}
+  .grila{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
+  /* catalog: fiecare animal găsit e o fișă cu desenul lui; cele negăsite stau estompate, cu semnul întrebării */
+  .fisa{position:relative;border:0;background:#f6efdf;color:#123;border-radius:14px;padding:6px 6px 9px;text-align:left;box-shadow:0 6px 14px rgba(0,0,0,.45);font-family:inherit}
+  .fisa .chip{display:block;width:100%;aspect-ratio:320/368;object-fit:cover;border-radius:9px;background:linear-gradient(#1690ba,#0b4f86)}
+  .fisa span.chip{display:flex;align-items:center;justify-content:center;font-size:58px}
+  .fisa b{display:block;font-family:Titluri,"Segoe UI",sans-serif;font-weight:400;font-size:16px;line-height:1.05;margin-top:7px}
+  .fisa small{display:block;font-size:11px;font-weight:800;color:#3d7a99;margin-top:2px}
+  .fisa.lipsa{background:#183441;color:#7fa6b8;cursor:default}
+  .fisa.lipsa .chip{filter:blur(5px) brightness(.32) saturate(.2)}
+  .fisa.lipsa span.chip{filter:brightness(0) opacity(.45);background:none}
+  .fisa .semn{position:absolute;left:0;right:0;top:28%;text-align:center;font-family:Titluri,sans-serif;font-size:50px;color:#a9bcc8}
+  .fisa-mare{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:14px;margin-bottom:12px}
   .poza{aspect-ratio:1;border-radius:10px;border:0;background:#0f3f45;position:relative;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff}
   .poza small{position:absolute;left:6px;right:6px;bottom:5px;font-size:10px;font-family:Consolas,monospace;color:#d8fbe9;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .poza.lipsa{background:#0a2226;font-size:30px;color:#1d5b4f;cursor:default}
@@ -188,6 +214,7 @@
 <script src="continut/caiet-5.js"></script>
 <script src="continut/caiet-6.js"></script>
 <script src="video/lista.js"></script>
+<script src="desene/lista.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
