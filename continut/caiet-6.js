@@ -16,7 +16,7 @@ window.CAIETE.push({
         titlu: "Straturi care nu se amestecă",
         aiNevoie: ["un pahar de plastic transparent", "apă de la robinet", "o lingură de ulei", "un șervețel"],
         pasi: ["Umple paharul până la jumătate cu apă, împreună cu un adult.", "Toarnă deasupra o lingură de ulei și amestecă cu lingura.", "Lasă paharul pe masă și privește 10 secunde. Adună uleiul cu șervețelul, nu-l vărsa în chiuvetă."],
-        ceObservi: "Uleiul urcă singur deasupra, pentru că e mai ușor decât apa. Și în Marea Neagră apa dulce din râuri, mai ușoară, stă deasupra apei sărate.",
+        ceObservi: "Uleiul urcă singur deasupra, pentru că e mai ușor decât apa. Și în Marea Neagră apa mai puțin sărată, mai ușoară, stă deasupra apei sărate.",
         cuAdult: true
       },
       joc: {"tip": "sortare", "cerinta": "Apă cu oxigen sau fără oxigen?", "cutii": ["Are oxigen", "Fără oxigen"], "elemente": [{"emoji": "🏖️", "nume": "Apa de lângă plajă, unde e mică", "cutie": 0}, {"emoji": "🌊", "nume": "Apa de la 50 de metri adâncime", "cutie": 0}, {"emoji": "🕳️", "nume": "Apa de la 300 de metri adâncime", "cutie": 1}, {"emoji": "🚢", "nume": "Apa unde stă corabia veche, la peste 2 kilometri", "cutie": 1}]},
@@ -28,12 +28,12 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Marea Neagră are două straturi de apă. Jos e apă sărată și grea. Ea vine din Marea Mediterană, printr-un canal îngust, numit strâmtoarea Bosfor. Sus stă apa dulce din râuri, ca Dunărea, mai ușoară.",
-          q: "De ce stă apa dulce din râuri deasupra celei din adânc?",
+          text: "Marea Neagră are două straturi de apă. Jos e apă sărată și grea. Ea vine din Marea Mediterană, printr-un canal îngust. Sus e apă mai puțin sărată, pentru că râurile, ca Dunărea, aduc multă apă dulce. Apa de sus e mai ușoară.",
+          q: "De ce stă apa de sus deasupra celei din adânc?",
           opts: ["Pentru că e mai ușoară decât apa sărată", "Pentru că e mai caldă și urcă mereu", "Pentru că un curent puternic o ține sus"],
           ans: 0,
-          dovada: "Sus stă apa dulce din râuri, ca Dunărea, mai ușoară.",
-          vizual: { tip: "imagine", emoji: "💧🧂", text: "apa dulce, mai ușoară, stă peste apa sărată" },
+          dovada: "Apa de sus e mai ușoară.",
+          vizual: { tip: "imagine", emoji: "💧🧂", text: "apa mai puțin sărată stă peste apa sărată" },
           sursa: "https://www.reflexions.uliege.be/cms/c_423483/en/the-black-sea-has-lost-more-than-a-third-of-its-habitable-volume https://uol.de/en/news/article/sulfur-enhances-carbon-storage-in-the-black-sea-1-5160"
         },
         {
