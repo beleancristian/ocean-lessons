@@ -109,7 +109,8 @@
     if (m) {
       if (localStorage.getItem("bm-cod") !== m[1].toUpperCase()) localStorage.removeItem("bm-cod-ok");
       localStorage.setItem("bm-cod", m[1].toUpperCase());
-      history.replaceState(null, "", location.pathname + (RAPID_LINK ? "?rapid=1" : ""));
+      // codul rămâne în adresă: dacă mama pune pagina ca iconiță pe telefon, iconița intră direct cu codul
+      history.replaceState(null, "", location.pathname + "?cod=" + m[1].toUpperCase() + (RAPID_LINK ? "&rapid=1" : ""));
     }
   })();
   function uneste(a, b) {
@@ -125,6 +126,7 @@
     fetch("api.php", { headers: { "X-Cod": cod }, cache: "no-store" })
       .then(function (r) { if (r.status === 403) { localStorage.removeItem("bm-cod-ok"); poarta("Codul acesta nu mai merge. Cere unul nou de la profesoara ta."); throw r.status; } if (!r.ok) throw r.status; return r.json(); })
       .then(function (srv) {
+        if (srv.intrebari) { var vechiQ = localStorage.getItem("bm-intrebari"), nouQ = JSON.stringify(srv.intrebari); localStorage.setItem("bm-intrebari", nouQ); if (vechiQ !== nouQ && !L) arata(); }
         if (srv.nume) { var nou = srv.nume !== prenume(); localStorage.setItem("bm-prenume", srv.nume); if (!localStorage.getItem("bm-nume")) localStorage.setItem("bm-nume", srv.nume); if (nou && !L) arata(); }
         var local = citeste(), server = srv.rez || [], tot = uneste(server, local);
         var schimbat = tot.length !== local.length;
@@ -208,7 +210,7 @@
     b.addEventListener("click", function () { tab = b.dataset.tab; sessionStorage.setItem("bm-tab", tab); arata(); });
   });
   function arata() {
-    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); });
+    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); b.classList.toggle("semn-nou", b.dataset.tab === "eu" && raspunsuriNoi().length > 0); });
     gol(ecran); ecran.scrollTop = 0;
     if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else if (tab === "acasa") acasa(); else drum();
   }
@@ -335,6 +337,35 @@
     if (!f.length) p.appendChild(h("div", { class: "sub", text: "Primele fotografii le faci în lecțiile cu animale." }));
     p.appendChild(g); ecran.appendChild(p);
   }
+  // ---------- întrebările ei („Întreabă ceva despre ocean”) ----------
+  function intrebarile() { try { return JSON.parse(localStorage.getItem("bm-intrebari")) || []; } catch (e) { return []; } }
+  function raspunsuriNoi() { var v = JSON.parse(localStorage.getItem("bm-vazute") || "[]"); return intrebarile().filter(function (q) { return q.raspuns && v.indexOf(q.id) < 0; }); }
+  function sectiuneIntrebari() {
+    var cod = localStorage.getItem("bm-cod"), lista = intrebarile();
+    var camp = h("textarea", { class: "q-camp", maxlength: "300", rows: "3", placeholder: "De exemplu: De ce e apa mării sărată?" });
+    var msg = h("p", { class: "q-msg" }), btn = h("button", { class: "mare", text: "Trimite întrebarea" });
+    btn.addEventListener("click", function () {
+      var t = camp.value.trim();
+      if (t.length < 3) { msg.textContent = "Scrie întâi întrebarea."; return; }
+      if (!cod || LOCAL) { msg.textContent = "Întrebările se trimit doar de pe pagina cu codul tău."; return; }
+      btn.disabled = true; msg.textContent = "Trimit...";
+      fetch("api.php", { method: "POST", headers: { "X-Cod": cod, "Content-Type": "application/json" }, body: JSON.stringify({ intrebare: t }) })
+        .then(function (r) { if (r.status === 429) throw "zi"; if (!r.ok) throw r.status; return r.json(); })
+        .then(function (j) { var l = intrebarile(); l.push(j.intrebare); localStorage.setItem("bm-intrebari", JSON.stringify(l)); arata(); })
+        .catch(function (e) { btn.disabled = false; msg.textContent = e === "zi" ? "Azi ai trimis deja trei întrebări. Mai poți trimite mâine." : "Nu s-a trimis. Încearcă din nou puțin mai târziu."; });
+    });
+    var v = JSON.parse(localStorage.getItem("bm-vazute") || "[]"), noi = [];
+    var carduri = lista.slice().reverse().map(function (q) {
+      if (q.raspuns && v.indexOf(q.id) < 0) noi.push(q.id);
+      return h("div", { class: "q-card" + (q.raspuns ? " are" : "") }, h("p", { class: "q-text", text: "„" + q.text + "”" }),
+        q.raspuns ? h("div", { class: "q-rasp" }, h("small", { text: "Răspunsul de la SmartyKids" }), h("p", { text: q.raspuns })) : h("small", { class: "q-asteapta", text: "Puțină răbdare! Răspunsul vine în câteva zile." }));
+    });
+    if (noi.length) localStorage.setItem("bm-vazute", JSON.stringify(v.concat(noi)));
+    return h("div", { id: "intrebari" }, h("h2", { class: "eu-t", text: "Întrebările mele" }),
+      h("p", { class: "q-sub", text: cuNume("{N}, ai o întrebare despre ocean la care nu ai găsit răspuns în lecții? Scrie-ne și îți răspundem aici.", "Ai o întrebare despre ocean la care nu ai găsit răspuns în lecții? Scrie-ne și îți răspundem aici.") }),
+      camp, msg, btn, carduri);
+  }
+
   // fundalul tuturor paginilor: oceanul pictat al zonei în care e acum, întunecat (aceeași regulă ca în lecții)
   function zonaAcum() {
     var s = stare(), lista = opriri(), azi = urmatoarea(lista, s.cele);
@@ -391,8 +422,13 @@
       h("div", { class: "a-hub-zona" }, hub, rigla),
       h("div", { class: "a-unde" }, h("b", { text: adanc ? "Ești la " + metri(adanc).replace(" m", "") + (adanc >= 20 ? " de metri" : " metri") : "Ești la suprafață" }), h("span", { text: "în " + z.nume.toLowerCase() })),
       cob, trei,
+      (function () {
+        var nr = raspunsuriNoi().length;
+        return h("button", { class: "a-intreaba" + (nr ? " nou" : ""), onclick: function () { tab = "eu"; arata(); setTimeout(function () { var x = document.getElementById("intrebari"); if (x) x.scrollIntoView({ behavior: "smooth" }); }, 60); } },
+          nr ? (nr === 1 ? "💬 Ai primit un răspuns la întrebarea ta!" : "💬 Ai primit " + nr + " răspunsuri la întrebările tale!") : "❓ Întreabă-ne ceva despre ocean");
+      })(),
       f ? h("div", { class: "a-stiai" }, DES.animale[f.nume] ? poza(DES.animale[f.nume]) : h("span", { class: "a-em", text: "🐠" }),
-        h("p", null, h("b", { text: "Știai că? " }), h("small", { text: f.nume }), h("br"), f.ciudat.split(". ")[0].replace(/\.$/, "") + ".")) : null));
+        h("p", null, h("b", { text: "Știai că? " }), h("small", { text: f.nume }), h("br"), f.ciudat)) : null));
   }
 
   // fișa mare a unui animal: desenul, cât de mare e lângă ea, unde trăiește, ce mănâncă, cine îl vânează, ceva ciudat (continut/catalog.js)
@@ -457,6 +493,7 @@
           h("small", { text: z.nume }));
       })),
       s.cele["proba-z6"] ? h("button", { class: "mare", style: "margin-top:18px", text: "🎓 Diploma mea", onclick: diploma }) : null,
+      sectiuneIntrebari(),
       h("button", { class: "mare gri", style: "margin-top:22px", text: localStorage.getItem("bm-sunet") === "nu" ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le",
         onclick: function (e) { var nu = localStorage.getItem("bm-sunet") !== "nu"; localStorage.setItem("bm-sunet", nu ? "nu" : "da");
           e.target.textContent = nu ? "🔇 Sunetele sunt oprite. Pornește-le" : "🔊 Sunetele sunt pornite. Oprește-le"; if (!nu) sunet("bun"); } }),
@@ -662,7 +699,8 @@
       cadru([h("div", { class: "eticheta", text: L.o.lec.titlu }),
         // filmul stă pe drum, înaintea lecției; aici rămâne desenul mare al lecției
         L.i === L.pasi.findIndex(function (x) { return x.tip === "bucata"; }) && (DES.mari || {})[L.o.id] ? poza(DES.mari[L.o.id], "tablou") : null,
-        desen(bb.vizual), h("div", { class: "text", text: bb.text })],
+        // căsuța doar cu emoji nu mai apare la lecțiile care au desen pictat; desenele care compară rămân
+        bb.vizual && bb.vizual.tip === "imagine" && DES.lectii[L.o.id] ? null : desen(bb.vizual), h("div", { class: "text", text: bb.text })],
         h("button", { class: "mare", text: "Am citit, întreabă-mă", onclick: function () { p.citit = true; pas(); } }));
       return;
     }
@@ -779,15 +817,31 @@
     jos.appendChild(h("button", { class: "mare gri", style: "margin-top:10px", text: "Altă dată", onclick: function () { L.i++; pas(); } }));
   }
 
+  // fotografia o face Ana: vede animalul prin vizor, apasă pe aparat, blitz și declanșator, apoi fișa intră în catalog
   function foto() {
     var f = L.o.lec.foto || [];
     if (!f.length || L.fotoArata) return final();
-    L.fotoArata = true; sunet("foto");
-    cadru([h("div", { class: "eticheta", text: cuNume("{N}, ai o fotografie nouă în catalog", "Fotografie nouă în catalog") }),
-      f.map(function (p) {
-        return h("div", { class: "foto" + (DES.animale[p.nume] ? " cupoza" : "") }, DES.animale[p.nume] ? poza(DES.animale[p.nume], "em-poza") : h("div", { class: "em", text: p.emoji }),
-          h("div", null, h("b", { text: p.nume }), h("small", { text: "📷 " + metri(p.adancime) }), h("p", { text: p.fapt })));
-      })], h("button", { class: "mare", text: "Mai departe", onclick: final }));
+    L.fotoArata = true;
+    var facute = 0, jos = h("div", null);
+    var gata = h("button", { class: "mare", text: "Mai departe", onclick: final, style: "display:none" });
+    var carduri = f.map(function (p) {
+      var des = DES.animale[p.nume];
+      var vizor = h("div", { class: "vizor" }, des ? poza(des) : h("div", { class: "em", text: p.emoji }), h("i", { class: "colt c1" }), h("i", { class: "colt c2" }), h("i", { class: "colt c3" }), h("i", { class: "colt c4" }));
+      var loc = h("div", { class: "foto-loc" }, vizor);
+      var btn = h("button", { class: "aparat", "aria-label": "Fotografiază", onclick: function () {
+        btn.disabled = true; sunet("foto");
+        var bl = h("div", { class: "blitz" }); document.body.appendChild(bl); setTimeout(function () { bl.remove(); }, 450);
+        setTimeout(function () {
+          gol(loc);
+          loc.appendChild(h("div", { class: "foto" + (des ? " cupoza" : "") }, des ? poza(des, "em-poza") : h("div", { class: "em", text: p.emoji }),
+            h("div", null, h("b", { text: p.nume }), h("small", { text: "📷 " + metri(p.adancime) }), h("p", { text: p.fapt }))));
+          if (++facute === f.length) { gata.style.display = ""; sunet("bun"); }
+        }, 260);
+      } }, "📷");
+      loc.appendChild(btn);
+      return loc;
+    });
+    cadru([h("div", { class: "eticheta", text: cuNume("{N}, ai găsit " + (f.length > 1 ? "animale noi" : "un animal nou") + ". Fotografiază-" + (f.length > 1 ? "le" : "l") + "!", "Ai găsit " + (f.length > 1 ? "animale noi" : "un animal nou") + ". Fotografiază-" + (f.length > 1 ? "le" : "l") + "!") }), carduri], h("div", null, gata));
   }
 
   function stelePentru(greseli) { return greseli === 0 ? 3 : greseli === 1 ? 2 : 1; }
@@ -879,7 +933,7 @@
         btn.disabled = false;
         if (r.ok) {
           r.json().then(function (j) { if (j.nume) { localStorage.setItem("bm-prenume", j.nume); if (!localStorage.getItem("bm-nume")) localStorage.setItem("bm-nume", j.nume); } })
-            .catch(function () {}).then(function () { localStorage.setItem("bm-cod", cod); localStorage.setItem("bm-cod-ok", "1"); d.remove(); arata(); sincronizeaza(); });
+            .catch(function () {}).then(function () { localStorage.setItem("bm-cod", cod); localStorage.setItem("bm-cod-ok", "1"); d.remove(); arata(); sincronizeaza(); introducere(); });
           return;
         }
         msg.textContent = r.status === 429 ? "Prea multe încercări. Mai încearcă peste 15 minute." : "Codul nu e bun. Mai uită-te o dată la el sau cere-l de la profesoara ta.";
@@ -890,7 +944,26 @@
     document.body.appendChild(d);
     if (localStorage.getItem("bm-cod") && !mesaj) incearca();
   }
+  // introducerea: trei ecrane, doar la prima intrare pe acest telefon (bm-intro)
+  function introducere() {
+    if (localStorage.getItem("bm-intro") || RAPID) return;
+    var pasi = [
+      { img: DES.zone.z1, t: cuNume("Bun venit în submarin, {N}!", "Bun venit în submarin!"), p: "Coborâm împreună prin ocean, de la suprafață până la aproape 11.000 de metri. Pe drum sunt cinci zone, fiecare mai întunecată decât cea de dinainte." },
+      { img: DES.lectii["z1-05"] ? "l-z1-05.webp" : DES.zone.z2, t: "Fiecare lecție te duce mai adânc", p: "Citești puțin, răspunzi la întrebări și te joci. Pentru fiecare lecție fără greșeală primești trei stele. Pe parcurs ai și filmulețe." },
+      { img: DES.animale["Afalin"] || DES.zone.z3, t: "Animalele ajung în catalog", p: "Fotografiezi animalele pe care le găsești, iar ele ajung în catalogul tău. Acolo poți revedea și filmulețele." }
+    ], k = 0;
+    var img = h("div", { class: "intro-img" }), tit = h("h2"), txt = h("p"), puncte = h("div", { class: "intro-puncte" });
+    var btn = h("button", { class: "mare" });
+    var d = h("div", { id: "intro" }, h("div", { class: "intro-foaie" }, img, puncte, tit, txt, btn));
+    var arataPas = function () {
+      var x = pasi[k]; img.style.backgroundImage = x.img ? "url(desene/" + x.img + ")" : ""; tit.textContent = x.t; txt.textContent = x.p;
+      gol(puncte); pasi.forEach(function (_, i) { puncte.appendChild(h("i", { class: i === k ? "on" : "" })); });
+      btn.textContent = k < pasi.length - 1 ? "Mai departe" : "Să coborâm!";
+    };
+    btn.addEventListener("click", function () { if (k < pasi.length - 1) { k++; arataPas(); } else { localStorage.setItem("bm-intro", "1"); d.remove(); } });
+    arataPas(); document.body.appendChild(d);
+  }
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
-  if (LOCAL || localStorage.getItem("bm-cod-ok") === "1") { arata(); sincronizeaza(); }
+  if (LOCAL || localStorage.getItem("bm-cod-ok") === "1") { arata(); sincronizeaza(); introducere(); }
   else poarta();
 })();

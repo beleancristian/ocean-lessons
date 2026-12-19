@@ -97,6 +97,7 @@ const OUT = path.join(__dirname, "capturi");
           else o.click();
           await wait(1450); continue;
         }
+        if (document.querySelector(".aparat:not(:disabled)")) { await odata("vizor", "vizor"); for (const a of document.querySelectorAll(".aparat:not(:disabled)")) a.click(); await wait(400); continue; }
         if (btn("Mai departe")) { if (document.querySelector(".foto")) await odata("foto", "foto"); btn("Mai departe").click(); await wait(80); continue; }
         await wait(300);
       }
