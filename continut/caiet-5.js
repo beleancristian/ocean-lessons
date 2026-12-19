@@ -14,14 +14,14 @@ window.CAIETE.push({
         emoji: "📏",
         titlu: "O groapă de 11 centimetri",
         aiNevoie: ["o foaie", "o riglă", "un creion"],
-        pasi: ["Desenează pe foaie o linie dreaptă de 11 centimetri, de sus în jos.", "Scrie sus „suprafața apei” și jos „fundul gropii”.", "Fiecare centimetru e un kilometru. Coboară cu degetul pe linie, un centimetru pe rând."],
+        pasi: ["Desenează pe foaie o linie dreaptă de 11 centimetri, de sus în jos.", "Scrie sus „suprafața apei” și jos „fundul gropii”.", "Fiecare centimetru e un kilometru. Coboară cu degetul pe linie, câte un centimetru pe rând."],
         ceObservi: "Ai coborât 11 centimetri, adică aproape 11 kilometri adevărați. Atât de adâncă e Groapa Marianelor. Un kilometru are 1.000 de metri.",
         cuAdult: false
       },
       adancime: 10900,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre Groapa Marianelor?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🌊", "nume": "E în Oceanul Pacific", "cutie": 0}, {"emoji": "📏", "nume": "Are doar 2.500 de metri adâncime", "cutie": 1}, {"emoji": "⛵", "nume": "Prima măsurătoare e din anul 1875", "cutie": 0}, {"emoji": "👥", "nume": "Mii de oameni au ajuns în Challenger Deep", "cutie": 1}, {"emoji": "🕳️", "nume": "Măsurătorile de azi dau aproape 11 kilometri", "cutie": 0}], "bravo": "Gata. Acum știi cum e făcută cea mai adâncă groapă."},
       ceCrezi: {
-        q: "Submarinul nostru galben a ajuns deasupra Groapei Marianelor. Farul arată un perete de stâncă ce se pierde în întuneric. Dacă ai pune cel mai înalt munte de pe uscat pe fundul gropii, ar mai ieși vârful din apă?",
+        q: "Submarinul nostru galben a ajuns deasupra Gropii Marianelor. Farul luminează un perete de stâncă care se pierde în întuneric. Dacă ai pune cel mai înalt munte de pe uscat pe fundul gropii, ar mai ieși vârful din apă?",
         opts: ["Da, vârful ar ieși deasupra apei", "Nu, muntele ar rămâne sub apă", "Ar ajunge exact la suprafață"],
         ans: 1,
         explic: "Nu. Everestul ar rămâne sub apă, iar deasupra vârfului ar mai fi peste un kilometru și jumătate de apă."
@@ -37,7 +37,7 @@ window.CAIETE.push({
           sursa: "https://www.ncl.ac.uk/press/articles/archive/2020/03/eurythenes-plasticus-/ https://science.nasa.gov/earth/earth-observatory/new-view-of-the-deepest-trench-77640"
         },
         {
-          text: "Locul cel mai adânc se numește Challenger Deep. Un muzeu din Londra scrie 10.935 de metri, adică aproape 11 kilometri. NASA scrie 10.994, cu vreo 40 de metri mai mult sau mai puțin. Numerele nu sunt chiar la fel.",
+          text: "Locul cel mai adânc se numește Challenger Deep. Un muzeu din Londra spune că are 10.935 de metri, adică aproape 11 kilometri. NASA spune 10.994, cu vreo 40 de metri mai mult sau mai puțin. Numerele nu sunt chiar la fel.",
           q: "Ce spun măsurătorile despre adâncimea gropii?",
           opts: ["Numere puțin diferite, toate aproape de 11 kilometri", "Toate dau exact același număr, la metru", "Numere foarte diferite, de la 5 la 11 kilometri"],
           ans: 0,
@@ -46,11 +46,11 @@ window.CAIETE.push({
           sursa: "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean https://science.nasa.gov/earth/earth-observatory/new-view-of-the-deepest-trench-77640"
         },
         {
-          text: "Prima măsurătoare e din 1875. Oamenii de pe nava britanică Challenger au coborât în apă o frânghie cu o greutate. Au găsit 8.183 de metri. Nu erau siguri de rezultat, așa că au măsurat încă o dată. A ieșit la fel.",
+          text: "Prima măsurătoare e din 1875. Oamenii de pe nava britanică Challenger au coborât în apă o frânghie cu o greutate. Le-au ieșit 8.183 de metri. Nu erau siguri de rezultat, așa că au măsurat încă o dată. A ieșit la fel.",
           q: "Cum e prima măsurătoare, din 1875, față de cele de azi?",
           opts: ["Dă o adâncime mai mică", "Dă o adâncime mai mare", "Dă aceeași adâncime"],
           ans: 0,
-          dovada: "Au găsit 8.183 de metri.",
+          dovada: "Le-au ieșit 8.183 de metri.",
           vizual: { tip: "cantar", stanga: { emoji: "⛵", nume: "în 1875 (metri)", cat: 8183 }, dreapta: { emoji: "🛰️", nume: "azi, după un muzeu din Londra (metri)", cat: 10935 }, text: "azi se măsoară mai adânc decât în 1875" },
           sursa: "https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean https://en.wikipedia.org/wiki/Challenger_expedition"
         },
@@ -79,7 +79,7 @@ window.CAIETE.push({
         cuAdult: false
       },
       adancime: 10900,
-      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre apăsarea din adânc?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "⚖️", "nume": "Jos apasă de peste 1.000 de ori mai tare decât sus", "cutie": 0}, {"emoji": "🌊", "nume": "Apa apasă la fel, și sus, și jos", "cutie": 1}, {"emoji": "🐟", "nume": "Peștele-melc are un balon cu aer în corp", "cutie": 1}, {"emoji": "🫸", "nume": "Presiunea arată cât de tare te apasă apa", "cutie": 0}, {"emoji": "🚗", "nume": "Jos apasă peste o tonă pe un pătrățel cât unghia mică", "cutie": 0}], "bravo": "Gata. Acum știi ce simte un submarin la 11 kilometri adâncime."},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre apăsarea din adânc?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "⚖️", "nume": "Jos apasă de peste 1.000 de ori mai tare decât sus", "cutie": 0}, {"emoji": "🌊", "nume": "Apa apasă la fel, și sus, și jos", "cutie": 1}, {"emoji": "🐟", "nume": "Peștele-melc are un balon cu aer în corp", "cutie": 1}, {"emoji": "🫸", "nume": "Presiunea arată cât de tare te apasă apa", "cutie": 0}, {"emoji": "🚗", "nume": "Jos, apa apasă cu peste o tonă pe un pătrățel cât unghia degetului mic", "cutie": 0}], "bravo": "Gata. Acum știi ce simte un submarin la 11 kilometri adâncime."},
       ceCrezi: {
         q: "Pereții submarinului nostru galben scârțâie încet. Apa din jur apasă peste tot. Cât crezi că apasă jos, pe un pătrățel cât unghia degetului tău mic?",
         opts: ["Cât o portocală", "Cât un câine mare", "Cât o mașină mică"],
@@ -106,11 +106,11 @@ window.CAIETE.push({
           sursa: "https://zmescience.com/science/to-the-bottom-of-the-earth-the-mariana-trench https://www.nationalgeographic.com/science/article/accidental-implosion-yields-new-measurement-for-oceans-deepest-point"
         },
         {
-          text: "Peștii-melc nu au un balon cu aer în corp, cum au mulți pești. Balonul îi ajută pe ceilalți pești să plutească. Un om de știință spune că e greu să ții un gol cu aer. Presiunea e prea mare.",
+          text: "Peștii-melc nu au un balon cu aer în corp, cum au mulți pești. Balonul îi ajută pe ceilalți pești să plutească. Un cercetător spune că e greu să ții aer în corp acolo. Presiunea e prea mare.",
           q: "De ce nu au peștii-melc un balon cu aer în corp?",
-          opts: ["Un gol cu aer e greu de ținut sub presiune", "Aerul lor iese încet afară, prin branhii și piele", "Nu au nevoie să înoate prea mult"],
+          opts: ["Aerul e greu de ținut în corp sub presiune", "Aerul lor iese încet afară, prin branhii și piele", "Nu au nevoie să înoate prea mult"],
           ans: 0,
-          dovada: "e greu să ții un gol cu aer",
+          dovada: "e greu să ții aer în corp acolo",
           vizual: { tip: "imagine", emoji: "🐟🎈", text: "peștele-melc nu are balon cu aer în corp" },
           sursa: "https://www.smithsonianmag.com/smart-news/behold-the-deepest-fish-ever-filmed-180981937/"
         }
@@ -125,7 +125,7 @@ window.CAIETE.push({
         emoji: "🍼",
         titlu: "Sticla cu aer și sticla cu apă",
         aiNevoie: ["două sticle de plastic cu dop", "apă de la robinet"],
-        pasi: ["Închide bine o sticlă goală. Strânge-o ușor cu o mână.", "Umple a doua sticlă cu apă până sus și închide-o bine.", "Strânge-o ușor la fel. Care se strânge mai mult?"],
+        pasi: ["Închide bine o sticlă goală. Strânge-o ușor cu o mână.", "Umple a doua sticlă cu apă până sus și închide-o bine.", "Strânge-o și pe ea la fel de ușor. Care se strânge mai mult?"],
         ceObservi: "Sticla cu aer se strânge puțin, cea cu apă aproape deloc. Peștele-melc nu are balon cu aer în corp, și de aceea presiunea îl strânge mai puțin.",
         cuAdult: false
       },
@@ -133,13 +133,13 @@ window.CAIETE.push({
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre peștele-melc?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🫧", "nume": "Corpul lui e moale ca jeleul", "cutie": 0}, {"emoji": "🐟", "nume": "Are solzi tari pe piele", "cutie": 1}, {"emoji": "🧲", "nume": "Își trage hrana în gură, ca un aspirator", "cutie": 0}, {"emoji": "📏", "nume": "A fost filmat la 8.336 de metri", "cutie": 0}, {"emoji": "👀", "nume": "Are ochi foarte mari", "cutie": 1}], "bravo": "Gata. Ai recunoscut peștele-melc."},
       ceCrezi: {
         q: "Am trecut de 8.000 de metri. Farul prinde un pește mic, care înoată încet. Cum crezi că sunt ochii unui pește din întuneric?",
-        opts: ["Foarte mari, ca să prindă puțină lumină", "Foarte mici", "Mari și lucioși, ca ai unei pisici"],
+        opts: ["Foarte mari, ca să prindă puțina lumină de acolo", "Foarte mici", "Mari și lucioși, ca ai unei pisici"],
         ans: 1,
         explic: "Foarte mici. Peștele-melc are ochi mici, deși trăiește în întuneric."
       },
       bucati: [
         {
-          text: "Cel mai adânc pește filmat a fost un pește-melc. Era un pui mic. Înota spre o capcană cu momeală. L-au filmat la 8.336 de metri, într-o groapă din sudul Japoniei.",
+          text: "Peștele filmat la cea mai mare adâncime a fost un pește-melc. Era un pui mic. Înota spre o capcană cu momeală. L-au filmat la 8.336 de metri, într-o groapă din sudul Japoniei.",
           q: "Ce fel de pește a fost filmat cel mai adânc?",
           opts: ["Un pește-melc mic și tânăr", "Un pește-lanternă adult, din zona amurgului", "Un pește-pescar mare, cu undiță"],
           ans: 0,
@@ -167,7 +167,7 @@ window.CAIETE.push({
         },
         {
           text: "Oamenii de știință cred că peștii nu pot trăi mult mai adânc. Corpul lor are o substanță care îi ajută să reziste presiunii. Între 8.200 și 8.400 de metri, peștii nu mai pot strânge destulă.",
-          q: "Ce cred oamenii de știință despre peștii mai adânci de 8.400 de metri?",
+          q: "Ce cred oamenii de știință despre peștii de la mai mult de 8.400 de metri adâncime?",
           opts: ["Probabil că nu pot trăi acolo", "Trăiesc acolo în număr mare", "Trăiesc acolo, dar sunt mai mari"],
           ans: 0,
           dovada: "Oamenii de știință cred că peștii nu pot trăi mult mai adânc.",
@@ -193,13 +193,13 @@ window.CAIETE.push({
         titlu: "Cât e un amfipod din Challenger Deep",
         aiNevoie: ["o foaie", "o riglă", "un creion"],
         pasi: ["Desenează pe foaie o linie de 5 centimetri.", "Pune lângă ea degetul tău mic, ca să compari.", "Desenează sub ea o linie de 2 centimetri, cât o boabă mare de fasole."],
-        ceObservi: "Un amfipod din Challenger Deep are până la 5 centimetri. Rudele lui obișnuite, de la mal, sunt de mai puțin de jumătate din mărimea asta.",
+        ceObservi: "Un amfipod din Challenger Deep are până la 5 centimetri. Rudele lui obișnuite, de la mal, nu ajung nici la jumătate din mărimea asta.",
         cuAdult: false
       },
       adancime: 10000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre amfipodele din groapă?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🦐", "nume": "Pot mânca lemn căzut în apă", "cutie": 0}, {"emoji": "🌱", "nume": "Mănâncă numai plante vii", "cutie": 1}, {"emoji": "📏", "nume": "Cele din Challenger Deep cresc până la 5 centimetri", "cutie": 0}, {"emoji": "🛡️", "nume": "Au pe corp un strat de gel cu aluminiu", "cutie": 0}, {"emoji": "☀️", "nume": "Trăiesc aproape de suprafață", "cutie": 1}], "bravo": "Gata. Ai aflat cine trăiește pe fundul gropii."},
       ceCrezi: {
-        q: "Am trecut de 10.000 de metri. Pe fund se mișcă ceva mic, în farul submarinului nostru galben. Cât de mare crezi că e un amfipod din groapă?",
+        q: "Am trecut de 10.000 de metri. Pe fund se mișcă ceva mic, în lumina farului submarinului nostru galben. Cât de mare crezi că e un amfipod din groapă?",
         opts: ["Cam cât unghia ta", "Cam cât degetul tău mic", "Cam cât o riglă de școală"],
         ans: 1,
         explic: "Cam cât degetul tău mic. Cele din Challenger Deep ating 5 centimetri."
@@ -215,7 +215,7 @@ window.CAIETE.push({
           sursa: "https://www.nationalgeographic.com/news/2012/8/120828-amphipods-oceans-mariana-trench-wood-science-animals/"
         },
         {
-          text: "Un amfipod din Challenger Deep ajunge la 5 centimetri. Rudele lui obișnuite, de la mal, sunt de mai puțin de jumătate din asta. Lângă Noua Zeelandă, într-o altă groapă, e un amfipod de 28 de centimetri.",
+          text: "Un amfipod din Challenger Deep ajunge la 5 centimetri. Rudele lui obișnuite, de la mal, nu ajung nici la jumătate din mărimea asta. Lângă Noua Zeelandă, într-o altă groapă, e un amfipod de 28 de centimetri.",
           q: "Cum e amfipodul din Challenger Deep față de rudele lui obișnuite?",
           opts: ["Mai mare, de peste două ori", "Cam la fel de mare", "Mai mic, ca să mănânce puțin"],
           ans: 0,
@@ -224,7 +224,7 @@ window.CAIETE.push({
           sursa: "https://www.nationalgeographic.com/news/2012/8/120828-amphipods-oceans-mariana-trench-wood-science-animals/ https://www.nbcnews.com/news/amp/wbna46243225"
         },
         {
-          text: "Jos ajunge foarte puțină hrană de la suprafață. Amfipodele mănâncă aproape orice găsesc. Ele pot mânca și lemn, din copaci căzuți în apă și coborâți pe fund.",
+          text: "Jos ajunge foarte puțină hrană de la suprafață. Amfipodele mănâncă aproape orice găsesc. Ele pot mânca și lemn, din copaci căzuți în apă și ajunși pe fund.",
           q: "Ce pot mânca amfipodele, când nu găsesc altceva?",
           opts: ["Lemn din copaci căzuți în apă", "Numai plancton viu, de la suprafață", "Numai pești mari pe care îi vânează"],
           ans: 0,
@@ -261,7 +261,7 @@ window.CAIETE.push({
         titlu: "Cabina lui Cameron, în foi",
         aiNevoie: ["4 foi A4"],
         pasi: ["Pune pe podea patru foi A4, pe lung, cap la cap.", "O foaie are cam 30 de centimetri, deci rândul are cam 120.", "Cabina lui Cameron era ceva mai îngustă decât rândul tău."],
-        ceObservi: "Cabina lui Cameron avea 109 centimetri lățime, puțin mai puțin decât rândul tău. Atât loc a avut, singur, la 11 kilometri sub apă.",
+        ceObservi: "Cabina lui Cameron avea 109 centimetri lățime, un pic mai puțin decât rândul tău. Atât loc a avut, singur, la 11 kilometri sub apă.",
         cuAdult: false
       },
       adancime: 10900,
@@ -302,7 +302,7 @@ window.CAIETE.push({
         },
         {
           text: "Fundul arăta ca un deșert, cu pereți de stâncă. Cameron a strâns probe și a filmat. Urcarea a durat cam 70 de minute. A ieșit la suprafață la 500 de kilometri de insula Guam.",
-          q: "Cum arăta fundul gropii, după povestea lui Cameron?",
+          q: "Cum arăta fundul gropii, după cum a povestit Cameron?",
           opts: ["Ca un deșert, cu pereți de stâncă", "Plin de pești și crabi, ca un recif", "Plat și neted, fără niciun perete de stâncă"],
           ans: 0,
           dovada: "arăta ca un deșert",
@@ -320,7 +320,7 @@ window.CAIETE.push({
         emoji: "🧵",
         titlu: "Condu o jucărie de departe",
         aiNevoie: ["o sfoară lungă", "o jucărie ușoară", "un scaun"],
-        pasi: ["Leagă un capăt al sforii de jucărie.", "Pune jucăria sub scaun, cu sfoara lăsată lungă.", "Stai în spatele scaunului și trage ușor sfoara, fără să te uiți."],
+        pasi: ["Leagă o sfoară de o jucărie.", "Pune jucăria sub scaun, cu sfoara lăsată lungă.", "Stai în spatele scaunului și trage ușor sfoara, fără să te uiți."],
         ceObservi: "Ai mutat o jucărie de la distanță, printr-un fir. Piloții robotului Nereus făceau asta de pe o navă, iar un fir subțire ducea imaginile.",
         cuAdult: false
       },
@@ -380,12 +380,12 @@ window.CAIETE.push({
         emoji: "🟦",
         titlu: "29 de pătrate din 100",
         aiNevoie: ["un caiet cu pătrățele", "un creion albastru"],
-        pasi: ["Ia o foaie cu pătrățele și încadrează un pătrat de 10 pătrățele pe lat și 10 pe înalt.", "Colorează cu albastru 29 de pătrățele, în rânduri.", "Uită-te la pătrățelele rămase albe."],
+        pasi: ["Ia o foaie cu pătrățele și încadrează un pătrat de 10 pătrățele pe lățime și 10 pe înălțime.", "Colorează cu albastru 29 de pătrățele, în rânduri.", "Uită-te la pătrățelele rămase albe."],
         ceObservi: "Cele 29 de pătrățele albastre sunt partea de fund care e pe hartă, cam 3 din 10. Pătrățelele albe sunt partea care nu e încă pe hartă.",
         cuAdult: false
       },
       adancime: 8000,
-      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre harta fundului oceanului?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🗺️", "nume": "Harta arată dealurile și văile de sub apă", "cutie": 0}, {"emoji": "🚢", "nume": "Navele fac harta cu un aparat numit sonar", "cutie": 0}, {"emoji": "🔢", "nume": "Pe hartă e cam 3 din 10 din fundul oceanului", "cutie": 0}, {"emoji": "👀", "nume": "Oamenii au văzut aproape tot fundul adânc", "cutie": 1}, {"emoji": "🌏", "nume": "Seabed 2030 vrea harta doar pentru Pacific", "cutie": 1}], "bravo": "Gata. Încă ne rămâne mult de descoperit."},
+      joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre harta fundului oceanului?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🗺️", "nume": "Harta arată dealurile și văile de sub apă", "cutie": 0}, {"emoji": "🚢", "nume": "Navele fac harta cu un aparat numit sonar", "cutie": 0}, {"emoji": "🔢", "nume": "Pe hartă sunt cam 3 părți din 10 din fundul oceanului", "cutie": 0}, {"emoji": "👀", "nume": "Oamenii au văzut aproape tot fundul adânc", "cutie": 1}, {"emoji": "🌏", "nume": "Seabed 2030 vrea harta doar pentru Pacific", "cutie": 1}], "bravo": "Gata. Încă ne rămâne mult de descoperit."},
       ceCrezi: {
         q: "Pe ecranul submarinului nostru galben apare harta fundului. Multe locuri sunt goale. Ce crezi că folosesc navele ca să facă harta fundului?",
         opts: ["Un sonar, care trimite sunete în apă", "Camere de filmat, coborâte pe cablu", "O sfoară lungă cu o piatră"],
@@ -412,11 +412,11 @@ window.CAIETE.push({
           sursa: "https://oceanexplorer.noaa.gov/facts/explored.html"
         },
         {
-          text: "Imaginează-ți fundul adânc tăiat în 100.000 de bucăți. Oamenii au văzut cu ochii mai puțin de una. E mai puțin decât un fir de nisip dintr-o mână plină.",
+          text: "Imaginează-ți fundul adânc tăiat în 100.000 de bucăți. Oamenii au văzut cu ochii lor mai puțin de una. E mai puțin decât un fir de nisip dintr-o mână plină.",
           q: "Cât din fundul adânc au văzut oamenii cu ochii lor?",
           opts: ["Aproape nimic, cât un fir de nisip dintr-o mână", "Cam jumătate din tot fundul adânc de pe Pământ", "Aproape tot"],
           ans: 0,
-          dovada: "Oamenii au văzut cu ochii mai puțin de una.",
+          dovada: "Oamenii au văzut cu ochii lor mai puțin de una.",
           vizual: { tip: "imagine", emoji: "👀🌊", text: "aproape tot fundul adânc nu a fost văzut" },
           sursa: "https://oceanexplorer.noaa.gov/facts/explored.html"
         },
@@ -446,7 +446,7 @@ window.CAIETE.push({
       adancime: 7500,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre animalele găsite de curând?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🟣", "nume": "Peștele-melc mov are cam 9 centimetri", "cutie": 0}, {"emoji": "🎣", "nume": "Toți cei trei pești au fost prinși", "cutie": 1}, {"emoji": "🦐", "nume": "Numele plasticus vine de la plasticul din corpul lui", "cutie": 0}, {"emoji": "🌎", "nume": "Groapa Atacama e lângă America de Sud", "cutie": 0}, {"emoji": "🪨", "nume": "Peștii noi au solzi tari, ca de armură", "cutie": 1}], "bravo": "Gata. Ai ținut minte ce s-a găsit de curând."},
       ceCrezi: {
-        q: "Farul submarinului nostru galben prinde un animal pe care poate nu l-a mai văzut nimeni. Cât din animalele oceanului crezi că nu au fost încă descoperite?",
+        q: "Farul submarinului nostru galben prinde un animal pe care poate nu l-a mai văzut nimeni. Câte dintre animalele oceanului crezi că nu au fost încă descoperite?",
         opts: ["Cam 1 din 10, aproape toate sunt găsite", "Cam 1 din 2", "Cam 2 din 3, poate chiar mai multe"],
         ans: 2,
         explic: "Cam 2 din 3, poate chiar mai multe. Oamenii de știință estimează că cele mai multe nu sunt încă descoperite."
@@ -471,7 +471,7 @@ window.CAIETE.push({
           sursa: "https://www.popsci.com/new-species-snailfish-deep-trenches/"
         },
         {
-          text: "În 2020, oamenii de știință au găsit și au numit un amfipod nou. Trăiește în Groapa Marianelor. Înăuntrul lui era plastic, de felul celui din sticlele de apă. L-au numit Eurythenes plasticus, adică „de la plastic”.",
+          text: "În 2020, cercetătorii au găsit un amfipod nou și i-au dat un nume. Trăiește în Groapa Marianelor. Înăuntrul lui era plastic, la fel ca cel din sticlele de apă. L-au numit Eurythenes plasticus, adică „de la plastic”.",
           q: "De ce se numește noul amfipod plasticus?",
           opts: ["Au găsit plastic în corpul lui", "Trăiește în sticle de plastic aruncate", "Are corpul lucios ca plasticul"],
           ans: 0,
@@ -480,8 +480,8 @@ window.CAIETE.push({
           sursa: "https://www.ncl.ac.uk/press/articles/archive/2020/03/eurythenes-plasticus-/"
         },
         {
-          text: "Oamenii de știință au făcut calcule. În ocean sunt între 700.000 și un milion de feluri de ființe vii. Cam două treimi, poate chiar mai multe, nu sunt încă descoperite. În fiecare an se acceptă aproape 2.000 de feluri noi.",
-          q: "Câte feluri noi se acceptă în fiecare an?",
+          text: "Oamenii de știință au făcut calcule. În ocean sunt între 700.000 și un milion de feluri de ființe vii. Cam două treimi, poate chiar mai multe, nu sunt încă descoperite. În fiecare an se confirmă aproape 2.000 de feluri noi.",
+          q: "Câte feluri noi se confirmă în fiecare an?",
           opts: ["Aproape 2.000", "Aproape 20", "Aproape 200.000"],
           ans: 0,
           dovada: "aproape 2.000 de feluri noi",
@@ -507,7 +507,7 @@ window.CAIETE.push({
         emoji: "👁️",
         titlu: "Cercetătoarea de la fereastră",
         aiNevoie: ["o hârtie", "un creion", "un ceas sau un cronometru"],
-        pasi: ["Stai lângă o fereastră închisă, cu hârtia și creionul.", "Uită-te afară timp de 2 minute și notează tot ce se mișcă.", "Citește-ți lista și numără cât de multe lucruri ai văzut."],
+        pasi: ["Stai lângă o fereastră închisă, cu hârtia și creionul.", "Uită-te afară timp de 2 minute și notează tot ce se mișcă.", "Citește-ți lista și numără câte lucruri ai văzut."],
         ceObservi: "Așa lucrează și cei de pe navă: privesc imaginile care vin și notează ce văd. Echipa din Atacama a strâns peste patru zile și patru nopți de filmări.",
         cuAdult: false
       },
@@ -521,11 +521,11 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "O cercetătoare a povestit o expediție de nouă zile, din 2024. A avut un schimb de lucru dimineața devreme și unul noaptea. Nava lucrează și în timp ce dormi tu.",
+          text: "O cercetătoare a povestit despre o expediție de nouă zile, din 2024. A avut o tură dimineața devreme și una noaptea. Nava lucrează și în timp ce dormi tu.",
           q: "Când a lucrat cercetătoarea pe navă?",
           opts: ["Dimineața devreme și noaptea", "Numai la prânz, când e soare mare", "Numai după-amiaza"],
           ans: 0,
-          dovada: "un schimb de lucru dimineața devreme și unul noaptea",
+          dovada: "o tură dimineața devreme și una noaptea",
           vizual: { tip: "imagine", emoji: "🌙🚢", text: "schimburi de lucru, dimineața devreme și noaptea" },
           sursa: "https://www.ncei.noaa.gov/news/NCEIScientistatSea"
         },
@@ -539,7 +539,7 @@ window.CAIETE.push({
           sursa: "https://www.ncei.noaa.gov/news/NCEIScientistatSea"
         },
         {
-          text: "În Groapa Atacama, echipa a trimis camere să coboare de 27 de ori. Filmările ajung la peste patru zile și patru nopți la rând. Mai sunt 11.000 de poze.",
+          text: "În Groapa Atacama, echipa a coborât camere pe fund de 27 de ori. Toate filmările la un loc țin peste patru zile și patru nopți. Pe lângă ele, mai au și 11.000 de poze.",
           q: "De câte ori au coborât camerele?",
           opts: ["De 27 de ori", "De 7 ori", "De 270 de ori"],
           ans: 0,
@@ -548,7 +548,7 @@ window.CAIETE.push({
           sursa: "https://www.popsci.com/new-species-snailfish-deep-trenches/"
         },
         {
-          text: "Unele camere de adâncime coboară fără cablu, doar din greutatea lor. Jos filmează animalele care vin la momeală. Apoi nava le trimite un semnal prin apă. Ele lasă greutățile jos și urcă singure.",
+          text: "Unele camere de adâncime coboară fără cablu, trase în jos de niște greutăți. Jos filmează animalele care vin la momeală. Apoi nava le trimite un semnal prin apă. Ele lasă greutățile jos și urcă singure.",
           q: "Cum urcă o cameră de pe fund?",
           opts: ["Lasă jos niște greutăți și urcă singură", "Nava o trage în sus cu un cablu lung", "Un robot o ridică de pe fund"],
           ans: 0,
@@ -582,15 +582,15 @@ window.CAIETE.push({
       bucati: [
         {
           text: "Cineva a spus că a văzut un pește plat sub 10.000 de metri. Oamenii se îndoiesc de asta. Poate era un castravete de mare, un animal fără oase.",
-          q: "Cât de sigur e un pește plat văzut sub 10.000 de metri?",
-          opts: ["Nu e sigur, oamenii se îndoiesc de el", "E sigur, a fost filmat de multe ori", "E sigur, a fost prins și adus sus"],
+          q: "E sigur că s-a văzut un pește plat sub 10.000 de metri?",
+          opts: ["Nu e sigur, oamenii se îndoiesc de asta", "E sigur, a fost filmat de multe ori", "E sigur, a fost prins și adus sus"],
           ans: 0,
           dovada: "Oamenii se îndoiesc de asta",
           vizual: { tip: "adancime", metri: 10000 },
           sursa: "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html"
         },
         {
-          text: "Cam două treimi din animalele oceanului nu sunt încă descoperite. Poate sunt chiar mai multe. Nu știm încă ce fel de animale ar fi ele.",
+          text: "Cam două treimi din animalele oceanului nu sunt încă descoperite. Poate sunt chiar mai multe. Nu știm încă ce fel de animale sunt.",
           q: "Ce spun oamenii de știință despre animalele încă necunoscute?",
           opts: ["Sunt cam două treimi, poate chiar mai multe", "Sunt foarte puține, sub o zecime", "Sunt toate prea mici și prea ascunse ca să le găsim"],
           ans: 0,
@@ -607,7 +607,7 @@ window.CAIETE.push({
           sursa: "https://www.nationalgeographic.com/science/article/accidental-implosion-yields-new-measurement-for-oceans-deepest-point https://www.rmg.co.uk/stories/ocean/challenger-deep-deepest-point-ocean https://science.nasa.gov/earth/earth-observatory/new-view-of-the-deepest-trench-77640"
         },
         {
-          text: "Cercetătorii oceanului spun că explorarea înseamnă să cauți lucruri neobișnuite și neașteptate. Aproape tot fundul adânc n-a fost văzut de oameni.",
+          text: "Cercetătorii oceanului spun că explorarea înseamnă să cauți lucruri neobișnuite și neașteptate. Cea mai mare parte din fundul adânc n-a fost văzută încă de oameni.",
           q: "Ce caută exploratorii în adânc?",
           opts: ["Lucruri neobișnuite și neașteptate", "Doar lucruri pe care le știm deja", "Doar animale mari, ușor de văzut"],
           ans: 0,
