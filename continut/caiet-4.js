@@ -15,53 +15,53 @@ window.CAIETE.push({
         titlu: "Cât de rece e jos",
         aiNevoie: ["un pahar", "apă rece din frigider"],
         pasi: ["Toarnă apă rece din frigider într-un pahar.", "Ține paharul în mâini cât numeri până la 10.", "Gândește-te: pe fundul oceanului apa e la fel de rece sau mai rece."],
-        ceObservi: "Apa din frigider îți răcește mâinile. Pe fundul oceanului apa are sub 4 grade și nu se încălzește niciodată, nici vara. Animalele de acolo trăiesc tot timpul în frig.",
+        ceObservi: "Apa din frigider îți răcește mâinile. Pe fundul oceanului apa are sub 4 grade, aproape ca gheața. Animalele de acolo trăiesc tot timpul în frig.",
         cuAdult: false
       },
       adancime: 4000,
-      joc: {"tip": "sortare", "cerinta": "Câmpia adâncă: așa e sau nu e așa?", "cutii": ["Așa e", "Nu e așa"], "elemente": [{"emoji": "🛣️", "nume": "Foarte plată", "cutie": 0}, {"emoji": "🟫", "nume": "Acoperită cu mâl", "cutie": 0}, {"emoji": "🧊", "nume": "Apă aproape înghețată", "cutie": 0}, {"emoji": "☀️", "nume": "Lumină de la soare", "cutie": 1}, {"emoji": "⛰️", "nume": "Plină de munți abrupți", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Câmpia adâncă: așa e sau nu e așa?", "cutii": ["Așa e", "Nu e așa"], "elemente": [{"emoji": "🛣️", "nume": "Fundul e foarte plat", "cutie": 0}, {"emoji": "🟫", "nume": "E acoperită cu mâl", "cutie": 0}, {"emoji": "🧊", "nume": "Apa e aproape înghețată", "cutie": 0}, {"emoji": "❄️", "nume": "Hrana cade de sus", "cutie": 0}, {"emoji": "☀️", "nume": "Ajunge lumină de la soare", "cutie": 1}, {"emoji": "🌱", "nume": "Hrana crește din plante de pe fund", "cutie": 1}]},
       ceCrezi: {
-        q: "Submarinul nostru a trecut de 4.000 de metri și a aprins farul. Cum crezi că arată locul în care ajungem?",
-        opts: ["Un loc plin de stânci ascuțite și crăpături", "O câmpie lată și aproape netedă", "O plajă cu nisip auriu"],
-        ans: 1,
-        explic: "O câmpie lată și aproape netedă, acoperită cu mâl, adică noroi moale."
+        q: "Submarinul tău galben a trecut de 4.000 de metri și aprinde farul. Afară nu ajunge nicio rază de soare. Cât de rece crezi că e apa?",
+        opts: ["Aproape înghețată", "Călduță, ca într-o cadă", "Rece, ca apa unui lac vara"],
+        ans: 0,
+        explic: "Aproape înghețată: are sub 4 grade, chiar și vara."
       },
       bucati: [
         {
-          text: "Submarinul nostru a coborât sub 4.000 de metri. Aici începe câmpia adâncă, adică fundul oceanului. Ea ține până la 6.000 de metri. Sunt 2.000 de metri, cam cât 6 Turnuri Eiffel puse unul peste altul.",
-          q: "Până la ce adâncime ține câmpia adâncă?",
-          opts: ["Până la 5.000 de metri", "Până la 6.000 de metri", "Până la 11.000 de metri"],
-          ans: 1,
-          dovada: "Ea ține până la 6.000 de metri.",
+          text: "Aici începe câmpia adâncă, între 4.000 și 6.000 de metri adâncime. Ea acoperă cea mai mare parte din fundul oceanului. Diferența e de 2.000 de metri. Cât 6 Turnuri Eiffel puse unul peste altul.",
+          q: "Între ce adâncimi se întinde câmpia adâncă?",
+          opts: ["Între 4.000 și 6.000 de metri", "Între 1.000 și 4.000 de metri", "Între 6.000 și 11.000 de metri"],
+          ans: 0,
+          dovada: "Aici începe câmpia adâncă, între 4.000 și 6.000 de metri adâncime.",
           vizual: { tip: "adancime", metri: 6000 },
-          sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean"
+          sursa: "https://noaa.gov/jetstream/ocean/layers-of-ocean https://www.noaa.gov/ocean-floor-features-resource-collection"
         },
         {
-          text: "Fundul câmpiei e unul dintre cele mai plate locuri de pe Pământ. Imaginează-ți că mergi 300 de metri, cam cât 3 terenuri de fotbal. De obicei ai urca cel mult cât o riglă de 30 de centimetri.",
-          q: "Cum e fundul câmpiei adânci în cele mai multe locuri?",
-          opts: ["Foarte plat, aproape fără pante", "Plin de dealuri mari, unul după altul", "Cu trepte late, ca o scară"],
+          text: "Fundul câmpiei e în multe locuri mai plat decât o clătită. Imaginează-ți că mergi 300 de metri, cam cât 3 terenuri de fotbal. Urci cel mult cât o riglă de 30 de centimetri.",
+          q: "Cum e fundul câmpiei adânci în multe locuri?",
+          opts: ["Foarte plat, aproape fără urcușuri", "Plin de dealuri mari, unul după altul", "Cu trepte late, ca o scară"],
           ans: 0,
-          dovada: "unul dintre cele mai plate locuri de pe Pământ",
+          dovada: "mai plat decât o clătită",
           vizual: { tip: "cantar", stanga: { emoji: "📏", nume: "cât urci pe 300 de metri (centimetri)", cat: 30 }, dreapta: { emoji: "🥅", nume: "cât mergi (centimetri)", cat: 30000 }, text: "pe 300 de metri urci cel mult cât o riglă" },
           sursa: "https://utmsi.utexas.edu/science-and-the-sea/radio-program/abyssal-plains/"
         },
         {
-          text: "În multe locuri, fundul e acoperit cu mâl, adică noroi moale. Mâlul se strânge foarte încet, de-a lungul multor ani. În unele locuri, stratul de mâl e gros de sute de metri.",
+          text: "În multe locuri, fundul e acoperit cu mâl, adică noroi moale. Mâlul se strânge foarte încet, de-a lungul multor ani. În unele locuri, mâlul e mai gros decât un Turn Eiffel pus în picioare.",
           q: "Ce este mâlul de pe fundul oceanului?",
-          opts: ["Noroi moale, strâns încet în timp", "Nisip uscat, adus de vânt de pe uscat", "Piatră tare, dar rece"],
+          opts: ["Noroi moale, strâns încet în timp", "Nisip fin, adus de valuri de pe plajă", "Cenușă căzută de la vulcani"],
           ans: 0,
           dovada: "fundul e acoperit cu mâl, adică noroi moale",
           vizual: { tip: "imagine", emoji: "🟫🌊", text: "mâl: noroi moale pe fundul oceanului" },
-          sursa: "https://utmsi.utexas.edu/science-and-the-sea/radio-program/abyssal-plains/ https://oceanexplorer.noaa.gov/ocean-facts/"
+          sursa: "https://utmsi.utexas.edu/science-and-the-sea/radio-program/abyssal-plains/"
         },
         {
-          text: "Apa de aici e aproape înghețată, sub 4 grade. Nu ajunge nicio rază de soare. Hrana cade de sus, ca zăpada marină din caietul 3. Unele animale mănâncă doar o dată la câteva luni.",
+          text: "Apa de aici are sub 4 grade, aproape ca gheața. Nu ajunge nicio rază de soare. Hrana cade de sus, ca zăpada marină din caietul 3.",
           q: "Cum ajunge hrana la animalele din câmpia adâncă?",
-          opts: ["Cade de sus, ca o ninsoare", "O vânează la suprafață", "O cresc din plante de pe fund"],
+          opts: ["Cade de sus, ca o ninsoare", "O aduc peștii mari de la suprafață", "Crește din plante mici de pe fund"],
           ans: 0,
           dovada: "Hrana cade de sus, ca zăpada marină din caietul 3.",
           vizual: { tip: "lant", pasi: [{ emoji: "❄️", nume: "zăpada marină cade de sus" }, { emoji: "🦐", nume: "animalele de pe fund" }] },
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/the-deep-ocean-is-more-dynamic-than-you-think/ https://utmsi.utexas.edu/science-and-the-sea/radio-program/abyssal-plains/"
+          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/the-deep-ocean-is-more-dynamic-than-you-think/ https://noaa.gov/jetstream/ocean/layers-of-ocean"
         }
       ],
       foto: []
@@ -74,21 +74,21 @@ window.CAIETE.push({
         emoji: "📏",
         titlu: "Un castravete-porc mărime naturală",
         aiNevoie: ["o riglă", "hârtie", "un creion"],
-        pasi: ["Cu rigla, desenează pe hârtie o linie de 17 centimetri.", "Desenează în jurul liniei un corp moale, ca un cârnat gros.", "Adaugă dedesubt picioare lungi și subțiri."],
-        ceObservi: "Un castravete-porc mare are cel mult 17 centimetri, cam cât un telefon. Stă pe picioare lungi, deasupra mâlului pe care îl mănâncă.",
+        pasi: ["Cu rigla, desenează pe hârtie o linie de 17 centimetri.", "Desenează în jurul liniei un corp moale, ca un cârnat gros.", "Desenează dedesubt picioare lungi, ca niște catalige, groase și rotunjite la capăt."],
+        ceObservi: "Cel mai mare castravete-porc are 17 centimetri, mai mult de jumătate de riglă. Stă pe picioare lungi, umflate cu apă, deasupra mâlului moale.",
         cuAdult: false
       },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Adevărat sau fals, despre castraveții de mare?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🐛", "nume": "Sunt animale, nu legume", "cutie": 0}, {"emoji": "🦔", "nume": "Au țepi ca ariciul de mare", "cutie": 1}, {"emoji": "🟫", "nume": "Mănâncă mâl", "cutie": 0}, {"emoji": "🥒", "nume": "Castravetele-porc are 1,5 metri", "cutie": 1}, {"emoji": "🌊", "nume": "Unul înoată des", "cutie": 0}]},
       ceCrezi: {
-        q: "Farul submarinului arată niște bulgări moi care se mișcă încet pe mâl. Ce crezi că fac ei acolo?",
-        opts: ["Mănâncă mâlul de sub ei", "Își păzesc ouăle de peștii flămânzi", "Vânează pești mici"],
-        ans: 0,
-        explic: "Mănâncă mâlul. În el sunt bucățele de hrană căzute de sus."
+        q: "Am ajuns pe fund. Farul submarinului tău galben arată niște bulgări moi, care se plimbă încet pe mâl. Cât de mari crezi că sunt?",
+        opts: ["Cât unghia ta", "Mai mult de jumătate de riglă", "Mai mari decât tine"],
+        ans: 1,
+        explic: "Cei mai mari au 17 centimetri, mai mult de jumătate de riglă."
       },
       bucati: [
         {
-          text: "Castraveții de mare sunt animale, nu legume. Sunt rude îndepărtate cu steaua de mare și cu ariciul de mare. Pielea lor e moale, nu au țepi. În lume sunt peste o mie de feluri.",
+          text: "Castraveții de mare sunt animale, nu legume. Sunt rude îndepărtate cu steaua de mare și cu ariciul de mare. Au piele moale, ca din piele de geantă, și nu au țepi. În lume sunt peste o mie de feluri.",
           q: "Ce sunt castraveții de mare?",
           opts: ["Animale, rude cu steaua de mare", "Plante moi, care cresc pe fund, ca algele", "Pești fără solzi"],
           ans: 0,
@@ -97,31 +97,31 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/seacuke.html"
         },
         {
-          text: "Un castravete de mare trăiește în câmpia adâncă: castravetele-porc, între 1.000 și 6.000 de metri. Stă pe picioare lungi, deasupra mâlului. Ajunge cel mult la 17 centimetri, cam cât un telefon.",
+          text: "Castravetele-porc stă pe picioare lungi, ca niște catalige, deasupra mâlului moale. Picioarele lui se umflă și se dezumflă cu apă. Ajunge cel mult la 17 centimetri. Uneori duce pe el pui de crab.",
           q: "Cum stă castravetele-porc pe fund?",
-          opts: ["Pe picioare lungi, peste mâl", "Îngropat în mâl, ca o scoică", "Prins de o stâncă, ca un coral"],
+          opts: ["Pe picioare lungi, deasupra mâlului", "Îngropat în mâl, cu doar gura afară", "Lipit de o stâncă, ca un melc"],
           ans: 0,
-          dovada: "Stă pe picioare lungi, deasupra mâlului.",
+          dovada: "stă pe picioare lungi, ca niște catalige, deasupra mâlului moale",
           vizual: { tip: "marime", emoji: "🥒", metri: 0.17, nume: "castravetele-porc, cel mult" },
-          sursa: "https://www.mbari.org/animal/sea-pig/"
+          sursa: "https://www.mbari.org/animal/sea-pig/ https://interactiveoceans.washington.edu/05/2023/sea-pig/"
         },
         {
-          text: "Castraveții de mare mănâncă mâl. În mâl sunt bucățele de plante și animale moarte, căzute de sus. Cu niște picioare mici din jurul gurii, ei adună bucățelele de hrană.",
+          text: "Castraveții de mare mănâncă mâl. În mâl sunt bucățele de plante și animale moarte, căzute de sus. Cu picioarele mici din jurul gurii, ei adună bucățelele. Cam ca râmele de pe uscat, ajută hrana să se întoarcă în ocean.",
           q: "De ce mănâncă castraveții de mare mâl?",
           opts: ["În mâl sunt resturi de hrană", "Mâlul îi ajută să stea pe loc, pe fund", "Mâlul le face pielea mai tare și mai groasă"],
           ans: 0,
           dovada: "În mâl sunt bucățele de plante și animale moarte, căzute de sus.",
           vizual: { tip: "lant", pasi: [{ emoji: "🍂", nume: "bucățele moarte, căzute de sus" }, { emoji: "🥒", nume: "castravetele de mare" }] },
-          sursa: "https://www.mbari.org/?p=86751 https://oceanservice.noaa.gov/facts/seacuke.html"
+          sursa: "https://oceanservice.noaa.gov/facts/seacuke.html https://www.mbari.org/animal/sea-pig/"
         },
         {
-          text: "Cei mai mulți se târăsc pe fund. Ei înoată doar când sunt în pericol. Unul de la mare adâncime înoată des: își mișcă niște flapuri, ca niște aripioare, și se ridică de pe fund.",
+          text: "Cei mai mulți se târăsc pe fund și înoată doar când sunt în pericol. Unul de la mare adâncime înoată des. Mișcă niște falduri ale pielii, ca niște aripioare, și se ridică de pe fund.",
           q: "Cum se ridică de pe fund castravetele de mare care înoată des?",
-          opts: ["Mișcă niște flapuri, ca aripioarele", "Își umflă corpul cu apă, ca un balon", "Se împinge cu picioarele lungi"],
+          opts: ["Mișcă falduri ale pielii, ca aripioarele", "Își umflă corpul cu apă, ca un balon", "Se împinge cu picioarele lungi"],
           ans: 0,
-          dovada: "își mișcă niște flapuri, ca niște aripioare",
+          dovada: "Mișcă niște falduri ale pielii, ca niște aripioare",
           vizual: { tip: "imagine", emoji: "🥒💨", text: "un castravete de mare care înoată" },
-          sursa: "https://oceanexplorer.noaa.gov/ocean-fact/what-is-a-headless-chicken-monster/"
+          sursa: "https://oceanexplorer.noaa.gov/ocean-fact/what-is-a-headless-chicken-monster/ https://oceanservice.noaa.gov/facts/seacuke.html"
         }
       ],
       foto: [
@@ -129,14 +129,14 @@ window.CAIETE.push({
           emoji: "🥒",
           nume: "Castravete-porc",
           adancime: 4000,
-          fapt: "Castravetele-porc stă pe picioare lungi, deasupra mâlului, și mănâncă mâl. Trăiește între 1.000 și 6.000 de metri adâncime.",
+          fapt: "Castravetele-porc stă pe picioare lungi și mănâncă mâl. Trăiește între 1.000 și 6.000 de metri adâncime. Uneori duce pe el pui de crab.",
           sursa: "https://www.mbari.org/animal/sea-pig/"
         }
       ]
     },
     {
       id: "z4-03",
-      titlu: "Peștele-trepied: stă pe aripioare ca pe picioare",
+      titlu: "Peștele-trepied",
       emoji: "🐟",
       incearca: {
         emoji: "🔺",
@@ -147,25 +147,25 @@ window.CAIETE.push({
         cuAdult: false
       },
       adancime: 4000,
-      joc: {"tip": "sortare", "cerinta": "Ce face peștele-trepied și ce nu face?", "cutii": ["Face", "Nu face"], "elemente": [{"emoji": "🔺", "nume": "Stă pe fire lungi din aripioare", "cutie": 0}, {"emoji": "🌀", "nume": "Stă cu fața spre curent", "cutie": 0}, {"emoji": "⏳", "nume": "Așteaptă hrana pe loc", "cutie": 0}, {"emoji": "🏃", "nume": "Aleargă pe fund după pradă", "cutie": 1}, {"emoji": "⛏️", "nume": "Sapă mâlul cu botul", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Ce face peștele-trepied și ce nu face?", "cutii": ["Face", "Nu face"], "elemente": [{"emoji": "🔺", "nume": "Stă pe fire lungi din aripioare", "cutie": 0}, {"emoji": "🌀", "nume": "Stă cu fața spre curent", "cutie": 0}, {"emoji": "⏳", "nume": "Așteaptă hrana pe loc", "cutie": 0}, {"emoji": "🏃", "nume": "Aleargă pe fund după pradă", "cutie": 1}, {"emoji": "💡", "nume": "Își face lumină în picioare", "cutie": 1}]},
       ceCrezi: {
-        q: "Farul submarinului a găsit un pește care nu înoată, ci stă nemișcat pe fund. Ce crezi că face acolo?",
-        opts: ["Așteaptă să-i vină hrana", "Doarme, ca un pește obosit", "Sapă după viermi în mâl"],
+        q: "Submarinul tău galben găsește un pește care stă nemișcat deasupra mâlului moale, pe niște fire lungi. Ce crezi că are la capătul lor, ca să nu se afunde?",
+        opts: ["Niște pernițe, ca niște tălpi", "Niște cârlige care se înfig în mâl", "Niște pietre grele, legate de ele"],
         ans: 0,
-        explic: "Stă și așteaptă ca hrana să vină cu curentul."
+        explic: "Niște pernițe, ca niște tălpi. Ele îl țin deasupra mâlului."
       },
       bucati: [
         {
-          text: "Peștele-trepied trăiește între 900 și 4.720 de metri adâncime. Stă pe fund. El e sprijinit pe fire foarte lungi din aripioarele de sub burtă și din coadă. Sunt ca trei picioare.",
+          text: "Trăiește între 900 și aproape 5.000 de metri adâncime. Stă pe fund, sprijinit pe fire foarte lungi. Ele sunt din aripioarele de sub burtă și din coadă. La capăt, firele au niște pernițe, ca să nu se afunde în mâlul moale.",
           q: "Pe ce se sprijină peștele-trepied?",
           opts: ["Pe fire lungi din aripioare și coadă", "Pe niște picioare mici și groase, ca de crab", "Pe pietre pe care le cară după el"],
           ans: 0,
-          dovada: "sprijinit pe fire foarte lungi din aripioarele de sub burtă și din coadă",
+          dovada: "Stă pe fund, sprijinit pe fire foarte lungi.",
           vizual: { tip: "adancime", metri: 4720 },
           sursa: "https://fishesofaustralia.net.au/home/species/2779 https://fishbase.se/summary/SpeciesSummary.php?id=9136"
         },
         {
-          text: "Peștele stă cu fața spre curent. Își ține aripioarele din față ridicate, ca să simtă prada adusă de apă. Mănâncă mai ales crustacee mici, cam ca cele din plancton.",
+          text: "Peștele stă cu fața spre curent. Își ține aripioarele din față ridicate. Oamenii de știință cred că așa simte prada adusă de apă. Mănâncă mai ales crustacee mici, adică rude mărunte ale creveților și crabilor.",
           q: "Cum își găsește hrana peștele-trepied?",
           opts: ["Așteaptă pe loc și simte curentul", "Aleargă pe fund după pradă, ca un crab", "Sapă mâlul cu botul, să scoată viermi"],
           ans: 0,
@@ -174,20 +174,20 @@ window.CAIETE.push({
           sursa: "https://fishbase.se/summary/SpeciesSummary.php?id=9136 https://fishesofaustralia.net.au/home/species/2779"
         },
         {
-          text: "Peștele-trepied ajunge cel puțin la 37 de centimetri. E mai lung decât o riglă de școală de 30 de centimetri. Nu e mare, dar cu picioarele lui lungi pare mult mai înalt.",
+          text: "Peștele-trepied ajunge cam la 40 de centimetri. Asta e mai mult decât o riglă de școală de 30 de centimetri. Uneori „umblă” pe fund. Cercetătorii au văzut urmele lăsate de el.",
           q: "Cât de lung e peștele-trepied față de o riglă de 30 de centimetri?",
-          opts: ["Puțin mai lung", "De trei ori mai lung", "Mult mai scurt"],
+          opts: ["Puțin mai lung", "De trei ori mai lung", "La fel de lung"],
           ans: 0,
-          dovada: "E mai lung decât o riglă de școală de 30 de centimetri.",
-          vizual: { tip: "marime", emoji: "🐟", metri: 0.37, nume: "peștele-trepied, cel puțin" },
-          sursa: "https://fishesofaustralia.net.au/home/species/2779"
+          dovada: "Asta e mai mult decât o riglă de școală de 30 de centimetri.",
+          vizual: { tip: "marime", emoji: "🐟", metri: 0.4, nume: "peștele-trepied, cam" },
+          sursa: "https://fishesofaustralia.net.au/home/species/2779 https://fishbase.se/summary/SpeciesSummary.php?id=9136"
         },
         {
-          text: "Fiecare pește-trepied are în același corp și părți de mamă, și părți de tată. Un pește de felul ăsta e și mamă, și tată în același timp.",
+          text: "Fiecare pește-trepied are în același corp părți de mamă și părți de tată. Un pește de felul ăsta e și mamă, și tată în același timp.",
           q: "Ce e neobișnuit la corpul unui pește-trepied?",
-          opts: ["Are părți de mamă și de tată în același corp", "Are două inimi și sânge albastru, ca o caracatiță", "Are ochi mari pe vârful tuturor aripioarelor"],
+          opts: ["Poate fi și mamă, și tată", "Masculii sunt mult mai mari decât femelele", "Femelele își poartă ouăle în gură"],
           ans: 0,
-          dovada: "Fiecare pește-trepied are în același corp și părți de mamă, și părți de tată.",
+          dovada: "Un pește de felul ăsta e și mamă, și tată în același timp.",
           sursa: "https://fishesofaustralia.net.au/home/species/2779"
         }
       ],
@@ -196,7 +196,7 @@ window.CAIETE.push({
           emoji: "🐟",
           nume: "Peștele-trepied",
           adancime: 4000,
-          fapt: "Peștele-trepied stă pe fire lungi din aripioare și coadă, cu fața spre curent. Se întâlnește de la 900 până la 4.720 de metri adâncime.",
+          fapt: "Peștele-trepied stă pe fire lungi din aripioare și coadă, cu fața spre curent. E și mamă, și tată în același timp.",
           sursa: "https://fishesofaustralia.net.au/home/species/2779"
         }
       ]
@@ -207,38 +207,38 @@ window.CAIETE.push({
       emoji: "🐙",
       incearca: {
         emoji: "👂",
-        titlu: "Aripioare lângă urechi",
+        titlu: "Aripioare ca ale lui Dumbo",
         aiNevoie: ["mâinile tale"],
         pasi: ["Stai în picioare și ține mâinile îndoite lângă urechi.", "Mișcă palmele încet în sus și în jos, de 10 ori, ca două aripioare.", "Închide ochii și imaginează-ți că plutești în apă."],
-        ceObservi: "Caracatița Dumbo are aripioare mari lângă ochi, ca niște urechi. Bate din ele și înoată, fără să împingă apa afară, ca alte caracatițe.",
+        ceObservi: "Caracatița Dumbo are aripioare mari deasupra ochilor, ca niște urechi. Ea înoată mai ales bătând din ele, nu împingând apa afară.",
         cuAdult: false
       },
       adancime: 4000,
-      joc: {"tip": "sortare", "cerinta": "Caracatița Dumbo: așa e sau nu e așa?", "cutii": ["Așa e", "Nu e așa"], "elemente": [{"emoji": "👂", "nume": "Are aripioare ca niște urechi", "cutie": 0}, {"emoji": "🪽", "nume": "Înoată bătând din aripioare", "cutie": 0}, {"emoji": "📏", "nume": "Cele mai multe au 20-30 de centimetri", "cutie": 0}, {"emoji": "🏃", "nume": "Aleargă pe fund pe picioare lungi", "cutie": 1}, {"emoji": "🐋", "nume": "E mare cât o balenă", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Caracatița Dumbo: așa e sau nu e așa?", "cutii": ["Așa e", "Nu e așa"], "elemente": [{"emoji": "👂", "nume": "Are aripioare chiar deasupra ochilor", "cutie": 0}, {"emoji": "🪽", "nume": "Înoată mai ales bătând din aripioare", "cutie": 0}, {"emoji": "📏", "nume": "Cele mai multe au 20-30 de centimetri", "cutie": 0}, {"emoji": "🖋️", "nume": "Aruncă cerneală când e în pericol", "cutie": 1}, {"emoji": "🦷", "nume": "Își taie prada cu un cioc tare", "cutie": 1}]},
       ceCrezi: {
-        q: "Un animal cu două aripioare mari trece pe lângă submarin, la 4.000 de metri. Ce crezi că ar putea mânca?",
+        q: "Submarinul tău galben se învârte încet. În fața farului, ceva cu două aripioare mari bate din ele. Ce crezi că mănâncă?",
         opts: ["Plancton, filtrat din apă, ca o balenă", "Melci, viermi și crustacee mici", "Pești mari, vânați în haită"],
         ans: 1,
         explic: "Melci, viermi și crustacee mici, găsite pe fund."
       },
       bucati: [
         {
-          text: "Caracatița Dumbo are două aripioare mari, deasupra ochilor. Ele seamănă cu urechile elefantului Dumbo din desenul animat. De aceea i se spune așa.",
-          q: "De ce se numește caracatița Dumbo?",
-          opts: ["Are aripioare ca urechile lui Dumbo", "E la fel de grea și de mare ca un elefant", "Scoate un sunet puternic, ca un elefant"],
+          text: "Caracatița Dumbo are două aripioare mari, chiar deasupra ochilor. Ele seamănă cu urechile elefantului Dumbo din desenul animat. De aceea i se spune așa.",
+          q: "Unde are aripioarele caracatița Dumbo?",
+          opts: ["Chiar deasupra ochilor", "La capătul brațelor", "Pe spate, lângă coadă"],
           ans: 0,
-          dovada: "Ele seamănă cu urechile elefantului Dumbo din desenul animat.",
+          dovada: "chiar deasupra ochilor",
           vizual: { tip: "imagine", emoji: "🐙🐘", text: "aripioare mari, ca urechile lui Dumbo" },
-          sursa: "https://oceanexplorer.noaa.gov/?p=14491"
+          sursa: "https://oceanexplorer.noaa.gov/?p=14491 https://boem.gov/newsroom/ocean-science-news/dumbo-octopus-whimsical-survivor-deep"
         },
         {
-          text: "Caracatițele obișnuite se mișcă împingând apa afară, ca un jet. Îți amintești de caracatița cu trei inimi? Caracatița Dumbo aproape nu mai face asta. Ea înoată bătând din aripioare.",
+          text: "Caracatițele obișnuite se mișcă împingând apa afară, ca un jet. Îți amintești de caracatița cu trei inimi? Dumbo înoată mai ales bătând din aripioare. Ea nu are nici cerneală.",
           q: "Cum înoată de obicei caracatița Dumbo?",
           opts: ["Bătând din aripioarele de lângă ochi", "Împingând apa afară cu putere, ca un jet", "Târându-se pe brațe, ca un crab"],
           ans: 0,
-          dovada: "Ea înoată bătând din aripioare.",
+          dovada: "Dumbo înoată mai ales bătând din aripioare.",
           vizual: { tip: "imagine", emoji: "🐙🌊", text: "înoată bătând din aripioare" },
-          sursa: "https://oceanexplorer.noaa.gov/?p=14491"
+          sursa: "https://oceanexplorer.noaa.gov/?p=14491 https://boem.gov/newsroom/ocean-science-news/dumbo-octopus-whimsical-survivor-deep"
         },
         {
           text: "Cele mai multe au între 20 și 30 de centimetri. Asta e cam cât o riglă de școală. Sar pe pradă și o înghit întreagă. Mănâncă melci, viermi și crustacee mici.",
@@ -250,11 +250,11 @@ window.CAIETE.push({
           sursa: "https://boem.gov/newsroom/ocean-science-news/dumbo-octopus-whimsical-survivor-deep"
         },
         {
-          text: "De obicei trăiește la 3.000 sau 4.000 de metri. În 2019, o cameră a filmat una la 6.957 de metri, în Groapa Java. Nicio caracatiță nu fusese văzută până atunci atât de adânc.",
+          text: "Trăiește de obicei la 3.000 sau 4.000 de metri. O cameră a filmat una aproape de 7.000 de metri. Era în Groapa Java, o vale uriașă de pe fund. Înainte, nicio caracatiță nu fusese văzută mai jos de 5.145 de metri.",
           q: "Ce a fost neobișnuit la caracatița filmată în Groapa Java?",
-          opts: ["Era cea mai adâncă caracatiță văzută vreodată", "Era cea mai mare și mai grea caracatiță din lume", "Era singura care stătea pe loc"],
+          opts: ["Era caracatița văzută cel mai adânc", "Era cea mai mare caracatiță filmată", "Era singura care stătea pe loc"],
           ans: 0,
-          dovada: "Nicio caracatiță nu fusese văzută până atunci atât de adânc.",
+          dovada: "nicio caracatiță nu fusese văzută mai jos de 5.145 de metri",
           vizual: { tip: "adancime", metri: 6957 },
           sursa: "https://phys.org/news/2020-06-footage-captured-cephalopod-deepest-ocean.html https://boem.gov/newsroom/ocean-science-news/dumbo-octopus-whimsical-survivor-deep"
         }
@@ -264,7 +264,7 @@ window.CAIETE.push({
           emoji: "🐙",
           nume: "Caracatița Dumbo",
           adancime: 4000,
-          fapt: "Caracatița Dumbo înoată bătând din aripioarele de lângă ochi. Una a fost filmată la 6.957 de metri, cea mai adâncă caracatiță văzută.",
+          fapt: "Caracatița Dumbo are aripioare deasupra ochilor și nu are cerneală. Una a fost filmată aproape de 7.000 de metri, mai adânc decât orice altă caracatiță.",
           sursa: "https://phys.org/news/2020-06-footage-captured-cephalopod-deepest-ocean.html"
         }
       ]
@@ -277,25 +277,25 @@ window.CAIETE.push({
         emoji: "🕸️",
         titlu: "Picioare mai lungi decât corpul",
         aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Desenează în mijlocul foii un corp mic, cât o monedă.", "Desenează opt picioare lungi și subțiri, patru de fiecare parte.", "Desenează la vârful fiecărui picior o steluță: lumina de pe picioare."],
-        ceObservi: "Păianjenul de mare uriaș are picioare foarte lungi, mult mai lungi decât corpul. La unele feluri, lumina vine chiar din picioare.",
+        pasi: ["Desenează în mijlocul foii un corp mic, cât o monedă.", "Desenează opt picioare lungi și subțiri, patru de fiecare parte.", "Desenează câteva puncte luminoase pe picioare, nu pe corp."],
+        ceObservi: "Păianjenul de mare uriaș are picioare foarte lungi, mult mai lungi decât corpul. La unele feluri, lumina vine doar din picioare.",
         cuAdult: false
       },
       adancime: 4000,
-      joc: {"tip": "sortare", "cerinta": "Păianjenul de mare uriaș: adevărat sau fals?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🦵", "nume": "Are opt picioare lungi", "cutie": 0}, {"emoji": "🥤", "nume": "Mănâncă cu o trompă, ca un pai", "cutie": 0}, {"emoji": "🕸️", "nume": "Țese o plasă ca să prindă hrana", "cutie": 1}, {"emoji": "✨", "nume": "La unii, lumina vine din picioare", "cutie": 0}, {"emoji": "🟫", "nume": "Mănâncă mâl, ca castravetele de mare", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Păianjenul de mare uriaș: adevărat sau fals?", "cutii": ["Adevărat", "Fals"], "elemente": [{"emoji": "🦵", "nume": "Are opt picioare lungi", "cutie": 0}, {"emoji": "🥤", "nume": "Mănâncă cu o trompă, ca un pai", "cutie": 0}, {"emoji": "🕸️", "nume": "Țese o plasă ca să prindă hrana", "cutie": 1}, {"emoji": "✨", "nume": "La unii, lumina vine din picioare", "cutie": 0}, {"emoji": "🫁", "nume": "Respiră cu plămâni, ca noi", "cutie": 1}, {"emoji": "🌬️", "nume": "Ia oxigen prin pielea corpului", "cutie": 0}]},
       ceCrezi: {
-        q: "Pe fund trece încet un animal cu picioare uriașe, mai lungi decât corpul. Ce crezi că face cu ele?",
+        q: "Submarinul tău galben trece pe lângă un animal cu picioare uriașe, mai lungi decât corpul. Ce crezi că face cu ele?",
         opts: ["Merge pe ele pe fundul oceanului", "Înoată, bătând cu ele ca niște vâsle", "Prinde cu ele pradă, ca într-o plasă"],
         ans: 0,
         explic: "Merge pe ele. Picioarele lungi îl duc ușor pe fundul adânc."
       },
       bucati: [
         {
-          text: "Păianjenul de mare uriaș are opt picioare lungi și subțiri. Ele îl duc ușor pe fundul adânc. Trăiește până la 4.000 de metri adâncime. Ajunge cam la jumătate de metru.",
+          text: "Păianjenul de mare uriaș are opt picioare lungi și subțiri. Ele îl duc ușor pe fundul adânc. Trăiește până la 4.000 de metri adâncime. Ajunge la cam 50 de centimetri, aproape două rigle de școală.",
           q: "Cât de mare ajunge un păianjen de mare uriaș?",
           opts: ["Cam 50 de centimetri", "Cam 5 centimetri", "Cam 1,3 metri, cât tine"],
           ans: 0,
-          dovada: "Ajunge cam la jumătate de metru.",
+          dovada: "Ajunge la cam 50 de centimetri",
           vizual: { tip: "marime", emoji: "🕷️", metri: 0.5, nume: "păianjen de mare uriaș" },
           sursa: "https://www.mbari.org/animal/giant-sea-spider/"
         },
@@ -309,11 +309,20 @@ window.CAIETE.push({
           sursa: "https://www.mbari.org/animal/giant-sea-spider/"
         },
         {
-          text: "În 2017, lângă Australia, cercetătorii au cercetat ape adânci. Au cercetat între 1.000 și 5.000 de metri. Au găsit doi păianjeni de mare uriași cu lumină în picioare. Nimeni nu știe încă la ce le folosește.",
+          text: "Păianjenul de mare nu are plămâni. Ia oxigenul prin pielea tare a corpului. Corpul lui e atât de mic, încât unele părți din el intră în picioare.",
+          q: "Cum ia păianjenul de mare oxigenul?",
+          opts: ["Prin pielea tare a corpului", "Din bulele pe care le prinde la suprafață", "Din mâlul pe care îl mănâncă"],
+          ans: 0,
+          dovada: "Ia oxigenul prin pielea tare a corpului.",
+          vizual: { tip: "imagine", emoji: "🕷️🫧", text: "oxigen prin piele, fără plămâni" },
+          sursa: "https://oceanexplorer.noaa.gov/facts/sea-spiders.html"
+        },
+        {
+          text: "În 2017, lângă Australia, cercetătorii au explorat ape adânci. Au mers între 1.000 și 5.000 de metri. Au găsit păianjeni de mare cu lumină doar în picioare. Oamenii de știință nu știu încă la ce le folosește.",
           q: "Din ce parte a corpului vine lumina păianjenilor de mare?",
           opts: ["Din picioare", "Din ochii lui mari", "Din trompa lungă"],
           ans: 0,
-          dovada: "doi păianjeni de mare uriași cu lumină în picioare",
+          dovada: "păianjeni de mare cu lumină doar în picioare",
           vizual: { tip: "imagine", emoji: "🕷️✨", text: "lumina vine din picioare" },
           sursa: "https://www.discoverwildlife.com/animal-facts/marine-animals/glowing-blue-sea-spider"
         }
@@ -323,34 +332,34 @@ window.CAIETE.push({
           emoji: "🕷️",
           nume: "Păianjen de mare uriaș",
           adancime: 4000,
-          fapt: "Păianjenul de mare uriaș are opt picioare lungi și mănâncă anemone și meduze. Unele feluri își fac lumină în picioare.",
-          sursa: "https://www.mbari.org/animal/giant-sea-spider/"
+          fapt: "Păianjenul de mare uriaș are opt picioare lungi și mănâncă anemone și meduze. La unele feluri, lumina vine doar din picioare.",
+          sursa: "https://www.mbari.org/animal/giant-sea-spider/ https://www.discoverwildlife.com/animal-facts/marine-animals/glowing-blue-sea-spider"
         }
       ]
     },
     {
       id: "z4-06",
-      titlu: "Izvoarele calde de pe fundul oceanului",
+      titlu: "Fum negru pe fundul oceanului",
       emoji: "♨️",
       incearca: {
         emoji: "🎨",
         titlu: "Desenează un izvor cald",
         aiNevoie: ["hârtie", "un creion albastru", "un creion roșu"],
         pasi: ["Desenează fundul oceanului, cu o crăpătură în el.", "Cu albastru, desenează săgeți: apa rece care intră în crăpătură.", "Cu roșu, desenează săgeți: apa încălzită care iese afară."],
-        ceObservi: "Desenul tău arată cum se face un izvor cald: apa rece intră, se încălzește lângă magmă și iese. Apa lui poate ajunge la cam 400 de grade.",
+        ceObservi: "Desenul tău arată cum se face un izvor cald: apa rece intră, se încălzește lângă piatra topită și iese. Apa lui poate trece de 370 de grade.",
         cuAdult: false
       },
       adancime: 5000,
       joc: {"tip": "ordine", "cerinta": "Cum se face un izvor cald de pe fund? Pune pașii în ordine.", "elemente": [{"emoji": "💧", "nume": "Apa rece intră prin crăpăturile fundului"}, {"emoji": "🌋", "nume": "Magma încălzește apa"}, {"emoji": "♨️", "nume": "Apa caldă țâșnește înapoi în ocean"}], "bravo": "Gata. Așa se face un izvor cald: apa intră, se încălzește și iese."},
       ceCrezi: {
-        q: "Pe ecranul submarinului apare o coloană de fum negru, care iese din fund. Ce crezi că e?",
-        opts: ["Apă foarte încălzită, plină de minerale", "Mâl ridicat de curent din fundul mării", "Bule de aer scăpate de la un alt submarin"],
+        q: "Submarinul tău galben vede cum din fund se ridică un nor negru, ca un fum. Acolo jos nu arde nimic. Ce crezi că e norul?",
+        opts: ["Apă foarte încălzită, plină de minerale", "Mâl ridicat de un curent de pe fund", "Cerneală aruncată de un animal mare"],
         ans: 0,
-        explic: "Apă foarte încălzită, care iese din fundul oceanului, plină de minerale."
+        explic: "Apă foarte încălzită, plină de minerale. Mineralele sunt negre, de aceea apa pare fum."
       },
       bucati: [
         {
-          text: "În unele locuri, apa de pe fund ajunge lângă roci topite, numite magmă. Apa rece intră prin crăpăturile fundului, se încălzește și țâșnește înapoi. Așa se face un izvor cald.",
+          text: "Sub fund e magmă, adică piatră topită și fierbinte, ca lava din vulcani. Apa rece intră prin crăpăturile fundului, se încălzește și țâșnește înapoi. Așa se face un izvor cald.",
           q: "Cum se face un izvor cald pe fundul oceanului?",
           opts: ["Apa intră în crăpături, se încălzește și iese", "Soarele încălzește de sus apa de pe fund, ca într-o oală", "Un curent cald aduce apă încălzită din locuri îndepărtate"],
           ans: 0,
@@ -359,31 +368,31 @@ window.CAIETE.push({
           sursa: "https://oceanservice.noaa.gov/facts/vents.html"
         },
         {
-          text: "Apa de pe fund are sub 4 grade. Apa din izvoare ajunge la cam 400 de grade. Totuși nu fierbe, pentru că e apăsată foarte tare de apa de deasupra.",
+          text: "Apa din izvoare poate trece de 370 de grade. Apa care fierbe în oală are doar 100. Totuși apa din izvor nu fierbe, fiindcă e apăsată foarte tare de apa de deasupra.",
           q: "De ce nu fierbe apa din izvoarele de pe fund, deși e atât de încălzită?",
           opts: ["E apăsată foarte tare de apa de deasupra", "E apă foarte sărată, iar sarea o împiedică", "Se răcește repede în apa din jur"],
           ans: 0,
-          dovada: "Totuși nu fierbe, pentru că e apăsată foarte tare de apa de deasupra.",
-          vizual: { tip: "cantar", stanga: { emoji: "🧊", nume: "apa de pe fund, cel mult (grade)", cat: 4 }, dreapta: { emoji: "♨️", nume: "apa din izvor, cam (grade)", cat: 400 }, text: "apa din izvor are de 100 de ori mai multe grade" },
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/the-deep-ocean-is-more-dynamic-than-you-think/ https://oceanservice.noaa.gov/facts/vents.html"
+          dovada: "nu fierbe, fiindcă e apăsată foarte tare de apa de deasupra",
+          vizual: { tip: "cantar", stanga: { emoji: "🍲", nume: "apa care fierbe în oală (grade)", cat: 100 }, dreapta: { emoji: "♨️", nume: "apa din izvor, peste (grade)", cat: 370 }, text: "apa din izvor poate fi de aproape 4 ori mai încălzită" },
+          sursa: "https://oceanservice.noaa.gov/facts/vents.html https://www.whoi.edu/know-your-ocean/ocean-topics/seafloor-below/hydrothermal-vents/"
         },
         {
-          text: "Cel mai adânc izvor cald găsit se numește Piccard. E la cam 5.000 de metri adâncime, adică în câmpia adâncă. E cu 800 de metri mai jos decât cel de dinainte.",
-          q: "Unde e cel mai adânc izvor cald găsit?",
-          opts: ["În câmpia adâncă, la cam 5.000 de metri", "În zona luminată, lângă țărm", "În zona întunecată, la cam 1.000 de metri adâncime"],
+          text: "Când a fost găsit, izvorul Piccard era cel mai adânc izvor cald cunoscut. E în Marea Caraibilor, la cam 5.000 de metri adâncime. Era cu 800 de metri mai jos decât cel de dinainte.",
+          q: "Unde e izvorul Piccard, față de câmpia adâncă?",
+          opts: ["Cam la aceeași adâncime ca ea", "Mult mai sus, aproape de suprafață", "Mult mai jos decât toată câmpia"],
           ans: 0,
-          dovada: "E la cam 5.000 de metri adâncime, adică în câmpia adâncă.",
+          dovada: "la cam 5.000 de metri adâncime",
           vizual: { tip: "adancime", metri: 5000 },
           sursa: "https://www.whoi.edu/oceanus/feature/a-hunt-for-unusual-seafloor-animals-and-vents/"
         },
         {
-          text: "Oamenii au găsit primele izvoare calde. În jurul lor erau multe animale pe care nu le mai văzuse nimeni. Aceste animale nu depind de soare.",
+          text: "În 1977, oamenii au găsit primele izvoare calde de pe fundul oceanului. În jurul lor trăiau multe animale nemaivăzute până atunci. Ele nu depind de lumina soarelui.",
           q: "Ce au găsit oamenii în jurul primelor izvoare calde?",
           opts: ["Multe animale nemaivăzute până atunci", "Doar roci goale și apă încălzită, fără animale", "Mâl gros, fără nicio viață"],
           ans: 0,
-          dovada: "multe animale pe care nu le mai văzuse nimeni",
+          dovada: "multe animale nemaivăzute până atunci",
           vizual: { tip: "imagine", emoji: "♨️🪱", text: "animale în jurul izvoarelor calde" },
-          sursa: "https://oceanservice.noaa.gov/facts/vents.html https://www.whoi.edu/oceanus/feature/a-hunt-for-unusual-seafloor-animals-and-vents/"
+          sursa: "https://oceanservice.noaa.gov/facts/vents.html https://www.whoi.edu/know-your-ocean/ocean-topics/seafloor-below/hydrothermal-vents/"
         }
       ],
       foto: []
@@ -395,16 +404,16 @@ window.CAIETE.push({
       incearca: {
         emoji: "📐",
         titlu: "Cât de înalt e un vierme tubular",
-        aiNevoie: ["un perete liber"],
-        pasi: ["Stai cu spatele lipit de un perete, drept.", "Fă 3 pași mari înainte, cam 1,8 metri.", "Uită-te înapoi: atâta poate avea un vierme tubular uriaș."],
-        ceObservi: "Tu ai cam 1,30 metri. Un vierme tubular uriaș poate ajunge la cam 1,8 metri, mai mult decât tine, stând într-un tub lipit de fund.",
+        aiNevoie: ["o riglă de 30 de centimetri", "un perete liber"],
+        pasi: ["Pune rigla pe podea, lipită de un perete.", "Mută-o de 6 ori, una după alta, de-a lungul peretelui.", "Ridică-te lângă capătul rândului: viermele tubular uriaș e mai înalt decât tine."],
+        ceObservi: "Șase rigle una după alta fac cam 1,8 metri. Un vierme tubular uriaș poate ajunge atât, mai mult decât tine, stând într-un tub lipit de fund.",
         cuAdult: false
       },
       adancime: 4000,
       joc: {"tip": "sortare", "cerinta": "Ce are viermele tubular uriaș?", "cutii": ["Are", "Nu are"], "elemente": [{"emoji": "🔴", "nume": "Un smoc roșu în vârf", "cutie": 0}, {"emoji": "🦠", "nume": "Bacterii în corp", "cutie": 0}, {"emoji": "👄", "nume": "Gură", "cutie": 1}, {"emoji": "🫃", "nume": "Stomac", "cutie": 1}, {"emoji": "🏠", "nume": "Un tub în care stă", "cutie": 0}]},
       ceCrezi: {
-        q: "Submarinul s-a oprit lângă niște tuburi înalte, cu vârfuri roșii, care se leagănă în apă. Cât de înalte crezi că sunt?",
-        opts: ["Cât un deget", "Cât un om mare", "Cât o clădire cu trei etaje"],
+        q: "Submarinul tău galben se oprește lângă niște tuburi înalte, cu vârfuri roșii, care se leagănă în apă. Cât de înalte crezi că sunt?",
+        opts: ["Cât o sticlă de apă", "Cât un om mare", "Cât o casă cu două etaje"],
         ans: 1,
         explic: "Cam cât un om mare. Unele ajung la cam 1,8 metri, mai mult decât tine."
       },
@@ -412,18 +421,18 @@ window.CAIETE.push({
         {
           text: "Viermele tubular uriaș stă într-un tub, cu un smoc roșu în vârf. Unii ajung cam la 1,8 metri, mai mult decât tine. Trăiesc în grupuri mari, lângă izvoarele calde.",
           q: "Cum arată viermele tubular uriaș?",
-          opts: ["Un tub, cu un smoc roșu în vârf", "Un șarpe lung și subțire, fără tub", "O sferă mică și moale, roșie"],
+          opts: ["Un tub, cu un smoc roșu la capăt", "O scoică mare, cu un smoc roșu", "Un șarpe lung, care înoată liber"],
           ans: 0,
           dovada: "stă într-un tub, cu un smoc roșu în vârf",
           vizual: { tip: "marime", emoji: "🪱", metri: 1.8, nume: "viermele tubular uriaș, cel mai înalt" },
-          sursa: "https://www.whoi.edu/oceanus/feature/deep-sea-tubeworms-get-versatile-inside-help"
+          sursa: "https://www.whoi.edu/oceanus/feature/deep-sea-tubeworms-get-versatile-inside-help https://www.whoi.edu/know-your-ocean/ocean-topics/seafloor-below/hydrothermal-vents/"
         },
         {
-          text: "Viermele tubular nu are gură, nici stomac. Smocul roșu e ca niște branhii. Prin el, viermele ia din apă oxigen și o substanță care iese din izvor.",
+          text: "Smocul roșu e ca niște branhii. Prin el, viermele ia din apă oxigen și o substanță care iese din izvor. Sângele lui le duce mai departe. Viermele nu are gură, nici stomac.",
           q: "La ce îi folosește viermelui smocul roșu?",
           opts: ["Ia din apă ce îi trebuie", "Prinde animale mici, ca o plasă", "Îl apără, ca un scut"],
           ans: 0,
-          dovada: "Viermele tubular nu are gură, nici stomac.",
+          dovada: "Prin el, viermele ia din apă oxigen și o substanță care iese din izvor.",
           vizual: { tip: "imagine", emoji: "🪱🚫", text: "fără gură și fără stomac" },
           sursa: "https://www.whoi.edu/oceanus/feature/deep-sea-tubeworms-get-versatile-inside-help"
         },
@@ -437,34 +446,34 @@ window.CAIETE.push({
           sursa: "https://www.whoi.edu/oceanus/feature/deep-sea-tubeworms-get-versatile-inside-help https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
         },
         {
-          text: "Cei mai cunoscuți viermi uriași trăiesc lângă izvoare la cam 2.500 de metri. Asta e mai sus decât câmpia adâncă. De aceea aici nu avem o fotografie de el pentru caiet.",
-          q: "Unde trăiesc cei mai cunoscuți viermi tubulari uriași?",
-          opts: ["La cam 2.500 de metri, mai sus de câmpia adâncă", "În mijlocul câmpiei adânci, la cam 5.000 de metri", "Aproape de țărm, în apă puțin adâncă"],
+          text: "Viermele tubular crește repede. Într-un an, tubul lui alb se lungește cu cam 80 de centimetri. Asta e mai mult decât două rigle și jumătate puse una după alta.",
+          q: "Cu cât se lungește într-un an tubul unui vierme tubular?",
+          opts: ["Cu cam 80 de centimetri", "Cu cam 8 centimetri", "Cu cam 8 metri"],
           ans: 0,
-          dovada: "Cei mai cunoscuți viermi uriași trăiesc lângă izvoare la cam 2.500 de metri.",
-          vizual: { tip: "adancime", metri: 2500 },
-          sursa: "https://www.nhm.ac.uk/discover/news/2024/october/hidden-ecosystems-discovered-seafloor-beneath-hydrothermal-vents.html"
+          dovada: "Într-un an, tubul lui alb se lungește cu cam 80 de centimetri.",
+          vizual: { tip: "marime", emoji: "🪱", metri: 0.8, nume: "cât crește tubul într-un an" },
+          sursa: "https://www.whoi.edu/oceanus/feature/deep-sea-tubeworms-get-versatile-inside-help"
         }
       ],
       foto: []
     },
     {
       id: "z4-08",
-      titlu: "Viață fără soare: bacteriile care fac hrană din substanțe",
+      titlu: "Hrană făcută fără soare",
       emoji: "🧪",
       incearca: {
         emoji: "🗒️",
         titlu: "Două feluri de hrană",
         aiNevoie: ["hârtie", "un creion"],
-        pasi: ["Împarte foaia în două cu o linie. Scrie sus: „din lumină” și „din substanțe”.", "În stânga desenează soarele și o plantă.", "În dreapta desenează un izvor cald și o bacterie."],
-        ceObservi: "Plantele mici și plantele din grădină își fac hrana din lumină. Bacteriile din izvoare și-o fac din substanțe, fără soare.",
+        pasi: ["Împarte foaia în două cu o linie. Scrie sus: „din lumină” și „din substanțe”.", "În stânga desenează soarele și o plantă mică.", "În dreapta desenează un izvor cald și o bacterie."],
+        ceObservi: "Plantele mici își fac hrana din lumină. Bacteriile din izvoare și-o fac din substanțe, fără soare.",
         cuAdult: false
       },
       adancime: 5000,
-      joc: {"tip": "sortare", "cerinta": "Hrană făcută din lumină sau din substanțe?", "cutii": ["Din lumina soarelui", "Din substanțe din apă"], "elemente": [{"emoji": "🌱", "nume": "Plantele mici din plancton", "cutie": 0}, {"emoji": "🌿", "nume": "Iarba de mare", "cutie": 0}, {"emoji": "🦠", "nume": "Bacteriile din izvoarele calde", "cutie": 1}, {"emoji": "🪱", "nume": "Bacteriile din corpul viermelui", "cutie": 1}]},
+      joc: {"tip": "sortare", "cerinta": "Hrană făcută din lumină sau din substanțe?", "cutii": ["Din lumina soarelui", "Din substanțe din apă"], "elemente": [{"emoji": "🌱", "nume": "Plantele mici din plancton", "cutie": 0}, {"emoji": "🦠", "nume": "Bacteriile din izvoarele calde", "cutie": 1}, {"emoji": "🪱", "nume": "Bacteriile din corpul viermelui", "cutie": 1}]},
       ceCrezi: {
-        q: "Lângă izvor, farul arată multe animale, deși nu ajunge lumina. Ce crezi că ar putea face hrană fără lumină de soare?",
-        opts: ["O plantă mare, cu rădăcini", "Niște ființe foarte mici", "Un pește mare, vânător"],
+        q: "Submarinul tău galben se apropie de un izvor. Farul arată multe animale, deși nu ajunge nicio rază de soare. Ce crezi că le hrănește?",
+        opts: ["Niște plante mari, cu rădăcini în mâl", "Niște ființe foarte mici, din apă", "Niște pești mari, vânători"],
         ans: 1,
         explic: "Niște ființe foarte mici, numite bacterii."
       },
@@ -488,81 +497,81 @@ window.CAIETE.push({
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
         },
         {
-          text: "Cu energia asta, bacteriile fac zahăr, adică hrană. Procesul se numește chemosinteză. Înseamnă hrană făcută din substanțe, nu din lumină.",
+          text: "Cu energia asta, bacteriile fac zahăr, adică hrană. Ele nu au nevoie de lumină. Așa pot trăi acolo unde soarele nu ajunge niciodată.",
           q: "Ce fac bacteriile cu energia din substanțele izvoarelor?",
           opts: ["Fac zahăr, adică hrană", "Fac lumină, ca peștii luminoși", "Fac oxigen, ca plantele mici"],
           ans: 0,
-          dovada: "Procesul se numește chemosinteză.",
+          dovada: "bacteriile fac zahăr, adică hrană",
           vizual: { tip: "imagine", emoji: "🦠🍬", text: "bacteriile fac zahăr, fără soare" },
           sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
         },
         {
-          text: "Multe bacterii trăiesc în corpul unor animale, cum e viermele tubular. Animalul le dă adăpost și ce le trebuie. Ele îi dau o parte din zahărul făcut.",
-          q: "Ce primește animalul de la bacteriile din corpul lui?",
-          opts: ["O parte din zahărul făcut", "Lumină pentru drum", "Căldură, ca să nu înghețe"],
+          text: "Lângă izvoare mai trăiesc scoici, melci și creveți. Mulți mănâncă bacteriile. La unii, bacteriile trăiesc chiar în corp, ca la viermele tubular.",
+          q: "Ce mănâncă scoicile, melcii și creveții de lângă izvoare?",
+          opts: ["Cu bacterii", "Cu alge, crescute la lumina soarelui", "Cu pești mici care trec pe lângă ei"],
           ans: 0,
-          dovada: "Ele îi dau o parte din zahărul făcut.",
-          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
+          dovada: "Mulți mănâncă bacteriile.",
+          sursa: "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ecosystems/life-at-vents-seeps/ https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
         }
       ],
       foto: []
     },
     {
       id: "z4-09",
-      titlu: "Cum află oamenii cum arată fundul: cu sunetul",
+      titlu: "Cum desenăm harta fundului, pe întuneric",
       emoji: "🔊",
       incearca: {
         emoji: "👏",
-        titlu: "Ecoul din casă",
-        aiNevoie: ["o cameră mare sau un hol", "palmele tale"],
-        pasi: ["Stai în mijlocul unei camere mari sau al unui hol.", "Bate o singură dată din palme, tare, și ascultă.", "Încearcă și într-o cameră mică, plină de perne sau haine."],
-        ceObservi: "În camera mare auzi ecoul: sunetul se lovește de pereți și se întoarce. Un vas face la fel cu fundul oceanului.",
+        titlu: "Cum răsună sunetul",
+        aiNevoie: ["o cameră cu perne sau haine moi", "un hol sau o cameră goală", "palmele tale"],
+        pasi: ["Stai într-o cameră plină de perne și haine moi. Bate o singură dată din palme.", "Mergi pe un hol gol, cu pereți goi. Bate o singură dată din palme.", "Ascultă și compară: unde se aude sunetul mai mult timp?"],
+        ceObservi: "Pe holul gol sunetul se lovește de pereții tari și se întoarce, așa că răsună mai mult. Perdelele, pernele și hainele îl înghit. Sonarul unei nave folosește sunetul întors.",
         cuAdult: false
       },
       adancime: 4000,
-      joc: {"tip": "ordine", "cerinta": "Cum află un vas cât de adânc e fundul? Pune pașii în ordine.", "elemente": [{"emoji": "🚢", "nume": "Vasul trimite un sunet în apă"}, {"emoji": "🌊", "nume": "Sunetul lovește fundul"}, {"emoji": "👂", "nume": "Ecoul se întoarce la vas"}, {"emoji": "🖥️", "nume": "Calculatorul măsoară cât a durat drumul"}], "bravo": "Gata. Cu cât durează mai mult drumul, cu atât fundul e mai adânc."},
+      joc: {"tip": "ordine", "cerinta": "Cum află o navă cât de adânc e fundul? Pune pașii în ordine.", "elemente": [{"emoji": "🚢", "nume": "Nava trimite un sunet în apă"}, {"emoji": "🌊", "nume": "Sunetul lovește fundul"}, {"emoji": "👂", "nume": "Ecoul se întoarce la navă"}, {"emoji": "🖥️", "nume": "Calculatorul măsoară cât a durat drumul"}], "bravo": "Gata. Cu cât durează mai mult drumul, cu atât fundul e mai adânc."},
       ceCrezi: {
-        q: "Pe ecranul submarinului apare o hartă colorată a fundului, făcută de un vas de la suprafață. Cu ce crezi că a fost făcută?",
+        q: "Submarinul tău galben primește pe ecran o hartă colorată a fundului, făcută de o navă de la suprafață. Cu ce crezi că a fost făcută?",
         opts: ["Cu fotografii făcute din avion", "Cu sunete trimise în apă", "Cu un robot care a măsurat tot fundul"],
         ans: 1,
         explic: "Cu sunete trimise în apă, care se întorc ca ecoul."
       },
       bucati: [
         {
-          text: "Lumina nu ajunge jos, iar noi nu vedem departe în apă. Sunetul ajunge în apă mai departe decât lumina. De aceea oamenii folosesc sunetul ca să cerceteze oceanul.",
+          text: "Lumina nu ajunge jos, dar sunetul ajunge mult mai departe prin apă. Prin apă, sunetul merge de peste 4 ori mai repede decât prin aer. Delfinii trimit clicuri și ascultă ecoul, ca să-și găsească hrana.",
           q: "De ce folosesc oamenii sunetul ca să cerceteze oceanul?",
           opts: ["Ajunge în apă mai departe decât lumina", "Se aude și pe uscat, de pe mal", "Nu sperie animalele din adânc"],
           ans: 0,
-          dovada: "Sunetul ajunge în apă mai departe decât lumina.",
-          vizual: { tip: "imagine", emoji: "🔊🌊", text: "sunetul străbate apa" },
-          sursa: "https://oceanservice.noaa.gov/facts/sonar.html"
+          dovada: "sunetul ajunge mult mai departe prin apă",
+          vizual: { tip: "cantar", stanga: { emoji: "💨", nume: "sunetul în aer (metri pe secundă)", cat: 340 }, dreapta: { emoji: "🌊", nume: "sunetul în apa mării (metri pe secundă)", cat: 1500 }, text: "prin apă, sunetul merge de peste 4 ori mai repede" },
+          sursa: "https://oceanservice.noaa.gov/facts/sonar.html https://dosits.org/tutorials/science/tutorial-speed https://dosits.org/animals/use-of-sound/marine-mammals-feeding"
         },
         {
-          text: "Un vas trimite în apă un sunet scurt. Sunetul lovește fundul și se întoarce, ca ecoul. Calculatorul măsoară cât a durat drumul dus-întors. Așa află cât de adânc e fundul.",
+          text: "O navă trimite în apă un sunet scurt. Sunetul lovește fundul și se întoarce, ca ecoul. Calculatorul măsoară cât a durat drumul dus-întors. Așa află cât de adânc e fundul.",
           q: "Ce măsoară calculatorul ca să afle cât de adânc e fundul?",
-          opts: ["Cât timp durează până se întoarce sunetul", "Cât de tare e sunetul când pleacă", "Ce culoare are apa lângă vas"],
+          opts: ["Cât timp durează până se întoarce sunetul", "Cât de tare e sunetul când pleacă", "Ce culoare are apa lângă navă"],
           ans: 0,
           dovada: "Calculatorul măsoară cât a durat drumul dus-întors.",
-          vizual: { tip: "lant", pasi: [{ emoji: "🚢", nume: "vasul trimite sunetul" }, { emoji: "🌊", nume: "sunetul lovește fundul" }, { emoji: "👂", nume: "ecoul se întoarce" }] },
+          vizual: { tip: "lant", pasi: [{ emoji: "🚢", nume: "nava trimite sunetul" }, { emoji: "🌊", nume: "sunetul lovește fundul" }, { emoji: "👂", nume: "ecoul se întoarce" }] },
           sursa: "https://oceanservice.noaa.gov/facts/sonar.html https://oceanexplorer.noaa.gov/technology/sonar/multibeam.html"
         },
         {
-          text: "Vasele mari nu trimit un singur sunet, ci mai multe deodată, ca într-un evantai. Așa văd o fâșie lată de fund, nu doar un punct de sub vas.",
-          q: "Ce avantaj are un sunet trimis ca într-un evantai?",
-          opts: ["Măsoară o fâșie lată din fund deodată", "Ajunge mai adânc decât unul singur", "Se aude mai tare în apă"],
+          text: "Navele mari trimit mai multe sunete deodată, ca într-un evantai. Așa văd o fâșie lată de fund, nu doar un punct de sub navă.",
+          q: "Ce vede o navă mare dintr-o singură trecere?",
+          opts: ["O bandă largă de fund, de o parte și de alta", "Doar un punct, chiar sub ea", "Tot fundul oceanului dintr-odată"],
           ans: 0,
           dovada: "Așa văd o fâșie lată de fund",
           vizual: { tip: "imagine", emoji: "🚢📡", text: "mai multe sunete deodată, ca un evantai" },
           sursa: "https://oceanexplorer.noaa.gov/technology/sonar/multibeam.html"
         },
         {
-          text: "În vara lui 2022, oamenii cartografiaseră cam 23 din 100 de părți din fundul oceanului. Mai mult de 3 din 4 părți așteaptă încă. Ei vor harta întreagă până în 2030.",
-          q: "Cât din fundul oceanului era cartografiat în vara lui 2022?",
-          opts: ["Mai puțin de 1 din 4 părți", "Cam 2 din 4 părți", "Aproape tot"],
+          text: "În aprilie 2026, aproape 29 din 100 de părți din fund erau puse pe hartă. Asta înseamnă mai puțin de o treime. Restul nu e încă pus pe hartă.",
+          q: "Cât din fundul oceanului e pus pe hartă?",
+          opts: ["Mai puțin de o treime", "Cam jumătate", "Aproape tot"],
           ans: 0,
-          dovada: "cartografiaseră cam 23 din 100 de părți din fundul oceanului",
-          vizual: { tip: "cantar", stanga: { emoji: "🗺️", nume: "din 100 de părți, cartografiate", cat: 23 }, dreapta: { emoji: "❓", nume: "din 100 de părți, necartografiate", cat: 77 }, text: "în 2022 erau cartografiate cam 23 din 100 de părți" },
-          sursa: "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html"
+          dovada: "aproape 29 din 100 de părți din fund erau puse pe hartă",
+          vizual: { tip: "cantar", stanga: { emoji: "🗺️", nume: "puse pe hartă, din 100 de părți", cat: 28.7 }, dreapta: { emoji: "❓", nume: "încă nepuse pe hartă, din 100 de părți", cat: 71.3 }, text: "în aprilie 2026, cam 3 din 10 părți erau pe hartă" },
+          sursa: "https://oceanexplorer.noaa.gov/facts/explored.html"
         }
       ],
       foto: []
@@ -573,38 +582,38 @@ window.CAIETE.push({
       emoji: "🔗",
       incearca: {
         emoji: "🔗",
-        titlu: "Șirul viermelui tubular",
-        aiNevoie: ["3 bucăți de hârtie", "un creion"],
-        pasi: ["Scrie pe câte o hârtie: substanțe din izvor, bacterii, vierme tubular.", "Pune hârtiile în rând, de la începutul hranei până la vierme.", "Treci cu degetul de la fiecare hârtie la următoarea."],
-        ceObservi: "Hrana pornește de la substanțele din izvor, trece prin bacterii și ajunge la vierme. Soarele nu apare nicăieri în șir.",
+        titlu: "Cele două drumuri ale hranei",
+        aiNevoie: ["hârtie", "un creion"],
+        pasi: ["Desenează pe foaie două rânduri, fiecare cu trei căsuțe.", "Primul rând: resturi care cad de sus, mâl, castravete-porc. Leagă-le cu săgeți.", "Al doilea rând: substanțe din izvor, bacterii, vierme tubular. Leagă-le cu săgeți."],
+        ceObservi: "În câmpia adâncă, hrana vine pe două drumuri: de sus și din izvoare. Doar pe al doilea nu apare deloc soarele.",
         cuAdult: false
       },
       adancime: 5000,
       joc: {"tip": "lant", "cerinta": "Pune în ordine drumul hranei, de la început până la vierme.", "elemente": [{"emoji": "🌋", "nume": "substanțe din izvor"}, {"emoji": "🦠", "nume": "bacterii"}, {"emoji": "🪱", "nume": "vierme tubular"}], "bravo": "Gata. Substanțele din izvor ajung la bacterii, iar bacteriile îl hrănesc pe vierme."},
       ceCrezi: {
-        q: "Din submarin vezi mai multe animale. Care dintre ele nu mănâncă nimic cu gura?",
-        opts: ["Peștele-trepied", "Păianjenul de mare", "Viermele tubular"],
-        ans: 2,
-        explic: "Viermele tubular. Nu are gură, iar hrana lui o fac bacteriile din corp."
+        q: "Submarinul tău galben a ajuns la capătul drumului. Imaginează-ți că soarele s-ar stinge de la o zi la alta. Care animale de aici ar rămâne primele fără hrană?",
+        opts: ["Cele care mănâncă ce cade de sus", "Cele care trăiesc lângă izvoare", "Niciuna, toate ar avea hrană"],
+        ans: 0,
+        explic: "Cele care mănâncă ce cade de sus, pentru că resturile vin de la plantele și animalele din apa luminată."
       },
       bucati: [
         {
-          text: "În câmpia adâncă, hrana are două începuturi. Primul vine de sus: resturi de plante și animale moarte, care cad încet. Al doilea e în izvoare: bacteriile fac zahăr din substanțe.",
+          text: "În câmpia adâncă, hrana are două începuturi. Primul vine de sus: resturi de plante și animale moarte, care cad încet. Ele au crescut în apa luminată de soare. Al doilea e în izvoare: bacteriile fac zahăr din substanțe.",
           q: "Care sunt cele două începuturi ale hranei în câmpia adâncă?",
           opts: ["Resturile căzute de sus și bacteriile din izvoare", "Plantele mari de pe fund și algele", "Lumina soarelui și căldura izvoarelor"],
           ans: 0,
           dovada: "hrana are două începuturi",
           vizual: { tip: "imagine", emoji: "❄️🦠", text: "două începuturi ale hranei" },
-          sursa: "https://www.mbari.org/?p=86751 https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
+          sursa: "https://www.mbari.org/animal/sea-pig/ https://www.whoi.edu/ocean-learning-hub/ocean-facts/how-do-deep-sea-organisms-get-energy"
         },
         {
-          text: "Resturile căzute se amestecă în mâl. Castravetele-porc mănâncă mâlul, cu bucățelele de hrană din el. Sursele pe care le-am citit nu spun cine îl mănâncă mai departe pe el.",
+          text: "Resturile căzute se amestecă în mâl. Castravetele-porc mănâncă mâlul, cu bucățelele de hrană din el. În golful Monterey, din California, oamenii îl văd foarte des.",
           q: "Ce mănâncă castravetele-porc?",
           opts: ["Mâl, cu resturile din el", "Pești mici care trec", "Bacterii din izvoare"],
           ans: 0,
           dovada: "Castravetele-porc mănâncă mâlul, cu bucățelele de hrană din el.",
           vizual: { tip: "lant", pasi: [{ emoji: "🍂", nume: "resturi căzute de sus" }, { emoji: "🟫", nume: "mâl" }, { emoji: "🥒", nume: "castravetele-porc" }] },
-          sursa: "https://www.mbari.org/animal/sea-pig/ https://www.mbari.org/?p=86751"
+          sursa: "https://www.mbari.org/animal/sea-pig/"
         },
         {
           text: "Al doilea șir pornește din izvor. Substanțele din izvor ajung la bacterii. Bacteriile fac zahăr, iar viermele tubular primește o parte din el.",
