@@ -143,6 +143,13 @@ def main():
                 k = lung.count(fel)
                 if k / len(lung) > 0.4: erori.append(f"{c['id']}: răspunsul corect e cel mai {fel} în {k} din {len(lung)} întrebări (maximum 40%)")
         print(f"{c['id']}: {len(c['lectii'])} lecții, {len(lung)} întrebări; corectul cel mai lung {lung.count('lung')}, cel mai scurt {lung.count('scurt')}")
+    cerinte = {}
+    for c in caiete:
+        for l in c["lectii"]:
+            j = l.get("joc")
+            if j: cerinte.setdefault(j["cerinta"], []).append(l["id"])
+    for t, ids in cerinte.items():
+        if len(ids) > 1: erori.append(f"jocul „{t}” se repetă în {', '.join(ids)}")
     for a in avert: print("ATENȚIE", a)
     for e in erori: print("GREȘIT", e)
     print("PASS" if not erori else f"{len(erori)} greșeli")

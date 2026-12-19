@@ -29,7 +29,7 @@ const OUT = path.join(__dirname, "capturi");
     window.CAIETE.forEach(c => c.lectii.forEach(l => {
       bun.set(l.ceCrezi.q, l.ceCrezi.opts[l.ceCrezi.ans]);
       l.bucati.forEach(b => bun.set(b.q, b.opts[b.ans]));
-      if (l.joc) jocuri[l.joc.cerinta] = l.joc;
+      if (l.joc) (jocuri[l.joc.cerinta] = jocuri[l.joc.cerinta] || []).push(l.joc);
     }));
     const btn = t => [...document.querySelectorAll("#lec button")].find(b => b.textContent === t);
     const odata = async (cheie, nume) => { if (!vazut[cheie]) { vazut[cheie] = 1; await window.poza(nume); } };
@@ -56,13 +56,17 @@ const OUT = path.join(__dirname, "capturi");
         if (btn("Am încercat")) { await odata("incearca-" + zona, "incearca-" + zona.replace(/\s/g, "_")); btn("Am încercat").click(); await wait(60); continue; }
         const eticheta = (document.querySelector(".eticheta") || {}).textContent || "";
         if (document.querySelector(".j-el:not(.pus)")) {
-          const J = jocuri[document.querySelector(".lcorp h2").textContent];
+          const nume = [...document.querySelectorAll(".j-el span")].map(x => x.textContent);
+          const J = (jocuri[document.querySelector(".lcorp h2").textContent] || []).find(j => j.elemente.length === nume.length && j.elemente.every(e => nume.includes(e.nume)));
+          if (!J) { out.push({ eroare: "joc necunoscut", lectie: titlu }); break; }
           await odata("joc-" + J.tip, "joc-" + J.tip);
           for (const e of J.elemente) { [...document.querySelectorAll(".j-el")].find(b => b.querySelector("span").textContent === e.nume).click(); await wait(30); }
           await wait(1600); continue;
         }
         if (document.querySelector(".j-cutie:not(:disabled)")) {
-          const J = jocuri[document.querySelector(".lcorp h2").textContent];
+          const nume0 = document.querySelector(".j-carte span").textContent;
+          const J = (jocuri[document.querySelector(".lcorp h2").textContent] || []).find(j => j.elemente.some(e => e.nume === nume0));
+          if (!J) { out.push({ eroare: "joc necunoscut", lectie: titlu }); break; }
           await odata("joc-sortare", "joc-sortare");
           const nume = document.querySelector(".j-carte span").textContent;
           const e = J.elemente.find(x => x.nume === nume);

@@ -19,7 +19,7 @@ window.CAIETE.push({
         cuAdult: false
       },
       adancime: 1000,
-      joc: {"tip": "ordine", "cerinta": "Pune etajele oceanului în ordine, de sus în jos.", "elemente": [{"emoji": "☀️", "nume": "Zona luminată"}, {"emoji": "🌆", "nume": "Zona amurgului"}, {"emoji": "🌑", "nume": "Zona întunecată"}], "bravo": "Gata. Zona întunecată e al treilea etaj al oceanului."},
+      joc: {"tip": "sortare", "cerinta": "Unde mai ajunge lumina soarelui?", "cutii": ["Ajunge puțină lumină", "Întuneric tot timpul"], "elemente": [{"emoji": "🌆", "nume": "Zona amurgului", "cutie": 0}, {"emoji": "🌑", "nume": "Zona întunecată", "cutie": 1}, {"emoji": "🔦", "nume": "La 2.000 de metri", "cutie": 1}, {"emoji": "🌅", "nume": "La 500 de metri", "cutie": 0}, {"emoji": "🕳️", "nume": "Fundul celei mai adânci gropi", "cutie": 1}]},
       ceCrezi: {
         q: "Submarinul tău mic a trecut de 1.000 de metri. Stingi farul. Ce crezi că se vede pe geam?",
         opts: ["Întuneric, cu mici luminițe făcute de animale", "Albastru închis, cu puțină lumină de la soare", "Albastru deschis, ca într-o piscină"],
