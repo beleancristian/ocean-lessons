@@ -68,22 +68,19 @@
   // salutul de pe drum: după zi, perioada din zi și ce a făcut azi
   function salut(s) {
     var N = prenume(), d = new Date(), o = d.getHours(), z = d.getDate(), l = d.getMonth() + 1, zs = d.getDay();
-    var zile = ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"];
-    var alege = function (v) { var k = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); return v[k % v.length]; };
-    var r1;
+    var r1, tarziu = o >= 21 || o < 5;
     if (l === 12 && z >= 24 && z <= 26) r1 = "Crăciun fericit, {N}!";
-    else if (l === 12 && z === 31) r1 = "Ultima zi din an, {N}! Mai coborâm o dată?";
-    else if (l === 1 && z <= 2) r1 = "La mulți ani, {N}! Un an nou de explorat.";
-    else if (o >= 5 && o < 11) r1 = alege(zs === 0 || zs === 6 ? [zile[zs] + " de explorare, {N}!", "Bună dimineața, {N}! E weekend, oceanul te așteaptă."] : ["Bună dimineața, {N}!", "Neața, {N}! Oceanul s-a trezit și el.", zile[zs] + " dimineața, {N}! Hai la o scufundare scurtă."]);
-    else if (o >= 11 && o < 17) r1 = alege(["Bună ziua, {N}!", "Salut, {N}! Coborâm puțin?", zile[zs] + " frumoasă, {N}!"]);
-    else if (o >= 17 && o < 21) r1 = alege(["Bună seara, {N}!", "Seară bună, {N}! O lecție înainte de cină?", "Bună seara, {N}! Peștii-lanternă abia acum se aprind."]);
-    else r1 = "E târziu, {N}. Una scurtă și la somn?";
+    else if (l === 1 && z <= 2) r1 = "La mulți ani, {N}!";
+    else if (o >= 5 && o < 12) r1 = "Bună dimineața, {N}!";
+    else if (o >= 12 && o < 18) r1 = "Bună ziua, {N}!";
+    else r1 = "Bună seara, {N}!";
     var azi = Object.keys(s.zile).indexOf(zi(Date.now())) >= 0, serie = zileLaRand(s.zile), r2;
-    if (!s.rez.length) r2 = "Te așteaptă prima coborâre.";
-    else if (azi && serie >= 2) r2 = "Azi ai lucrat deja. E a " + serie + "-a zi la rând!";
-    else if (azi) r2 = "Azi ai lucrat deja. Bravo!";
-    else if (serie >= 1) r2 = "O lecție azi și ții seria de " + serie + (serie === 1 ? " zi." : " zile.");
-    else r2 = "O lecție scurtă și cobori mai adânc.";
+    if (!s.rez.length) r2 = "Începe cu prima lecție.";
+    else if (azi && serie >= 2) r2 = "Azi ai făcut deja o lecție. Ai lucrat " + serie + " zile la rând.";
+    else if (azi) r2 = "Azi ai făcut deja o lecție. Bravo!";
+    else if (tarziu) r2 = "E târziu. Lecția te așteaptă și mâine.";
+    else if (serie >= 1) r2 = "Dacă faci o lecție azi, ai " + (serie + 1) + " zile la rând.";
+    else r2 = "Te așteaptă lecția următoare.";
     return [N ? r1.replace("{N}", N) : r1.replace(", {N}", "").replace(" {N}", ""), r2];
   }
   function arataSalut(s) {
@@ -377,7 +374,7 @@
     var d0 = new Date(), k = Math.floor((d0 - new Date(d0.getFullYear(), 0, 0)) / 864e5);
     var f = din.length ? din[k % din.length] : null;
     ecran.appendChild(h("div", { class: "acasa", style: "background:radial-gradient(ellipse at 50% 30%," + z.sus + " 0," + z.jos + " 70%,#020b22 100%)" },
-      h("div", { class: "a-sus" }, h("h1", null, t[0], h("small", { text: azi ? (sil ? "Ceva se mișcă lângă geam…" : t[1]) : t[1] })),
+      h("div", { class: "a-sus" }, h("h1", null, t[0], h("small", { text: azi ? (sil ? "Ce animal e afară? Afli în lecția de azi." : t[1]) : t[1] })),
         h("span", { class: "pill", text: "⭐ " + s.stele + " · 🔥 " + serie })),
       h("div", { class: "a-hub-zona" }, hub, rigla),
       h("div", { class: "a-unde" }, h("b", { text: adanc ? "Ești la " + metri(adanc).replace(" m", "") + (adanc >= 20 ? " de metri" : " metri") : "Ești la suprafață" }), h("span", { text: "în " + z.nume.toLowerCase() })),
