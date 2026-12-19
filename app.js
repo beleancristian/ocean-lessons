@@ -418,6 +418,12 @@
     var din = C.filter(function (c) { return gasite.indexOf(c.nume) >= 0; });
     if (din.length < 3) din = C.slice(0, 8);
     var d0 = new Date(), k = Math.floor((d0 - new Date(d0.getFullYear(), 0, 0)) / 864e5);
+    // animalele găsite în ultimele 3 zile au întâietate: întâi faptul despre ce a descoperit de curând
+    var cand = {}; s.rez.forEach(function (r) { if (!cand[r.t] || r.d < cand[r.t]) cand[r.t] = r.d; });
+    var noi = toateFoto().filter(function (x) { return cand[x.lec.id] && Date.now() - cand[x.lec.id] < 3 * 864e5; })
+      .map(function (x) { return x.p.nume; });
+    var proaspete = C.filter(function (c) { return noi.indexOf(c.nume) >= 0; });
+    if (proaspete.length) din = proaspete;
     var f = din.length ? din[k % din.length] : null;
     ecran.appendChild(h("div", { class: "acasa", style: fundal(z, .55) },
       h("div", { class: "a-sus" }, h("h1", null, t[0], h("small", { text: azi ? (sil ? "Ce animal e afară? Afli în lecția de azi." : t[1]) : t[1] })),
