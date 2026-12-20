@@ -26,12 +26,12 @@ LECTII = {
     "z4-01": "cur-z4/s1", "z4-02": "cur-z4/s2", "z4-03": "cur-z4/s3", "z4-04": "cur-z4/s4", "z4-05": "cur-z4/s5",
     "z4-06": "z4-06/s3", "z4-07": "z4-08/s5", "z4-08": "z4-08/s3", "z4-09": "z4-09/s4", "z4-10": "z4-06/s4",
     "z5-01": "z5-01/s1", "z5-02": "z5-02/s3", "z5-03": "cur-z5/s1", "z5-04": ("cur-z5/s2", .55, .72, .7), "z5-05": "z5-01/s4",
-    "z5-06": "z5-06/s4", "z5-07": "z4-09/s5", "z5-08": "z5-02/s4", "z5-09": "z5-06/s3", "z5-10": "cur-z5/s4", "z6-02": ("cur-z6/s1", .45, .62, .8), "z6-05": "cur-z6/s4", "z6-06": "cur-z6/s5", "z6-09": ("cur-z6/s6", .5, .42, .75), "z1-08": ("z6-03/s3", .32, .72, .62),
+    "z5-06": "z5-06/s4", "z5-07": "z4-09/s5", "z5-08": "z5-02/s4", "z5-09": "z5-06/s3", "z5-10": "cur-z5/s4", "z6-04": ("extra/pescuit", .5, .4, .8), "z6-02": ("cur-z6/s1", .45, .62, .8), "z6-05": "cur-z6/s4", "z6-06": "cur-z6/s5", "z6-09": ("cur-z6/s6", .5, .42, .75), "z1-08": ("z6-03/s3", .32, .72, .62),
     "z6-01": "z6-01/s1", "z6-03": "z6-03/s3", "z6-07": ("z6-07/s1", .5, .55, .72), "z6-08": ("z6-07/s5", .5, .55, .72), "z6-10": "z1-01/s1",
 }
 
 ANIMALE = {
-    "Afalin": "cur-z1/s2", "Marsuin": ("extra/marsuin", .45, .52, .9), "Calcan": ("cur-z6/s1", .45, .62, .8), "Pisica de mare": ("cur-z6/s2", .45, .45, .85), "Vulpea de mare": ("cur-z6/s3", .5, .45, .85), "Broasca țestoasă verde": ("z6-03/s3", .34, .7, .66), "Căluț de mare": "cur-z1/s3", "Caracatiță": "cur-z1/s4",
+    "Afalin": "cur-z1/s2", "Marsuin": ("extra/marsuin", .45, .52, .9), "Ochi-verde": ("extra/ochi-verde", .45, .5, .85), "Calmar-sticlă": ("extra/calmar-sticla", .5, .5, .98), "Meroul negru": ("extra/merou-negru", .5, .5, .85), "Algele din corali": ("extra/alge-corali", .5, .5, .8), "Prochlorococcus": ("extra/prochlorococcus", .5, .5, .8), "Calcan": ("cur-z6/s1", .45, .62, .8), "Pisica de mare": ("cur-z6/s2", .45, .45, .85), "Vulpea de mare": ("cur-z6/s3", .5, .45, .85), "Broasca țestoasă verde": ("z6-03/s3", .34, .7, .66), "Căluț de mare": "cur-z1/s3", "Caracatiță": "cur-z1/s4",
     "Polip de coral": "cur-z1/s5", "Câinele de mare": "cur-z1/s6", "Crab roșu": "z2-01/s4",
     "Peștele cu cap transparent": "cur-z2/s1", "Calmar uriaș": "cur-z2/s2", "Pește-sabie": "z2-04/s3",
     "Pește-lanternă": "cur-z2/s3", "Meduza-cască": "cur-z2/s5", "Cașalot": "cur-z2/s6",
