@@ -71,6 +71,7 @@ window.DESENE = {
  },
  "animale": {
   "Afalin": "a-afalin.webp",
+  "Marsuin": "a-marsuin.webp",
   "Calcan": "a-calcan.webp",
   "Pisica de mare": "a-pisica-de-mare.webp",
   "Vulpea de mare": "a-vulpea-de-mare.webp",

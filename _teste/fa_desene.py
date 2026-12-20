@@ -31,7 +31,7 @@ LECTII = {
 }
 
 ANIMALE = {
-    "Afalin": "cur-z1/s2", "Calcan": ("cur-z6/s1", .45, .62, .8), "Pisica de mare": ("cur-z6/s2", .45, .45, .85), "Vulpea de mare": ("cur-z6/s3", .5, .45, .85), "Broasca țestoasă verde": ("z6-03/s3", .34, .7, .66), "Căluț de mare": "cur-z1/s3", "Caracatiță": "cur-z1/s4",
+    "Afalin": "cur-z1/s2", "Marsuin": ("extra/marsuin", .45, .52, .9), "Calcan": ("cur-z6/s1", .45, .62, .8), "Pisica de mare": ("cur-z6/s2", .45, .45, .85), "Vulpea de mare": ("cur-z6/s3", .5, .45, .85), "Broasca țestoasă verde": ("z6-03/s3", .34, .7, .66), "Căluț de mare": "cur-z1/s3", "Caracatiță": "cur-z1/s4",
     "Polip de coral": "cur-z1/s5", "Câinele de mare": "cur-z1/s6", "Crab roșu": "z2-01/s4",
     "Peștele cu cap transparent": "cur-z2/s1", "Calmar uriaș": "cur-z2/s2", "Pește-sabie": "z2-04/s3",
     "Pește-lanternă": "cur-z2/s3", "Meduza-cască": "cur-z2/s5", "Cașalot": "cur-z2/s6",
