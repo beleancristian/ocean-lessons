@@ -127,6 +127,7 @@
       .then(function (r) { if (r.status === 403) { localStorage.removeItem("bm-cod-ok"); poarta("Codul acesta nu mai merge. Cere unul nou de la profesoara ta."); throw r.status; } if (!r.ok) throw r.status; return r.json(); })
       .then(function (srv) {
         if (srv.intrebari) { var vechiQ = localStorage.getItem("bm-intrebari"), nouQ = JSON.stringify(srv.intrebari); localStorage.setItem("bm-intrebari", nouQ); if (vechiQ !== nouQ && !L) arata(); }
+        if (srv.gen !== undefined) localStorage.setItem("bm-gen", srv.gen || "");
         if (srv.nume) { var nou = srv.nume !== prenume(); localStorage.setItem("bm-prenume", srv.nume); if (!localStorage.getItem("bm-nume")) localStorage.setItem("bm-nume", srv.nume); if (nou && !L) arata(); }
         var local = citeste(), server = srv.rez || [], tot = uneste(server, local);
         var schimbat = tot.length !== local.length;
@@ -899,7 +900,8 @@
       h("span", { class: "a4-m a4-m2", text: "și înapoi ↑" }),
       h("div", { class: "a4-centru" },
         h("div", { class: "a4-sus", text: "SmartyKids · Coborârea în ocean" }),
-        h("div", { class: "a4-titlu", text: "Diplomă de exploratoare a oceanului" }),
+        // „exploratoare” sau „explorator”, după ce scrie lângă codul copilului pe server (bm-gen); fără el, formă neutră
+        h("div", { class: "a4-titlu", text: { f: "Diplomă de exploratoare a oceanului", m: "Diplomă de explorator al oceanului" }[localStorage.getItem("bm-gen")] || "Diplomă pentru coborârea în ocean" }),
         numeAfis,
         h("p", { class: "a4-text", text: "A coborât de la suprafață până în cea mai adâncă groapă a oceanului, la aproape 11.000 de metri, și s-a întors la suprafață." }),
         h("div", { class: "a4-cifre" }, cifra(lectii, "lecții"), cifra(f, "animale găsite"), cifra(filme, "filme"), cifra(s.stele, "stele")),
@@ -955,7 +957,7 @@
       fetch("api.php", { headers: { "X-Cod": cod }, cache: "no-store" }).then(function (r) {
         btn.disabled = false;
         if (r.ok) {
-          r.json().then(function (j) { if (j.nume) { localStorage.setItem("bm-prenume", j.nume); if (!localStorage.getItem("bm-nume")) localStorage.setItem("bm-nume", j.nume); } })
+          r.json().then(function (j) { if (j.gen !== undefined) localStorage.setItem("bm-gen", j.gen || ""); if (j.nume) { localStorage.setItem("bm-prenume", j.nume); if (!localStorage.getItem("bm-nume")) localStorage.setItem("bm-nume", j.nume); } })
             .catch(function () {}).then(function () { localStorage.setItem("bm-cod", cod); localStorage.setItem("bm-cod-ok", "1"); d.remove(); arata(); sincronizeaza(); introducere(); });
           return;
         }

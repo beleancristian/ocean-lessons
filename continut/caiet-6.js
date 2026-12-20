@@ -406,11 +406,11 @@ window.CAIETE.push({
       },
       bucati: [
         {
-          text: "Poți începe de oriunde. NOAA spune că un început bun e să înveți bine și să fii curioasă. Natura e și lângă casa ta, nu doar la mare.",
+          text: "Poți începe de oriunde. NOAA spune că un început bun e să înveți bine și să pui multe întrebări. Natura e și lângă casa ta, nu doar la mare.",
           q: "Ce spune NOAA că e un început bun?",
-          opts: ["Să locuiești chiar lângă ocean", "Să înveți pe de rost numele tuturor peștilor", "Să înveți bine și să fii curioasă"],
+          opts: ["Să locuiești chiar lângă ocean", "Să înveți pe de rost numele tuturor peștilor", "Să înveți bine și să pui multe întrebări"],
           ans: 2,
-          dovada: "un început bun e să înveți bine și să fii curioasă",
+          dovada: "un început bun e să înveți bine și să pui multe întrebări",
           sursa: "https://oceanexplorer.noaa.gov/explainers/careers/"
         },
         {
