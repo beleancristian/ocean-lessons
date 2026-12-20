@@ -881,41 +881,29 @@
   }
   // ---------- diploma ----------
   // apare după proba ultimului caiet; numele îl scrie ea și rămâne doar în telefon (nu pleacă pe server)
-  // diploma: o pagină A4 pe orizontală, aceeași pe ecran și la tipar (Cristian, 20 dec 2026: „arată foarte urât pe A4”)
-  // în stânga, oceanul cu cele cinci etaje din prima lecție și drumul ei cu medaliile zonelor; în dreapta, foaia diplomei
+  // diploma: o pagină A4 pe orizontală, aceeași pe ecran și la tipar (Cristian, 20 dec 2026)
+  // toată pagina e oceanul pictat de Codex (diploma/fundal.jpg): nava, drumul ei până în groapă și înapoi, animalele de pe drum
   function diploma() {
-    var s = stare(), lista = opriri();
+    var s = stare(), lista = opriri(), tr = trecute(lista, s.cele);
     var f = toateFoto().filter(function (x) { return s.cele[x.lec.id]; }).length;
     var lectii = lista.filter(function (o) { return o.tip === "lectie" && s.cele[o.id]; }).length;
-    var filme = lista.filter(function (o) { return o.tip === "film"; }).filter(function (o) { return trecute(lista, s.cele)[o.id]; }).length;
+    var filme = lista.filter(function (o) { return o.tip === "film" && tr[o.id]; }).length;
     var nume = localStorage.getItem("bm-nume") || prenume() || "";
     var numeAfis = h("div", { class: "a4-nume", text: nume || " " });
     var camp = h("input", { class: "dip-camp", placeholder: "Scrie-ți numele", value: nume });
     camp.addEventListener("input", function () { localStorage.setItem("bm-nume", camp.value.trim()); numeAfis.textContent = camp.value.trim() || " "; });
-    var medalii = ZONE.map(function (z, k) {
-      var are = s.cele["proba-" + z.id];
-      return h("div", { class: "a4-med" + (are ? "" : " gol") + (k === 5 ? " sus" : ""), style: k < 5 ? "top:" + [24, 41, 58, 73, 86][k] + "%" : "" },
-        h("i", { style: DES.zone[z.id] ? "background-image:url(desene/" + DES.zone[z.id] + ")" : "" }), h("span", { text: z.nume }));
-    });
     var cifra = function (n, t) { return h("div", null, h("b", { text: String(n) }), h("span", { text: t })); };
     var pagina = h("div", { class: "a4" },
-      h("div", { class: "a4-ocean" }, h("img", { src: "diploma/coloana.jpg", alt: "" }), h("div", { class: "a4-drum" }), medalii),
-      h("div", { class: "a4-foaie" },
+      h("span", { class: "a4-m a4-m0", text: "0 m" }),
+      h("span", { class: "a4-m a4-m1", text: "10.994 m" }),
+      h("span", { class: "a4-m a4-m2", text: "și înapoi ↑" }),
+      h("div", { class: "a4-centru" },
         h("div", { class: "a4-sus", text: "SmartyKids · Coborârea în ocean" }),
-        h("div", { class: "a4-titlu" }, "Diplomă de", h("br"), "exploratoare a oceanului"),
-        h("div", { class: "a4-mic", text: "pentru" }), numeAfis,
-        h("p", { class: "a4-text", text: "pentru că a coborât de la suprafață până în cea mai adâncă groapă a oceanului, la aproape 11.000 de metri, și s-a întors la suprafață." }),
-        h("div", { class: "a4-cifre" }, cifra(lectii, "lecții"), cifra(f, "animale în catalog"), cifra(filme, "filme"), cifra(s.stele, "stele")),
-        // câteva dintre animalele găsite de ea, în hublouri mici
-        h("div", { class: "a4-animale" }, (function () {
-          // întâi animalele cu desene luminoase (se văd bine tipărite), apoi celelalte găsite
-          var prefer = ["Afalin", "Căluț de mare", "Caracatiță", "Meduza-cască", "Polip de coral", "Calmarul colosal", "Caracatița Dumbo", "Castravete-porc", "Broasca țestoasă verde", "Pisica de mare"];
-          var g = toateFoto().filter(function (x) { return s.cele[x.lec.id] && DES.animale[x.p.nume]; });
-          return g.slice().sort(function (a, b) { var i = prefer.indexOf(a.p.nume), j = prefer.indexOf(b.p.nume); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }).slice(0, 8);
-        })().map(function (x) { return h("div", null, h("i", { style: "background-image:url(desene/" + DES.animale[x.p.nume] + ")" }), h("span", { text: x.p.nume })); })),
-        h("div", { class: "a4-jos" },
-          h("div", null, h("b", { text: new Date().toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) }), h("span", { text: "data" })),
-          h("div", null, h("b", { text: " " }), h("span", { text: "semnătura" })))));
+        h("div", { class: "a4-titlu", text: "Diplomă de exploratoare a oceanului" }),
+        numeAfis,
+        h("p", { class: "a4-text", text: "A coborât de la suprafață până în cea mai adâncă groapă a oceanului, la aproape 11.000 de metri, și s-a întors la suprafață." }),
+        h("div", { class: "a4-cifre" }, cifra(lectii, "lecții"), cifra(f, "animale găsite"), cifra(filme, "filme"), cifra(s.stele, "stele")),
+        h("div", { class: "a4-data", text: new Date().toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" }) })));
     var scala = h("div", { class: "a4-scala" }, pagina);
     var d = h("div", { class: "dialog dip-fundal", onclick: function (e) { if (e.target === d) d.remove(); } },
       h("div", { class: "dip" }, scala,
