@@ -290,8 +290,11 @@
     if (tinta === null && s.cele["proba-z6"]) {
       var benzi = d.querySelectorAll(".banda"), ultima = benzi[benzi.length - 1];
       var z6 = ZONE[ZONE.length - 1], sus = CAP + (z6.opriri - 1) * PAS;
-      ultima.appendChild(h("div", { class: "balon", style: "top:" + (sus + 86) + "px;left:8px" },
-        "Ai terminat toată coborârea, de la suprafață până în groapa oceanului și înapoi.",
+      // balonul stă lângă ultima oprire, în partea liberă, și e scurt, ca să nu acopere ecranul
+      var xs = Math.round(XS[(z6.opriri - 1) % XS.length] * latime), stB = Math.min(Math.max(8, xs - 100), latime - 208);
+      ultima.style.height = (ultima.offsetHeight + 110) + "px";
+      ultima.appendChild(h("div", { class: "balon balon-final jos", style: "top:" + (sus + 90) + "px;left:" + stB + "px;--sag:" + (xs - stB - 9) + "px" },
+        "Ai terminat toată coborârea!",
         h("button", { text: "🎓 Diploma ta", onclick: diploma })));
       tinta = sus + sus0 - (CAP + z6.opriri * PAS + 30);
     }
