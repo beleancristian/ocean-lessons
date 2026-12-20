@@ -22,5 +22,6 @@ window.VIDEO = {
   "cur-z4": "video/cur-z4.mp4",
   "z6-03": "video/z6-03.mp4",
   "z6-07": "video/z6-07.mp4",
-  "z6-01": "video/z6-01.mp4"
+  "z6-01": "video/z6-01.mp4",
+  "cur-z6": "video/cur-z6.mp4"
 };
