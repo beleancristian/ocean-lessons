@@ -126,7 +126,6 @@
     fetch("api.php", { headers: { "X-Cod": cod }, cache: "no-store" })
       .then(function (r) { if (r.status === 403) { localStorage.removeItem("bm-cod-ok"); poarta("Codul acesta nu mai merge. Cere unul nou de la profesoara ta."); throw r.status; } if (!r.ok) throw r.status; return r.json(); })
       .then(function (srv) {
-        if (srv.intrebari) { var vechiQ = localStorage.getItem("bm-intrebari"), nouQ = JSON.stringify(srv.intrebari); localStorage.setItem("bm-intrebari", nouQ); if (vechiQ !== nouQ && !L) arata(); }
         if (srv.gen !== undefined) localStorage.setItem("bm-gen", srv.gen || "");
         if (srv.nume) { var nou = srv.nume !== prenume(); localStorage.setItem("bm-prenume", srv.nume); if (!localStorage.getItem("bm-nume")) localStorage.setItem("bm-nume", srv.nume); if (nou && !L) arata(); }
         var local = citeste(), server = srv.rez || [], tot = uneste(server, local);
@@ -211,11 +210,9 @@
     b.addEventListener("click", function () { tab = b.dataset.tab; sessionStorage.setItem("bm-tab", tab); arata(); });
   });
   function arata() {
-    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); b.classList.toggle("semn-nou", b.dataset.tab === "acasa" && raspunsuriNoi().length > 0); });
+    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); });
     gol(ecran); ecran.scrollTop = 0;
-    if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else if (tab === "acasa") acasa(); else if (tab === "intrebari") paginaIntrebari(); else drum();
-    // semnul de răspuns nou dispare după ce l-a văzut în pagina întrebărilor
-    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab || (tab === "intrebari" && b.dataset.tab === "acasa")); b.classList.toggle("semn-nou", b.dataset.tab === "acasa" && raspunsuriNoi().length > 0); });
+    if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else if (tab === "acasa") acasa(); else drum();
   }
 
   var XS = [0.42, 0.66, 0.46, 0.7, 0.5, 0.36, 0.62, 0.44, 0.68, 0.48, 0.55];
@@ -344,41 +341,6 @@
     if (!f.length) p.appendChild(h("div", { class: "sub", text: "Primele fotografii le faci în lecțiile cu animale." }));
     p.appendChild(g); ecran.appendChild(p);
   }
-  // ---------- întrebările ei („Întreabă ceva despre ocean”) ----------
-  function intrebarile() { try { return JSON.parse(localStorage.getItem("bm-intrebari")) || []; } catch (e) { return []; } }
-  function raspunsuriNoi() { var v = JSON.parse(localStorage.getItem("bm-vazute") || "[]"); return intrebarile().filter(function (q) { return q.raspuns && v.indexOf(q.id) < 0; }); }
-  function sectiuneIntrebari() {
-    var cod = localStorage.getItem("bm-cod"), lista = intrebarile();
-    var camp = h("textarea", { class: "q-camp", maxlength: "300", rows: "3", placeholder: "De exemplu: De ce e apa mării sărată?" });
-    var msg = h("p", { class: "q-msg" }), btn = h("button", { class: "mare", text: "Trimite întrebarea" });
-    btn.addEventListener("click", function () {
-      var t = camp.value.trim();
-      if (t.length < 3) { msg.textContent = "Scrie întâi întrebarea."; return; }
-      if (!cod || LOCAL) { msg.textContent = "Întrebările se trimit doar de pe pagina cu codul tău."; return; }
-      btn.disabled = true; msg.textContent = "Trimit...";
-      fetch("api.php", { method: "POST", headers: { "X-Cod": cod, "Content-Type": "application/json" }, body: JSON.stringify({ intrebare: t }) })
-        .then(function (r) { if (r.status === 429) throw "zi"; if (!r.ok) throw r.status; return r.json(); })
-        .then(function (j) { var l = intrebarile(); l.push(j.intrebare); localStorage.setItem("bm-intrebari", JSON.stringify(l)); arata(); })
-        .catch(function (e) { btn.disabled = false; msg.textContent = e === "zi" ? "Azi ai trimis deja trei întrebări. Mai poți trimite mâine." : "Nu s-a trimis. Încearcă din nou puțin mai târziu."; });
-    });
-    var v = JSON.parse(localStorage.getItem("bm-vazute") || "[]"), noi = [];
-    var carduri = lista.slice().reverse().map(function (q) {
-      if (q.raspuns && v.indexOf(q.id) < 0) noi.push(q.id);
-      return h("div", { class: "q-card" + (q.raspuns ? " are" : "") }, h("p", { class: "q-text", text: "„" + q.text + "”" }),
-        q.raspuns ? h("div", { class: "q-rasp" }, h("small", { text: "Răspunsul de la SmartyKids" }), h("p", { text: q.raspuns })) : h("small", { class: "q-asteapta", text: "Puțină răbdare! Răspunsul vine în câteva zile." }));
-    });
-    if (noi.length) localStorage.setItem("bm-vazute", JSON.stringify(v.concat(noi)));
-    return h("div", { id: "intrebari" }, h("h1", { text: "Întrebările mele" }),
-      h("p", { class: "q-sub", text: cuNume("{N}, ai o întrebare despre ocean la care nu ai găsit răspuns în lecții? Scrie-ne și îți răspundem aici.", "Ai o întrebare despre ocean la care nu ai găsit răspuns în lecții? Scrie-ne și îți răspundem aici.") }),
-      camp, msg, btn, carduri);
-  }
-
-  // din 21 dec 2026 (Cristian): întrebările au pagina lor, deschisă doar din butonul de pe Acasă, nu mai stau în „Eu”
-  function paginaIntrebari() {
-    ecran.appendChild(h("div", { class: "pagina eu", style: fundal() },
-      h("button", { class: "mare gri", style: "margin:0 0 16px", text: "← Înapoi acasă", onclick: function () { tab = "acasa"; arata(); } }),
-      sectiuneIntrebari()));
-  }
   // fundalul tuturor paginilor: oceanul pictat al zonei în care e acum, întunecat (aceeași regulă ca în lecții)
   function zonaAcum() {
     var s = stare(), lista = opriri(), azi = urmatoarea(lista, s.cele);
@@ -441,11 +403,6 @@
       h("div", { class: "a-hub-zona" }, hub, rigla),
       h("div", { class: "a-unde" }, h("b", { text: adanc ? "Ești la " + metri(adanc).replace(" m", "") + (adanc >= 20 ? " de metri" : " metri") : "Ești la suprafață" }), h("span", { text: "în " + z.nume.toLowerCase() })),
       cob, trei,
-      (function () {
-        var nr = raspunsuriNoi().length;
-        return h("button", { class: "a-intreaba" + (nr ? " nou" : ""), onclick: function () { tab = "intrebari"; arata(); } },
-          nr ? (nr === 1 ? "💬 Ai primit un răspuns la întrebarea ta!" : "💬 Ai primit " + nr + " răspunsuri la întrebările tale!") : "❓ Întreabă-ne ceva despre ocean");
-      })(),
       f ? h("div", { class: "a-stiai" }, DES.animale[f.nume] ? poza(DES.animale[f.nume]) : h("span", { class: "a-em", text: "🐠" }),
         h("p", null, h("b", { text: "Știai că? " }), h("small", { text: f.nume }), h("br"), f.ciudat)) : null));
   }
