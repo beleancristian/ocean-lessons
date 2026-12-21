@@ -211,11 +211,11 @@
     b.addEventListener("click", function () { tab = b.dataset.tab; sessionStorage.setItem("bm-tab", tab); arata(); });
   });
   function arata() {
-    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); b.classList.toggle("semn-nou", b.dataset.tab === "eu" && raspunsuriNoi().length > 0); });
+    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab); b.classList.toggle("semn-nou", b.dataset.tab === "acasa" && raspunsuriNoi().length > 0); });
     gol(ecran); ecran.scrollTop = 0;
-    if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else if (tab === "acasa") acasa(); else drum();
-    // semnul de răspuns nou dispare după ce l-a văzut în „Eu”
-    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("semn-nou", b.dataset.tab === "eu" && raspunsuriNoi().length > 0); });
+    if (tab === "catalog") catalog(); else if (tab === "eu") eu(); else if (tab === "acasa") acasa(); else if (tab === "intrebari") paginaIntrebari(); else drum();
+    // semnul de răspuns nou dispare după ce l-a văzut în pagina întrebărilor
+    document.querySelectorAll("#menu button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === tab || (tab === "intrebari" && b.dataset.tab === "acasa")); b.classList.toggle("semn-nou", b.dataset.tab === "acasa" && raspunsuriNoi().length > 0); });
   }
 
   var XS = [0.42, 0.66, 0.46, 0.7, 0.5, 0.36, 0.62, 0.44, 0.68, 0.48, 0.55];
@@ -368,11 +368,17 @@
         q.raspuns ? h("div", { class: "q-rasp" }, h("small", { text: "Răspunsul de la SmartyKids" }), h("p", { text: q.raspuns })) : h("small", { class: "q-asteapta", text: "Puțină răbdare! Răspunsul vine în câteva zile." }));
     });
     if (noi.length) localStorage.setItem("bm-vazute", JSON.stringify(v.concat(noi)));
-    return h("div", { id: "intrebari" }, h("h2", { class: "eu-t", text: "Întrebările mele" }),
+    return h("div", { id: "intrebari" }, h("h1", { text: "Întrebările mele" }),
       h("p", { class: "q-sub", text: cuNume("{N}, ai o întrebare despre ocean la care nu ai găsit răspuns în lecții? Scrie-ne și îți răspundem aici.", "Ai o întrebare despre ocean la care nu ai găsit răspuns în lecții? Scrie-ne și îți răspundem aici.") }),
       camp, msg, btn, carduri);
   }
 
+  // din 21 dec 2026 (Cristian): întrebările au pagina lor, deschisă doar din butonul de pe Acasă, nu mai stau în „Eu”
+  function paginaIntrebari() {
+    ecran.appendChild(h("div", { class: "pagina eu", style: fundal() },
+      h("button", { class: "mare gri", style: "margin:0 0 16px", text: "← Înapoi acasă", onclick: function () { tab = "acasa"; arata(); } }),
+      sectiuneIntrebari()));
+  }
   // fundalul tuturor paginilor: oceanul pictat al zonei în care e acum, întunecat (aceeași regulă ca în lecții)
   function zonaAcum() {
     var s = stare(), lista = opriri(), azi = urmatoarea(lista, s.cele);
@@ -437,7 +443,7 @@
       cob, trei,
       (function () {
         var nr = raspunsuriNoi().length;
-        return h("button", { class: "a-intreaba" + (nr ? " nou" : ""), onclick: function () { tab = "eu"; arata(); setTimeout(function () { var x = document.getElementById("intrebari"); if (x) x.scrollIntoView({ behavior: "smooth" }); }, 60); } },
+        return h("button", { class: "a-intreaba" + (nr ? " nou" : ""), onclick: function () { tab = "intrebari"; arata(); } },
           nr ? (nr === 1 ? "💬 Ai primit un răspuns la întrebarea ta!" : "💬 Ai primit " + nr + " răspunsuri la întrebările tale!") : "❓ Întreabă-ne ceva despre ocean");
       })(),
       f ? h("div", { class: "a-stiai" }, DES.animale[f.nume] ? poza(DES.animale[f.nume]) : h("span", { class: "a-em", text: "🐠" }),
@@ -506,7 +512,6 @@
           h("small", { text: z.nume }));
       })),
       s.cele["proba-z6"] ? h("button", { class: "mare", style: "margin-top:18px", text: "🎓 Diploma mea", onclick: diploma }) : null,
-      sectiuneIntrebari(),
       h("button", { class: "mare gri", style: "margin-top:22px", text: localStorage.getItem("bm-sunet") === "nu" ? "🔇 Sunet oprit" : "🔊 Sunet pornit",
         onclick: function (e) { var nu = localStorage.getItem("bm-sunet") !== "nu"; localStorage.setItem("bm-sunet", nu ? "nu" : "da");
           e.target.textContent = nu ? "🔇 Sunet oprit" : "🔊 Sunet pornit"; if (!nu) sunet("bun"); } }),
