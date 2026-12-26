@@ -910,7 +910,7 @@
     var d = h("div", { id: "poarta", style: DES.zone.z1 ? "background-image:linear-gradient(rgba(3,22,42,.35),rgba(3,22,42,.85)),url(desene/" + DES.zone.z1 + ")" : "" },
       h("div", { class: "poarta-foaie" },
         h("h1", { text: "Coborârea în ocean" }),
-        h("p", { text: "Scrie codul tău de 6 litere și cifre. L-ai primit de la SmartyKids." }),
+        h("p", { text: "Scrie codul tău de 6 litere și cifre. L-ai primit de la profesoara ta." }),
         camp, msg, btn));
     var incearca = function () {
       var cod = camp.value.trim().toUpperCase();
